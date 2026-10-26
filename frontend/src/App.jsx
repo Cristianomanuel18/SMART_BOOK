@@ -7,6 +7,8 @@ import ModulosSociais from "./ModulosSociais";
 import NegocioOportunidade from "./NegocioOportunidade";
 import CasaInteligente from "./CasaInteligente";
 import Grupos from "./Grupos";
+import Stories from "./Stories";
+import Seguidores from "./Seguidores";
 
 
   
@@ -23,6 +25,7 @@ const API_URL = (
 const MENU = [
     { id: "inicio", icon: "⌂", label: "Início" },
     { id: "perfil", icon: "♙", label: "Meu perfil" },
+    { id: "seguidores", icon: "♡", label: "Seguidores" },
     { id: "amigos", icon: "♧", label: "Amigos" },
     { id: "grupos", icon: "♧", label: "Grupos" },
     { id: "pedidos", icon: "♧", label: "Pedidos de amizade" },
@@ -1284,6 +1287,8 @@ if (aValidarSessao) {
             <div className="colunas-inicio">
                 <section className="feed-coluna">
                     <div className="boas-vindas">
+                          {/* STORIES */}
+                             <Stories />
                         <div>
                             <span className="subtitulo">
                                 O TEU ESPAÇO
@@ -1304,6 +1309,7 @@ if (aValidarSessao) {
                             tamanho="avatar-grande"
                         />
                     </div>
+                    
 
                     <form
                         className="criador-publicacao"
@@ -2274,6 +2280,9 @@ if (aValidarSessao) {
 
             case "perfil":
                 return renderizarPerfil();
+
+                case "seguidores":
+                   return <Seguidores />;
 
             case "definicoes":
                 return renderizarDefinicoes();

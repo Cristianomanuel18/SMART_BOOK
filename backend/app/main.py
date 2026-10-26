@@ -16,6 +16,11 @@ from app.api.videos import router as videos_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from app.api.followers import router as followers_router
+from app.api.stories import router as stories_router
+
+from app.models.follower import Seguidor
+from app.models.story import Story, VisualizacaoStory
 
 # ============================================================
 # APLICAÇÃO
@@ -41,6 +46,12 @@ PASTA_MEDIA = RAIZ_PROJETO / "media"
 PASTA_IMAGENS_PERFIS = PASTA_MEDIA / "perfis"
 PASTA_IMAGENS_GRUPOS = PASTA_MEDIA / "grupos"
 PASTA_VIDEOS = PASTA_MEDIA / "videos"
+PASTA_STORIES = PASTA_MEDIA / "stories"
+
+PASTA_STORIES.mkdir(
+    parents=True,
+    exist_ok=True,
+)
 PASTA_FRONTEND = RAIZ_PROJETO / "frontend" / "dist"
 FICHEIRO_INDEX = PASTA_FRONTEND / "index.html"
 
@@ -75,6 +86,14 @@ app.mount(
     "/media/videos",
     StaticFiles(directory=str(PASTA_VIDEOS)),
     name="videos",
+)
+
+app.mount(
+    "/media/stories",
+    StaticFiles(
+        directory=str(PASTA_STORIES)
+    ),
+    name="stories",
 )
 
 
@@ -120,6 +139,8 @@ app.include_router(home_router)
 app.include_router(admin_router)
 app.include_router(oportunidades_router)
 app.include_router(groups_router)
+app.include_router(followers_router)
+app.include_router(stories_router)
 
 
 # ============================================================
