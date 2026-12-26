@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import "./admin.css";
+import CarenCentroComando from "./CarenCentroComando";
+import CarenNotificacoes from "./CarenNotificacoes";
 
 const SERVIDOR = import.meta.env.VITE_API_URL || (
   import.meta.env.DEV
@@ -17,6 +19,21 @@ export default function Admin({ onSair }) {
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
+
+  const [adminInfo, setAdminInfo] = useState(null);
+  const [carenEstado, setCarenEstado] = useState(null);
+  const [carenHistorico, setCarenHistorico] = useState([]);
+  const [carenAnalise, setCarenAnalise] = useState(null);
+  const [carenCarregando, setCarenCarregando] = useState(false);
+  const [carenErro, setCarenErro] = useState("");
+  const [carenSucesso, setCarenSucesso] = useState("");
+
+  const [paginas, setPaginas] = useState([]);
+  const [pesquisaPaginas, setPesquisaPaginas] = useState("");
+  const [paginasCarregando, setPaginasCarregando] = useState(false);
+  const [paginasErro, setPaginasErro] = useState("");
+  const [paginaSelecionada, setPaginaSelecionada] = useState(null);
+  const superAdmin = Boolean(adminInfo?.super_administrador);
 
   const token = sessionStorage.getItem("smartbook-admin-token");
 
@@ -44,6 +61,89 @@ export default function Admin({ onSair }) {
 
     return resultado;
   }, [token]);
+
+  const carregarEstadoAdmin = useCallback(async () => {
+    try {
+      const resultado = await pedido("/estado");
+      setAdminInfo(resultado);
+    } catch (e) {
+      setErro(e.message);
+    }
+  }, [pedido]);
+
+  const pedidoCaren = useCallback(async (rota, opcoes = {}) => {
+    const resposta = await fetch(`${SERVIDOR}/api/caren${rota}`, {
+      ...opcoes,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        ...(opcoes.headers || {}),
+      },
+    });
+
+    const resultado = await resposta.json().catch(() => ({}));
+
+    if (!resposta.ok) {
+      throw new Error(
+        resultado.detail || "Não foi possível comunicar com a CAREN."
+      );
+    }
+
+    return resultado;
+  }, [token]);
+
+  const carregarCaren = useCallback(async () => {
+    if (!superAdmin) return;
+
+    setCarenCarregando(true);
+    setCarenErro("");
+
+    try {
+      const [estado, historico] = await Promise.all([
+        pedidoCaren("/seguranca/ameacas/estado"),
+        pedidoCaren("/seguranca/ameacas/historico?limite=50"),
+      ]);
+
+      setCarenEstado(estado);
+      setCarenHistorico(
+        Array.isArray(historico.historico) ? historico.historico : []
+      );
+    } catch (e) {
+      setCarenErro(e.message);
+    } finally {
+      setCarenCarregando(false);
+    }
+  }, [pedidoCaren, superAdmin]);
+
+  const executarAnaliseCaren = useCallback(async () => {
+    if (!superAdmin) return;
+
+    setCarenCarregando(true);
+    setCarenErro("");
+    setCarenSucesso("");
+
+    try {
+      const resultado = await pedidoCaren(
+        "/seguranca/ameacas/analisar?janela_minutos=15",
+        { method: "POST" }
+      );
+
+      setCarenAnalise(resultado);
+      setCarenSucesso("Análise de segurança concluída.");
+      
+      const historico = await pedidoCaren(
+        "/seguranca/ameacas/historico?limite=50"
+      );
+
+      setCarenHistorico(
+        Array.isArray(historico.historico) ? historico.historico : []
+      );
+    } catch (e) {
+      setCarenErro(e.message);
+    } finally {
+      setCarenCarregando(false);
+    }
+  }, [pedidoCaren, superAdmin]);
 
   const carregarDashboard = useCallback(async () => {
     setCarregando(true);
@@ -80,10 +180,142 @@ export default function Admin({ onSair }) {
     }
   }, [pedido, pesquisa]);
 
+  const carregarPaginas = useCallback(async () => {
+    setPaginasCarregando(true);
+    setPaginasErro("");
+
+    try {
+      const resultado = await pedido("/paginas/lista");
+      setPaginas(Array.isArray(resultado.paginas) ? resultado.paginas : []);
+    } catch (e) {
+      setPaginasErro(e.message);
+    } finally {
+      setPaginasCarregando(false);
+    }
+  }, [pedido]);
+
+  async function executarAcaoPagina(rota, metodo = "POST", corpo = null) {
+    setPaginasErro("");
+
+    try {
+      await pedido(rota, {
+        method: metodo,
+        ...(corpo !== null
+          ? { body: JSON.stringify(corpo) }
+          : {}),
+      });
+
+      setPaginaSelecionada(null);
+      await carregarPaginas();
+      setSucesso("Operação concluída com sucesso.");
+    } catch (e) {
+      setPaginasErro(e.message);
+    }
+  }
+
+  async function suspenderPagina(pagina) {
+    const motivo = window.prompt("Indica o motivo da suspensão:");
+
+    if (!motivo || motivo.trim().length < 5) return;
+
+    if (!window.confirm("Confirmas a suspensão desta Página?")) return;
+
+    await executarAcaoPagina(
+      `/paginas/pagina/${pagina.pagina_id}/suspender`,
+      "POST",
+      { motivo: motivo.trim() }
+    );
+  }
+
+  async function bloquearPagina(pagina) {
+    const motivo = window.prompt("Indica o motivo do bloqueio:");
+
+    if (!motivo || motivo.trim().length < 5) return;
+
+    if (!window.confirm("Confirmas o BLOQUEIO desta Página?")) return;
+
+    await executarAcaoPagina(
+      `/paginas/pagina/${pagina.pagina_id}/bloquear`,
+      "POST",
+      { motivo: motivo.trim() }
+    );
+  }
+
+  async function reverterPagina(pagina) {
+    const motivo = window.prompt("Indica o motivo da reversão para conta Normal:");
+
+    if (!motivo || motivo.trim().length < 5) return;
+
+    if (!window.confirm(
+      "A conta regressará ao tipo Normal. Os conteúdos e o histórico serão preservados. Continuar?"
+    )) return;
+
+    await executarAcaoPagina(
+      `/paginas/pagina/${pagina.pagina_id}/reverter-normal`,
+      "POST",
+      { motivo: motivo.trim() }
+    );
+  }
+
+  async function reativarPagina(pagina) {
+    if (!window.confirm("Confirmas a reativação desta Página?")) return;
+
+    await executarAcaoPagina(
+      `/paginas/pagina/${pagina.pagina_id}/reativar`
+    );
+  }
+
+  async function aprovarPagamento(pagamentoId) {
+    if (!window.confirm("Confirmas que verificaste a transferência bancária e pretendes aprovar este pagamento?")) return;
+
+    await executarAcaoPagina(
+      `/paginas/pagamento/${pagamentoId}/aprovar`
+    );
+  }
+
+  async function rejeitarPagamento(pagamentoId) {
+    const motivo = window.prompt("Indica o motivo da rejeição:");
+
+    if (!motivo || motivo.trim().length < 5) return;
+
+    await executarAcaoPagina(
+      `/paginas/pagamento/${pagamentoId}/rejeitar`,
+      "POST",
+      { motivo: motivo.trim() }
+    );
+  }
+
+  async function eliminarPagina(pagina) {
+    const confirmacao = window.prompt(
+      `Esta operação elimina definitivamente a Página de @${pagina.username}, os pagamentos associados e os comprovativos.\n\nA conta do utilizador será preservada.\n\nEscreve exatamente: ELIMINAR PERMANENTEMENTE`
+    );
+
+    if (confirmacao !== "ELIMINAR PERMANENTEMENTE") {
+      return;
+    }
+
+    await executarAcaoPagina(
+      `/paginas/pagina/${pagina.pagina_id}/eliminar?confirmacao=${encodeURIComponent(confirmacao)}`,
+      "DELETE"
+    );
+  }
+  useEffect(() => {
+    carregarEstadoAdmin();
+  }, [carregarEstadoAdmin]);
+
   useEffect(() => {
     if (aba === "dashboard") carregarDashboard();
     if (aba === "utilizadores") carregarUtilizadores();
-  }, [aba, carregarDashboard, carregarUtilizadores]);
+    if (aba === "paginas") carregarPaginas();
+    if (aba === "caren" && superAdmin) carregarCaren();
+  }, [
+    aba,
+    carregarDashboard,
+    carregarUtilizadores,
+    carregarPaginas,
+    carregarCaren,
+    superAdmin,
+  ]);
 
   async function alterarEstado(utilizador) {
     const acao = utilizador.ativo ? "suspender" : "ativar";
@@ -118,8 +350,12 @@ export default function Admin({ onSair }) {
   const menu = [
     { id: "dashboard", icon: "▦", texto: "Visão geral" },
     { id: "utilizadores", icon: "♙", texto: "Utilizadores" },
+    { id: "paginas", icon: "▣", texto: "Páginas Públicas" },
     { id: "relatorios", icon: "▤", texto: "Relatórios" },
     { id: "seguranca", icon: "⬡", texto: "Segurança" },
+    ...(superAdmin
+      ? [{ id: "caren", icon: "✳", texto: "CAREN IA" }]
+      : []),
     { id: "definicoes", icon: "⚙", texto: "Definições" },
   ];
 
@@ -182,6 +418,8 @@ export default function Admin({ onSair }) {
             <button className="adm-atualizar" onClick={() => {
               if (aba === "dashboard") carregarDashboard();
               if (aba === "utilizadores") carregarUtilizadores();
+              if (aba === "paginas") carregarPaginas();
+              if (aba === "caren") carregarCaren();
             }}>
               ↻ Atualizar
             </button>
@@ -339,6 +577,219 @@ export default function Admin({ onSair }) {
             </div>
           )}
 
+          {aba === "paginas" && (
+            <div className="adm-card adm-paginas">
+              <div className="adm-card-header">
+                <div>
+                  <h2>Gestão de Páginas Públicas</h2>
+                  <p>Administra titulares, assinaturas, pagamentos e estado das Páginas.</p>
+                </div>
+                <span className="adm-contador">
+                  {paginas.length} páginas
+                </span>
+              </div>
+
+              {paginasErro && (
+                <div className="adm-alerta erro">{paginasErro}</div>
+              )}
+
+              <div className="adm-paginas-resumo">
+                <div>
+                  <span>Total</span>
+                  <strong>{paginas.length}</strong>
+                </div>
+                <div>
+                  <span>Ativas</span>
+                  <strong>{paginas.filter(p => p.estado === "ativa").length}</strong>
+                </div>
+                <div>
+                  <span>Suspensas</span>
+                  <strong>{paginas.filter(p => p.estado === "suspensa").length}</strong>
+                </div>
+                <div>
+                  <span>Bloqueadas</span>
+                  <strong>{paginas.filter(p => p.estado === "bloqueada").length}</strong>
+                </div>
+              </div>
+
+              <div className="adm-pesquisa">
+                <input
+                  value={pesquisaPaginas}
+                  onChange={(e) => setPesquisaPaginas(e.target.value)}
+                  placeholder="Pesquisar por nome ou username..."
+                />
+                <button onClick={carregarPaginas}>Atualizar</button>
+              </div>
+
+              {paginasCarregando ? (
+                <p className="adm-vazio">A carregar Páginas Públicas...</p>
+              ) : (
+                <div className="adm-paginas-lista">
+                  {paginas
+                    .filter(p => {
+                      const termo = pesquisaPaginas.toLowerCase();
+                      return (
+                        (p.nome || "").toLowerCase().includes(termo) ||
+                        (p.username || "").toLowerCase().includes(termo) ||
+                        String(p.utilizador_id).includes(termo)
+                      );
+                    })
+                    .map(p => (
+                      <article className="adm-pagina-item" key={p.pagina_id}>
+                        <div className="adm-pagina-topo">
+                          <div>
+                            <h3>{p.nome}</h3>
+                            <span>@{p.username || "sem-username"}</span>
+                            <small>Conta #{p.utilizador_id} · Página #{p.pagina_id}</small>
+                          </div>
+
+                          <span className={`adm-badge ${
+                            p.estado === "ativa" ? "ativo" :
+                            p.estado === "bloqueada" ? "suspenso" : "pendente"
+                          }`}>
+                            {p.estado}
+                          </span>
+                        </div>
+
+                        <div className="adm-pagina-dados">
+                          <div>
+                            <span>Expiração</span>
+                            <strong>
+                              {p.data_expiracao
+                                ? new Date(p.data_expiracao).toLocaleDateString("pt-PT")
+                                : "Sem data"}
+                            </strong>
+                          </div>
+                          <div>
+                            <span>Pagamentos</span>
+                            <strong>{p.total_pagamentos}</strong>
+                          </div>
+                          <div>
+                            <span>Conta do titular</span>
+                            <strong>{p.utilizador_ativo ? "Ativa" : "Suspensa"}</strong>
+                          </div>
+                        </div>
+
+                        <div className="adm-pagina-acoes">
+                          <button
+                            className="adm-acao"
+                            onClick={() => setPaginaSelecionada(
+                              paginaSelecionada?.pagina_id === p.pagina_id ? null : p
+                            )}
+                          >
+                            {paginaSelecionada?.pagina_id === p.pagina_id
+                              ? "Fechar detalhes"
+                              : "Ver detalhes"}
+                          </button>
+
+                          {p.estado === "ativa" && (
+                            <button className="adm-acao suspender" onClick={() => suspenderPagina(p)}>
+                              Suspender
+                            </button>
+                          )}
+
+                          {p.estado !== "bloqueada" && p.estado !== "convertida_normal" && (
+                            <button className="adm-acao suspender" onClick={() => bloquearPagina(p)}>
+                              Bloquear
+                            </button>
+                          )}
+
+                          {(p.estado === "suspensa" || p.estado === "bloqueada") && (
+                            <button className="adm-acao ativar" onClick={() => reativarPagina(p)}>
+                              Reativar
+                            </button>
+                          )}
+
+                          {p.estado !== "convertida_normal" && (
+                            <button className="adm-acao suspender" onClick={() => reverterPagina(p)}>
+                              Conta Normal
+                            </button>
+                          )}
+
+                          <button className="adm-acao suspender" onClick={() => eliminarPagina(p)}>
+                            Eliminar
+                          </button>
+                        </div>
+
+                        {paginaSelecionada?.pagina_id === p.pagina_id && (
+                          <div className="adm-pagina-detalhes">
+                            <h4>Dados do titular</h4>
+                            <p><strong>E-mail:</strong> {p.email || "Não disponível"}</p>
+                            <p><strong>Descrição:</strong> {p.descricao || "Sem descrição"}</p>
+                            <p><strong>Motivo de suspensão/bloqueio:</strong> {p.motivo_suspensao || "Nenhum"}</p>
+
+                            <h4>Pagamentos e comprovativos</h4>
+
+                            {p.pagamentos?.length ? (
+                              p.pagamentos.map(pg => (
+                                <div className="adm-pagamento-item" key={pg.id}>
+                                  <div>
+                                    <strong>{pg.plano} · {Number(pg.valor).toLocaleString("pt-PT")} {pg.moeda}</strong>
+                                    <span>Estado: {pg.estado}</span>
+                                    <small>
+                                      {pg.criado_em
+                                        ? new Date(pg.criado_em).toLocaleString("pt-PT")
+                                        : ""}
+                                    </small>
+                                    <a
+                                      href={`${SERVIDOR}${pg.comprovativo_url}`}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                    >
+                                      Consultar comprovativo
+                                    </a>
+                                  </div>
+
+                                  {pg.estado !== "confirmado" && pg.estado !== "rejeitado" && (
+                                    <div className="adm-pagamento-acoes">
+                                      <button
+                                        className="adm-acao ativar"
+                                        onClick={() => aprovarPagamento(pg.id)}
+                                      >
+                                        Aprovar
+                                      </button>
+                                      <button
+                                        className="adm-acao suspender"
+                                        onClick={() => rejeitarPagamento(pg.id)}
+                                      >
+                                        Rejeitar
+                                      </button>
+                                    </div>
+                                  )}
+                                </div>
+                              ))
+                            ) : (
+                              <p className="adm-vazio">Sem pagamentos registados.</p>
+                            )}
+
+                            <h4>Histórico de assinaturas</h4>
+
+                            {p.assinaturas?.length ? (
+                              p.assinaturas.map(a => (
+                                <div className="adm-pagamento-item" key={a.id}>
+                                  <strong>{a.plano} · {a.estado}</strong>
+                                  <span>
+                                    Início: {a.inicio ? new Date(a.inicio).toLocaleDateString("pt-PT") : "—"}
+                                    {" · "}
+                                    Fim: {a.fim ? new Date(a.fim).toLocaleDateString("pt-PT") : "—"}
+                                  </span>
+                                </div>
+                              ))
+                            ) : (
+                              <p className="adm-vazio">Sem assinaturas registadas.</p>
+                            )}
+                          </div>
+                        )}
+                      </article>
+                    ))}
+
+                  {paginas.length === 0 && (
+                    <p className="adm-vazio">Ainda não existem Páginas Públicas.</p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
           {aba === "relatorios" && (
             <div className="adm-card">
               <h2>Relatórios da plataforma</h2>
@@ -369,6 +820,218 @@ export default function Admin({ onSair }) {
                 <span className="adm-badge ativo">Ativa</span>
               </div>
               <p className="adm-nota">Esta secção apresenta apenas controlos já implementados. Deteção de abusos, denúncias e auditoria detalhada exigem funcionalidades adicionais no backend.</p>
+            </div>
+          )}
+
+          {aba === "caren" && (
+            <div className="carenPainelIntegrado">
+              {!superAdmin ? (
+                <div className="adm-card">
+                  <h2>Acesso restrito</h2>
+                  <p>Este painel está reservado ao Super Administrador.</p>
+                </div>
+              ) : (
+                <>
+                  <CarenNotificacoes />
+                  <CarenCentroComando />
+                  <div className="caren-admin-hero">
+                    <div>
+                      <span className="caren-admin-etiqueta">
+                        INTELIGÊNCIA ARTIFICIAL · SEGURANÇA
+                      </span>
+                      <h2>Centro de controlo CAREN</h2>
+                      <p>
+                        Monitorização, análise de ameaças e histórico
+                        de segurança do SMART BOOK.
+                      </p>
+                    </div>
+                    <div className="caren-admin-simbolo">✳</div>
+                  </div>
+
+                  {carenErro && (
+                    <div className="adm-alerta erro">{carenErro}</div>
+                  )}
+
+                  {carenSucesso && (
+                    <div className="adm-alerta sucesso">{carenSucesso}</div>
+                  )}
+
+                  <div className="caren-admin-indicadores">
+                    <div className="caren-admin-indicador">
+                      <span>Motor de segurança</span>
+                      <strong>
+                        {carenEstado?.estado || "A verificar"}
+                      </strong>
+                      <small>CAREN SECURITY ENGINE</small>
+                    </div>
+
+                    <div className="caren-admin-indicador">
+                      <span>Análise automática</span>
+                      <strong>
+                        {carenEstado?.analise_automatica ? "Ativa" : "Desativada"}
+                      </strong>
+                      <small>Estado comunicado pelo servidor</small>
+                    </div>
+
+                    <div className="caren-admin-indicador">
+                      <span>Bloqueio automático</span>
+                      <strong>
+                        {carenEstado?.bloqueio_automatico ? "Ativo" : "Desativado"}
+                      </strong>
+                      <small>Sem ações automáticas de bloqueio</small>
+                    </div>
+
+                    <div className="caren-admin-indicador">
+                      <span>Registos no histórico</span>
+                      <strong>{carenHistorico.length}</strong>
+                      <small>Últimas avaliações guardadas</small>
+                    </div>
+                  </div>
+
+                  <div className="adm-card caren-admin-card">
+                    <div className="adm-card-header">
+                      <div>
+                        <h3>Análise de ameaças</h3>
+                        <p>
+                          Analisa os incidentes registados nos últimos
+                          15 minutos.
+                        </p>
+                      </div>
+
+                      <button
+                        className="adm-botao-principal caren-admin-botao"
+                        onClick={executarAnaliseCaren}
+                        disabled={carenCarregando}
+                      >
+                        {carenCarregando
+                          ? "A analisar..."
+                          : "Executar análise"}
+                      </button>
+                    </div>
+
+                    {carenAnalise && (
+                      <>
+                        <div className="caren-admin-resumo">
+                          <div>
+                            <span>Incidentes analisados</span>
+                            <strong>
+                              {carenAnalise.total_incidentes_analisados ?? 0}
+                            </strong>
+                          </div>
+                          <div>
+                            <span>Origens analisadas</span>
+                            <strong>
+                              {carenAnalise.origens_analisadas ?? 0}
+                            </strong>
+                          </div>
+                          <div>
+                            <span>Ameaças identificadas</span>
+                            <strong>
+                              {carenAnalise.ameacas?.length ?? 0}
+                            </strong>
+                          </div>
+                        </div>
+
+                        <p className="caren-admin-data">
+                          Análise realizada:{" "}
+                          {carenAnalise.analisado_em
+                            ? new Date(carenAnalise.analisado_em).toLocaleString("pt-PT")
+                            : "—"}
+                        </p>
+
+                        <div className="caren-admin-ameacas">
+                          {(carenAnalise.ameacas || []).map((ameaca, indice) => (
+                            <article
+                              className="caren-admin-ameaca"
+                              key={`${ameaca.origem_hash}-${indice}`}
+                            >
+                              <div className="caren-admin-ameaca-topo">
+                                <span className={`caren-nivel ${String(ameaca.nivel || "").toLowerCase()}`}>
+                                  {ameaca.nivel}
+                                </span>
+                                <strong>
+                                  {ameaca.total_eventos} eventos
+                                </strong>
+                              </div>
+
+                              <p>{ameaca.descricao}</p>
+                              <small>{ameaca.recomendacao}</small>
+                              <code>
+                                Origem identificada: {ameaca.origem_hash}
+                              </code>
+                            </article>
+                          ))}
+
+                          {(!carenAnalise.ameacas ||
+                            carenAnalise.ameacas.length === 0) && (
+                            <p className="adm-vazio">
+                              Não foram identificadas ameaças nos incidentes
+                              analisados.
+                            </p>
+                          )}
+                        </div>
+                      </>
+                    )}
+
+                    {!carenAnalise && !carenCarregando && (
+                      <p className="adm-vazio">
+                        Executa uma análise para consultar os resultados.
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="adm-card caren-admin-card">
+                    <div className="adm-card-header">
+                      <div>
+                        <h3>Histórico de segurança</h3>
+                        <p>
+                          Avaliações anteriormente guardadas pela CAREN.
+                        </p>
+                      </div>
+                      <span className="adm-contador">
+                        {carenHistorico.length} registos
+                      </span>
+                    </div>
+
+                    {carenHistorico.length > 0 ? (
+                      <div className="caren-admin-historico">
+                        {carenHistorico.map((item) => (
+                          <article key={item.id}>
+                            <div>
+                              <span className={`caren-nivel ${String(item.nivel || "").toLowerCase()}`}>
+                                {item.nivel}
+                              </span>
+                              <strong>{item.total_eventos} eventos</strong>
+                            </div>
+                            <p>{item.descricao}</p>
+                            <small>{item.recomendacao}</small>
+                            <time>
+                              {item.criado_em
+                                ? new Date(item.criado_em).toLocaleString("pt-PT")
+                                : "Data indisponível"}
+                            </time>
+                          </article>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="adm-vazio">
+                        Ainda não existem avaliações guardadas.
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="caren-admin-nota">
+                    <strong>Controlo e responsabilidade</strong>
+                    <p>
+                      A análise atual utiliza regras de classificação
+                      baseadas nos incidentes registados. Não executa
+                      bloqueios automáticos nem alterações ao código.
+                      As medidas de contenção devem continuar sujeitas
+                      a autorização e auditoria.
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
           )}
 
@@ -407,3 +1070,7 @@ function Stat({ icon, titulo, valor, descricao }) {
     </div>
   );
 }
+
+
+
+

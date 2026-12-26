@@ -15,6 +15,14 @@ from app.security.auth import (
     verificar_password,
 )
 from fastapi import APIRouter, Depends, HTTPException, status
+
+from fastapi import Request
+from app.security.caren_monitorizacao import (
+    verificar_limite_login,
+    registar_falha_login,
+    limpar_falhas_login,
+)
+
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
@@ -105,15 +113,32 @@ def registar_utilizador(
     }
 
 
+
 @router.post(
     "/login",
     response_model=RespostaAutenticacao,
 )
 def iniciar_sessao(
     dados: LoginUtilizador,
+    request: Request,
     db: Session = Depends(obter_sessao),
 ):
     identificador = dados.identificador.strip().lower()
+
+    origem = (
+        request.client.host
+        if request.client
+        else "origem_desconhecida"
+    )
+
+    if not verificar_limite_login(origem, identificador):
+        raise HTTPException(
+            status_code=429,
+            detail=(
+                "Demasiadas tentativas falhadas. "
+                "Aguarda alguns minutos antes de tentar novamente."
+            ),
+        )
 
     utilizador = db.query(User).filter(
         or_(
@@ -129,6 +154,11 @@ def iniciar_sessao(
             utilizador.password_hash,
         )
     ):
+        registar_falha_login(
+            origem,
+            identificador,
+        )
+
         raise HTTPException(
             status_code=401,
             detail="Credenciais inválidas.",
@@ -139,6 +169,11 @@ def iniciar_sessao(
             status_code=403,
             detail="Esta conta encontra-se desativada.",
         )
+
+    limpar_falhas_login(
+        origem,
+        identificador,
+    )
 
     token = criar_token_acesso(
         utilizador_id=utilizador.id,

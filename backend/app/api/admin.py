@@ -1,7 +1,4 @@
-
-import os
-from datetime import UTC, datetime, timedelta
-from pathlib import Path
+﻿from datetime import UTC, datetime, timedelta
 
 import jwt
 from app.database.connection import obter_sessao
@@ -13,18 +10,11 @@ from app.security.auth import (
     validar_token_acesso,
     verificar_password,
 )
-from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-ROOT_DIR = Path(__file__).resolve().parents[3]
-load_dotenv(ROOT_DIR / ".env", override=True)
-
 router = APIRouter(prefix="/api/adm", tags=["ADM"])
-
-ADMIN_EMAIL = os.getenv("SMARTBOOK_ADMIN_EMAIL", "").strip().lower()
-ADMIN_PASSWORD_HASH = os.getenv("SMARTBOOK_ADMIN_PASSWORD_HASH", "")
 
 
 def obter_db():
@@ -53,82 +43,64 @@ def exigir_admin(
     if payload.get("tipo") != "admin":
         raise HTTPException(
             status_code=403,
-            detail="Acesso exclusivo ao administrador.",
+            detail="Acesso exclusivo à administração.",
         )
 
-    user_id = int(payload["sub"])
+    try:
+        user_id = int(payload["sub"])
+    except (KeyError, TypeError, ValueError):
+        raise HTTPException(
+            status_code=401,
+            detail="Token administrativo inválido.",
+        )
 
     admin = db.query(User).filter(User.id == user_id).first()
 
-    if not admin or not admin.ativo or not admin.administrador:
+    if (
+        not admin
+        or not admin.ativo
+        or not (admin.administrador or admin.super_administrador)
+    ):
         raise HTTPException(
             status_code=403,
             detail="Conta administrativa inválida ou suspensa.",
         )
 
-    if admin.email.lower() != ADMIN_EMAIL:
-        raise HTTPException(
-            status_code=403,
-            detail="Esta conta não está autorizada no sistema ADM.",
-        )
-
     return admin
+
 
 @router.post("/login")
 def login_adm(
     dados: LoginADM,
     db: Session = Depends(obter_db),
 ):
-    if not ADMIN_EMAIL or not ADMIN_PASSWORD_HASH:
-        raise HTTPException(
-            status_code=503,
-            detail="Configuração administrativa incompleta no .env.",
-        )
-
     email = dados.email.strip().lower()
-
-    if email != ADMIN_EMAIL:
-        print("[ADM DEBUG] O e-mail recebido não corresponde ao configurado.")
-        raise HTTPException(
-            status_code=401,
-            detail="Credenciais administrativas inválidas.",
-        )
 
     admin = (
         db.query(User)
-        .filter(User.email == ADMIN_EMAIL)
+        .filter(User.email == email)
         .first()
     )
 
     if not admin:
-        print("[ADM DEBUG] Conta não encontrada.")
         raise HTTPException(
             status_code=401,
             detail="Credenciais administrativas inválidas.",
         )
 
-    password_env_ok = verificar_password(
-        dados.password,
-        ADMIN_PASSWORD_HASH,
-    )
+    if not admin.ativo:
+        raise HTTPException(
+            status_code=403,
+            detail="Esta conta encontra-se suspensa.",
+        )
 
-    password_db_ok = verificar_password(
-        dados.password,
-        admin.password_hash,
-    )
+    if not (admin.administrador or admin.super_administrador):
+        raise HTTPException(
+            status_code=403,
+            detail="Esta conta não tem permissões administrativas.",
+        )
 
-    print("[ADM DEBUG] Conta encontrada:", admin.id)
-    print("[ADM DEBUG] Conta ativa:", admin.ativo)
-    print("[ADM DEBUG] É administrador:", admin.administrador)
-    print("[ADM DEBUG] Palavra-passe válida no .env:", password_env_ok)
-    print("[ADM DEBUG] Palavra-passe válida na conta:", password_db_ok)
-
-    if (
-        not admin.ativo
-        or not admin.administrador
-        or not password_env_ok
-        or not password_db_ok
-    ):
+    if not verificar_password(dados.password, admin.password_hash):
         raise HTTPException(
             status_code=401,
             detail="Credenciais administrativas inválidas.",
@@ -141,6 +113,7 @@ def login_adm(
             "sub": str(admin.id),
             "username": admin.username,
             "tipo": "admin",
+            "super_administrador": bool(admin.super_administrador),
             "iat": agora,
             "exp": agora + timedelta(hours=2),
         },
@@ -155,7 +128,10 @@ def login_adm(
         "administrador": {
             "id": admin.id,
             "nome": admin.nome_completo,
+            "username": admin.username,
             "email": admin.email,
+            "super_administrador": bool(admin.super_administrador),
+            "permissoes": admin.permissoes or [],
         },
     }
 
@@ -165,8 +141,11 @@ def estado_adm(admin: User = Depends(exigir_admin)):
     return {
         "autenticado": True,
         "tipo": "admin",
+        "id": admin.id,
         "nome": admin.nome_completo,
         "email": admin.email,
+        "super_administrador": bool(admin.super_administrador),
+        "permissoes": admin.permissoes or [],
     }
 
 
@@ -191,7 +170,10 @@ def dashboard(
 
     administradores = (
         db.query(User)
-        .filter(User.administrador.is_(True))
+        .filter(
+            (User.administrador.is_(True))
+            | (User.super_administrador.is_(True))
+        )
         .count()
     )
 
@@ -244,6 +226,8 @@ def listar_utilizadores(
                 "email": u.email,
                 "ativo": u.ativo,
                 "administrador": u.administrador,
+                "super_administrador": bool(u.super_administrador),
+                "permissoes": u.permissoes or [],
                 "data_registo": (
                     u.data_registo.isoformat()
                     if u.data_registo
@@ -274,16 +258,22 @@ def alterar_estado_utilizador(
             detail="Utilizador não encontrado.",
         )
 
+    if utilizador.super_administrador:
+        raise HTTPException(
+            status_code=403,
+            detail="A conta Super ADM está protegida.",
+        )
+
     if utilizador.id == admin.id:
         raise HTTPException(
             status_code=400,
-            detail="Não podes suspender a tua própria conta administrativa.",
+            detail="Não podes suspender a tua própria conta.",
         )
 
-    if utilizador.administrador:
+    if utilizador.administrador and not admin.super_administrador:
         raise HTTPException(
             status_code=403,
-            detail="Esta operação não pode suspender outra conta administrativa.",
+            detail="Só o Super ADM pode alterar outra conta administrativa.",
         )
 
     utilizador.ativo = dados.ativo

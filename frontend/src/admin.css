@@ -687,3 +687,437 @@
     flex-basis: 70%;
   }
 }
+
+/* =====================================================
+   CAREN - CENTRO DE CONTROLO DO SUPER ADM
+===================================================== */
+
+.carenPainelIntegrado {
+  display: grid;
+  gap: 22px;
+}
+
+.caren-admin-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 32px;
+  border: 1px solid #80652b;
+  border-radius: 15px;
+  color: #f8f1df;
+  background: linear-gradient(125deg, #11100d, #292114 65%, #17130d);
+}
+
+.caren-admin-etiqueta {
+  color: #d9b65c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.caren-admin-hero h2 {
+  margin: 12px 0;
+  color: #f4d78b;
+  font-size: 27px;
+}
+
+.caren-admin-hero p {
+  max-width: 650px;
+  margin: 0;
+  color: #c7bfae;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.caren-admin-simbolo {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #b18b3d;
+  border-radius: 20px;
+  color: #f1d58d;
+  font-size: 43px;
+  background: #c39a3014;
+}
+
+.caren-admin-indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.caren-admin-indicador {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #40351f;
+  border-radius: 12px;
+  background: #171612;
+}
+
+.caren-admin-indicador span,
+.caren-admin-indicador strong,
+.caren-admin-indicador small {
+  display: block;
+}
+
+.caren-admin-indicador span {
+  color: #bdb5a4;
+  font-size: 11px;
+}
+
+.caren-admin-indicador strong {
+  margin: 13px 0 8px;
+  color: #e7c36d;
+  font-size: 22px;
+}
+
+.caren-admin-indicador small {
+  color: #888171;
+  font-size: 9px;
+}
+
+.caren-admin-card {
+  border-color: #ded1b1;
+}
+
+.caren-admin-botao {
+  background: #8c6a26;
+}
+
+.caren-admin-botao:hover {
+  background: #a78132;
+}
+
+.caren-admin-botao:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.caren-admin-resumo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.caren-admin-resumo > div {
+  padding: 17px;
+  border: 1px solid #e9dfc8;
+  border-radius: 9px;
+  background: #faf8f2;
+}
+
+.caren-admin-resumo span,
+.caren-admin-resumo strong {
+  display: block;
+}
+
+.caren-admin-resumo span {
+  color: #82765e;
+  font-size: 11px;
+}
+
+.caren-admin-resumo strong {
+  margin-top: 9px;
+  color: #302719;
+  font-size: 25px;
+}
+
+.caren-admin-data {
+  color: #85795f;
+  font-size: 11px;
+}
+
+.caren-admin-ameacas,
+.caren-admin-historico {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.caren-admin-ameaca,
+.caren-admin-historico article {
+  padding: 17px;
+  border: 1px solid #e9e1d1;
+  border-radius: 10px;
+  background: #fffdf8;
+}
+
+.caren-admin-ameaca-topo,
+.caren-admin-historico article > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.caren-admin-ameaca p,
+.caren-admin-historico article p {
+  margin: 13px 0 7px;
+  color: #393326;
+  font-size: 13px;
+}
+
+.caren-admin-ameaca small,
+.caren-admin-historico article small {
+  display: block;
+  color: #81765f;
+  line-height: 1.6;
+  font-size: 11px;
+}
+
+.caren-admin-ameaca code {
+  display: block;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+  color: #766443;
+  font-size: 10px;
+}
+
+.caren-admin-historico time {
+  display: block;
+  margin-top: 12px;
+  color: #93866d;
+  font-size: 10px;
+}
+
+.caren-nivel {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.caren-nivel.baixo {
+  color: #08794e;
+  background: #e2f8ed;
+}
+
+.caren-nivel.medio {
+  color: #946400;
+  background: #fff2ce;
+}
+
+.caren-nivel.alto {
+  color: #b45309;
+  background: #ffead5;
+}
+
+.caren-nivel.critico {
+  color: #b42335;
+  background: #ffeaed;
+}
+
+.caren-admin-nota {
+  padding: 20px;
+  border: 1px solid #8c6a26;
+  border-radius: 10px;
+  background: #191711;
+}
+
+.caren-admin-nota strong {
+  color: #e4c477;
+  font-size: 13px;
+}
+
+.caren-admin-nota p {
+  margin-bottom: 0;
+  color: #c7beab;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+  .caren-admin-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .caren-admin-hero {
+    padding: 22px;
+  }
+
+  .caren-admin-simbolo {
+    width: 52px;
+    height: 52px;
+    font-size: 30px;
+  }
+
+  .caren-admin-indicadores {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .caren-admin-resumo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   GESTÃO DE PÁGINAS PÚBLICAS — ADM
+========================================================= */
+
+.adm-paginas-resumo {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.adm-paginas-resumo > div {
+  padding: 17px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.adm-paginas-resumo span,
+.adm-pagina-dados span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.adm-paginas-resumo strong {
+  font-size: 25px;
+  color: #172033;
+}
+
+.adm-paginas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.adm-pagina-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 19px;
+  background: #fff;
+}
+
+.adm-pagina-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.adm-pagina-topo h3 {
+  margin: 0 0 5px;
+  color: #172033;
+}
+
+.adm-pagina-topo span,
+.adm-pagina-topo small {
+  display: block;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.adm-pagina-dados {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  padding: 17px 0;
+  margin-top: 12px;
+  border-top: 1px solid #edf0f4;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.adm-pagina-dados div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm-pagina-dados strong {
+  color: #172033;
+  font-size: 14px;
+}
+
+.adm-pagina-acoes,
+.adm-pagamento-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.adm-pagina-detalhes {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.adm-pagina-detalhes h4 {
+  margin: 17px 0 12px;
+  color: #172033;
+}
+
+.adm-pagina-detalhes h4:first-child {
+  margin-top: 0;
+}
+
+.adm-pagamento-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 14px;
+  margin-bottom: 9px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.adm-pagamento-item > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.adm-pagamento-item span,
+.adm-pagamento-item small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.adm-pagamento-item a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.adm-pagamento-item a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .adm-paginas-resumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adm-pagina-dados {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-pagina-topo {
+    flex-direction: column;
+  }
+
+  .adm-pagamento-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+

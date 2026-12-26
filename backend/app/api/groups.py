@@ -65,6 +65,32 @@ TAMANHO_MAXIMO_IMAGEM = 5 * 1024 * 1024
 
 
 # ============================================================
+# ARMAZENAMENTO DE AUDIO DAS MENSAGENS DE GRUPO
+# ============================================================
+
+PASTA_AUDIO_GRUPOS = PASTA_IMAGENS_GRUPOS / "audio"
+
+PASTA_AUDIO_GRUPOS.mkdir(
+    parents=True,
+    exist_ok=True,
+)
+
+TIPOS_AUDIO_PERMITIDOS = {
+    "audio/webm": ".webm",
+    "audio/ogg": ".ogg",
+    "application/ogg": ".ogg",
+    "audio/mp4": ".m4a",
+    "audio/mpeg": ".mp3",
+    "audio/mp3": ".mp3",
+    "audio/wav": ".wav",
+    "audio/x-wav": ".wav",
+    "audio/aac": ".aac",
+}
+
+TAMANHO_MAXIMO_AUDIO = 10 * 1024 * 1024
+
+
+# ============================================================
 # ATUALIZAR FOTOGRAFIA OU CAPA DO GRUPO
 # POST /api/grupos/{grupo_id}/imagem
 # ============================================================
@@ -612,6 +638,7 @@ def listar_mensagens(
                 if remetente else None
             ),
             "conteudo": mensagem.conteudo,
+            "audio_url": mensagem.audio_url,
             "data_criacao": mensagem.data_criacao.isoformat(),
             "minha": mensagem.remetente_id == atual.id,
         })
@@ -666,9 +693,160 @@ def enviar_mensagem(
         "remetente_id": mensagem.remetente_id,
         "remetente": dados_utilizador(atual),
         "conteudo": mensagem.conteudo,
+        "audio_url": mensagem.audio_url,
         "data_criacao": mensagem.data_criacao.isoformat(),
         "minha": True,
     }
+
+
+# ============================================================
+# ENVIAR MENSAGEM DE AUDIO
+# POST /api/grupos/{grupo_id}/mensagens/audio
+# ============================================================
+
+@router.post(
+    "/{grupo_id}/mensagens/audio",
+    status_code=status.HTTP_201_CREATED,
+)
+async def enviar_audio_grupo(
+    grupo_id: int,
+    ficheiro_audio: UploadFile = File(...),
+    atual: User = Depends(obter_utilizador_atual),
+    db: Session = Depends(obter_sessao),
+):
+    verificar_grupo(db, grupo_id)
+
+    if not verificar_participante(db, grupo_id, atual.id):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="N?o ?s participante deste grupo.",
+        )
+
+    extensao = TIPOS_AUDIO_PERMITIDOS.get(
+        (ficheiro_audio.content_type or "").lower().split(";")[0].strip()
+    )
+
+    if not extensao:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Formato de ?udio n?o permitido.",
+        )
+
+    conteudo = await ficheiro_audio.read(
+        TAMANHO_MAXIMO_AUDIO + 1
+    )
+
+    if not conteudo:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="O ficheiro de ?udio est? vazio.",
+        )
+
+    if len(conteudo) > TAMANHO_MAXIMO_AUDIO:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail="O ?udio n?o pode ultrapassar 10 MB.",
+        )
+
+    # Verifica??o b?sica da assinatura do conte?do.
+    assinaturas = {
+        ".webm": (b"\x1a\x45\xdf\xa3",),
+        ".ogg": (b"OggS",),
+        ".m4a": (b"ftyp",),
+        ".mp3": (b"ID3",),
+        ".wav": (b"RIFF",),
+        ".aac": (),
+    }
+
+    assinaturas_validas = assinaturas.get(extensao, ())
+
+    assinatura_valida = False
+
+    if extensao == ".m4a":
+        assinatura_valida = (
+            len(conteudo) >= 12
+            and conteudo[4:8] == b"ftyp"
+        )
+
+    elif extensao == ".mp3":
+        assinatura_valida = (
+            conteudo.startswith(b"ID3")
+            or (
+                len(conteudo) >= 2
+                and conteudo[0] == 0xFF
+                and (conteudo[1] & 0xE0) == 0xE0
+            )
+        )
+
+    elif extensao == ".wav":
+        assinatura_valida = (
+            len(conteudo) >= 12
+            and conteudo.startswith(b"RIFF")
+            and conteudo[8:12] == b"WAVE"
+        )
+
+    elif extensao == ".aac":
+        assinatura_valida = (
+            len(conteudo) >= 2
+            and conteudo[0] == 0xFF
+            and (conteudo[1] & 0xF6) == 0xF0
+        )
+
+    else:
+        assinatura_valida = any(
+            conteudo.startswith(assinatura)
+            for assinatura in assinaturas_validas
+        )
+
+    if not assinatura_valida:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="O conte?do n?o corresponde a um ?udio v?lido.",
+        )
+
+    nome_ficheiro = f"{uuid.uuid4().hex}{extensao}"
+
+    destino = PASTA_AUDIO_GRUPOS / nome_ficheiro
+
+    caminho_publico = (
+        f"/media/grupos/audio/{nome_ficheiro}"
+    )
+
+    try:
+        destino.write_bytes(conteudo)
+
+        mensagem = MensagemGrupo(
+            grupo_id=grupo_id,
+            remetente_id=atual.id,
+            conteudo="Mensagem de áudio",
+            audio_url=caminho_publico,
+        )
+
+        db.add(mensagem)
+        db.commit()
+        db.refresh(mensagem)
+
+        return {
+            "mensagem": "?udio enviado com sucesso.",
+            "id": mensagem.id,
+            "grupo_id": mensagem.grupo_id,
+            "remetente_id": mensagem.remetente_id,
+            "remetente": dados_utilizador(atual),
+            "conteudo": mensagem.conteudo,
+            "audio_url": mensagem.audio_url,
+            "data_criacao": mensagem.data_criacao.isoformat(),
+            "minha": True,
+        }
+
+    except Exception:
+        db.rollback()
+
+        destino.unlink(missing_ok=True)
+
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="N?o foi poss?vel guardar a mensagem de ?udio.",
+        )
 
 
 # ============================================================

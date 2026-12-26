@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 from typing import Literal
 
 from app.database.connection import get_db
-from app.models import PedidoAmizade, User
+from app.models import Bloqueio, PedidoAmizade, User
 from app.security.auth import obter_token, validar_token_acesso
 from app.services.notifications import (
     notificar_amizade_aceite,
@@ -17,6 +17,22 @@ router = APIRouter(
     prefix="/api/amizades",
     tags=["Amizades"],
 )
+
+
+
+def esta_bloqueado(db: Session, utilizador_a_id: int, utilizador_b_id: int) -> bool:
+    return db.query(Bloqueio).filter(
+        or_(
+            and_(
+                Bloqueio.bloqueador_id == utilizador_a_id,
+                Bloqueio.bloqueado_id == utilizador_b_id,
+            ),
+            and_(
+                Bloqueio.bloqueador_id == utilizador_b_id,
+                Bloqueio.bloqueado_id == utilizador_a_id,
+            ),
+        )
+    ).first() is not None
 
 
 # ============================================================
@@ -651,3 +667,84 @@ def remover_amizade(
         "mensagem": "Amizade removida com sucesso.",
         "utilizador_id": utilizador_id,
     }
+
+# ============================================================
+# BLOQUEAR / DESBLOQUEAR UTILIZADORES
+# ============================================================
+
+@router.post("/bloquear/{utilizador_id}")
+def bloquear_utilizador(
+    utilizador_id: int,
+    db: Session = Depends(get_db),
+    utilizador_atual: User = Depends(obter_utilizador_atual),
+):
+    if utilizador_id == utilizador_atual.id:
+        raise HTTPException(status_code=400, detail="N?o podes bloquear a tua pr?pria conta.")
+
+    alvo = db.query(User).filter(User.id == utilizador_id, User.ativo == True).first()
+    if not alvo:
+        raise HTTPException(status_code=404, detail="Utilizador n?o encontrado.")
+
+    existente = db.query(Bloqueio).filter(
+        Bloqueio.bloqueador_id == utilizador_atual.id,
+        Bloqueio.bloqueado_id == utilizador_id,
+    ).first()
+
+    if not existente:
+        db.add(Bloqueio(
+            bloqueador_id=utilizador_atual.id,
+            bloqueado_id=utilizador_id,
+        ))
+
+    db.query(PedidoAmizade).filter(
+        or_(
+            and_(
+                PedidoAmizade.remetente_id == utilizador_atual.id,
+                PedidoAmizade.destinatario_id == utilizador_id,
+            ),
+            and_(
+                PedidoAmizade.remetente_id == utilizador_id,
+                PedidoAmizade.destinatario_id == utilizador_atual.id,
+            ),
+        )
+    ).delete(synchronize_session=False)
+
+    db.commit()
+    return {"mensagem": "Utilizador bloqueado com sucesso.", "utilizador_id": utilizador_id}
+
+
+@router.delete("/bloquear/{utilizador_id}")
+def desbloquear_utilizador(
+    utilizador_id: int,
+    db: Session = Depends(get_db),
+    utilizador_atual: User = Depends(obter_utilizador_atual),
+):
+    bloqueio = db.query(Bloqueio).filter(
+        Bloqueio.bloqueador_id == utilizador_atual.id,
+        Bloqueio.bloqueado_id == utilizador_id,
+    ).first()
+
+    if not bloqueio:
+        raise HTTPException(status_code=404, detail="Este utilizador n?o est? bloqueado por ti.")
+
+    db.delete(bloqueio)
+    db.commit()
+    return {"mensagem": "Utilizador desbloqueado com sucesso."}
+
+
+@router.get("/bloqueados")
+def listar_bloqueados(
+    db: Session = Depends(get_db),
+    utilizador_atual: User = Depends(obter_utilizador_atual),
+):
+    bloqueios = db.query(Bloqueio).filter(
+        Bloqueio.bloqueador_id == utilizador_atual.id
+    ).all()
+
+    resultado = []
+    for bloqueio in bloqueios:
+        pessoa = db.query(User).filter(User.id == bloqueio.bloqueado_id).first()
+        if pessoa:
+            resultado.append(formatar_utilizador(pessoa))
+
+    return {"total": len(resultado), "utilizadores": resultado}

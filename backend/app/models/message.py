@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+﻿from datetime import UTC, datetime
 
 from app.database.connection import Base
 from sqlalchemy import (
@@ -7,6 +7,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    String,
     Text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
@@ -40,9 +41,20 @@ class Mensagem(Base):
         index=True,
     )
 
+    reply_to_id: Mapped[int | None] = mapped_column(
+        ForeignKey("mensagens.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+
     conteudo: Mapped[str] = mapped_column(
         Text,
         nullable=False,
+    )
+
+    audio_url: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True,
     )
 
     lida: Mapped[bool] = mapped_column(

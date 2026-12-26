@@ -1,3 +1,189 @@
+import GestorChamadas from "./GestorChamadas";
+import React from "react";
+
+import DefinicoesConta from "./DefinicoesConta";
+import PainelPaginas from "./PainelPaginas";
+
+
+
+function GravadorAudioPublicacao({ onEnviar }) {
+    const [gravando, setGravando] = React.useState(false);
+    const [audio, setAudio] = React.useState(null);
+    const [preview, setPreview] = React.useState("");
+    const gravadorRef = React.useRef(null);
+    const streamRef = React.useRef(null);
+    const partesRef = React.useRef([]);
+
+    async function iniciar() {
+        try {
+            if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+                throw new Error("O navegador não suporta gravação de áudio.");
+            }
+
+            const stream = await navigator.mediaDevices.getUserMedia({
+                audio: true
+            });
+
+            streamRef.current = stream;
+            partesRef.current = [];
+
+            const tipos = [
+                "audio/webm;codecs=opus",
+                "audio/webm",
+                "audio/mp4"
+            ];
+
+            const tipo = tipos.find(t => MediaRecorder.isTypeSupported(t));
+
+            const gravador = tipo
+                ? new MediaRecorder(stream, { mimeType: tipo })
+                : new MediaRecorder(stream);
+
+            gravadorRef.current = gravador;
+
+            gravador.ondataavailable = evento => {
+                if (evento.data && evento.data.size > 0) {
+                    partesRef.current.push(evento.data);
+                }
+            };
+
+            gravador.onstop = () => {
+                const blob = new Blob(partesRef.current, {
+                    type: gravador.mimeType || "audio/webm"
+                });
+
+                if (blob.size > 10 * 1024 * 1024) {
+                    alert("O áudio não pode ultrapassar 10 MB.");
+                    stream.getTracks().forEach(t => t.stop());
+                    setGravando(false);
+                    return;
+                }
+
+                if (blob.size > 0) {
+                    setAudio(blob);
+                    setPreview(URL.createObjectURL(blob));
+                }
+
+                stream.getTracks().forEach(t => t.stop());
+                streamRef.current = null;
+                setGravando(false);
+            };
+
+            gravador.start();
+            setGravando(true);
+
+        } catch (erro) {
+            alert(erro.message || "Não foi possível gravar o áudio.");
+        }
+    }
+
+    function parar() {
+        if (gravadorRef.current && gravadorRef.current.state !== "inactive") {
+            gravadorRef.current.stop();
+        }
+    }
+
+    function cancelar() {
+        if (gravadorRef.current && gravadorRef.current.state !== "inactive") {
+            gravadorRef.current.stop();
+        }
+
+        streamRef.current?.getTracks().forEach(t => t.stop());
+        streamRef.current = null;
+
+        if (preview) URL.revokeObjectURL(preview);
+
+        setAudio(null);
+        setPreview("");
+        setGravando(false);
+    }
+
+    function enviar() {
+        if (!audio) return;
+
+        onEnviar({
+            blob: audio,
+            url: preview,
+            tipo: audio.type
+        });
+
+        setAudio(null);
+        setPreview("");
+    }
+
+    React.useEffect(() => {
+        return () => {
+            streamRef.current?.getTracks().forEach(t => t.stop());
+            if (preview) URL.revokeObjectURL(preview);
+        };
+    }, [preview]);
+
+    return (
+        <div className="sb-audio-publicacao">
+            {!gravando ? (
+                <button
+                    type="button"
+                    className="sb-audio-gravar-btn"
+                    onClick={iniciar}
+                >
+                    <span className="sb-audio-mic-icon">&#127908;</span>
+                    <span className="sb-audio-btn-texto">
+                        <strong>Gravar áudio</strong>
+                        <small>Partilha a tua voz</small>
+                    </span>
+                    <span className="sb-audio-seta">&#8250;</span>
+                </button>
+            ) : (
+                <div className="sb-audio-a-gravar">
+                    <span className="sb-audio-pulso">
+                        <span>?</span>
+                    </span>
+                    <span className="sb-audio-gravacao-texto">
+                        <strong>A gravar áudio...</strong>
+                        <small>Quando terminares, carrega em parar.</small>
+                    </span>
+                    <button
+                        type="button"
+                        className="sb-audio-parar-btn"
+                        onClick={parar}
+                    >
+                        ? Parar
+                    </button>
+                </div>
+            )}
+
+            {preview && (
+                <div className="sb-audio-preview-card">
+                    <div className="sb-audio-preview-titulo">
+                        <span>&#127911;</span>
+                        <div>
+                            <strong>Pré-visualização</strong>
+                            <small>Ouve antes de publicar</small>
+                        </div>
+                    </div>
+                    <audio controls src={preview} />
+                    <div className="sb-audio-preview-acoes">
+                        <button
+                            type="button"
+                            className="sb-audio-publicar-btn"
+                            onClick={enviar}
+                        >
+                            ? Publicar áudio
+                        </button>
+                        <button
+                            type="button"
+                            className="sb-audio-cancelar-btn"
+                            onClick={cancelar}
+                        >
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
+
 import { useCallback, useEffect, useState } from "react";
 import "./index.css";
 import "./modulos-novos.css";
@@ -5,9 +191,9 @@ import Admin from "./admin";
 import AdminLogin from "./AdminLogin";
 import ModulosSociais from "./ModulosSociais";
 import NegocioOportunidade from "./NegocioOportunidade";
+import MercadoBisno from "./MercadoBisno";
 import CasaInteligente from "./CasaInteligente";
 import Grupos from "./Grupos";
-import Stories from "./Stories";
 import Seguidores from "./Seguidores";
 
 
@@ -15,6 +201,7 @@ import Seguidores from "./Seguidores";
 
 
 
+import Stories from "./Stories";
 const API_URL = (
     import.meta.env.VITE_API_URL ||
     (import.meta.env.DEV
@@ -35,6 +222,7 @@ const MENU = [
     { id: "caren", icon: "✳", label: "Caren IA" },
     { id: "definicoes", icon: "⚙", label: "Definições" },
     { id: "negocio", icon: "▤", label: "Negócio com Oportunidade" },
+    { id: "mercado", icon: "🛍", label: "Mercado do Bisno" },
     { id: "casa", icon: "⌂", label: "Casa inteligente" },
 ];
 
@@ -131,7 +319,181 @@ function BotaoIcone({ children, onClick, titulo }) {
     );
 }
 
+function CarregarComentariosAudioPublicacao({
+    publicacaoId,
+    token,
+    onCarregar
+}) {
+    React.useEffect(() => {
+        let ativo = true;
+
+        async function carregar() {
+            try {
+                const resposta = await fetch(
+                    `${API_URL}/api/posts/${publicacaoId}/comentarios`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                if (!resposta.ok) return;
+
+                const dados = await resposta.json();
+
+                const comentarios = Array.isArray(dados)
+                    ? dados
+                    : (dados.comentarios || []);
+
+                if (ativo) {
+                    onCarregar(comentarios);
+                }
+            } catch (erro) {
+                console.error("Erro ao carregar comentários de áudio:", erro);
+            }
+        }
+
+        carregar();
+
+        return () => {
+            ativo = false;
+        };
+    }, [publicacaoId, token]);
+
+    return null;
+}
+
 export default function App() {
+    // =====================================================
+    // CONTADORES GLOBAIS DA NAVEGAÇÃO SMART BOOK
+    // =====================================================
+
+    const [sbContadoresGlobais, setSbContadoresGlobais] = useState({
+        notificacoes: 0,
+        mensagens: 0,
+        videos: 0
+    });
+
+    useEffect(() => {
+        let activo = true;
+        let temporizador = null;
+
+        async function atualizarContadores() {
+            const token = obterToken();
+
+            if (!token) return;
+
+            const cabecalhos = {
+                Authorization: `Bearer ${token}`
+            };
+
+            const consultar = async (rota) => {
+                const resposta = await fetch(`${API_URL}${rota}`, {
+                    headers: cabecalhos
+                });
+
+                if (!resposta.ok) {
+                    throw new Error(`Erro ao consultar ${rota}`);
+                }
+
+                return resposta.json();
+            };
+
+            try {
+                const [notificacoes, mensagens, videos] =
+                    await Promise.allSettled([
+                        consultar("/api/notificacoes/contagem"),
+                        consultar("/api/mensagens"),
+                        consultar("/api/videos")
+                    ]);
+
+                if (!activo) return;
+
+                setSbContadoresGlobais((anteriores) => {
+                    const novos = { ...anteriores };
+
+                    if (notificacoes.status === "fulfilled") {
+                        novos.notificacoes = Math.max(
+                            0,
+                            Number(notificacoes.value.nao_lidas || 0)
+                        );
+                    }
+
+                    if (mensagens.status === "fulfilled") {
+                        const conversas = mensagens.value.conversas || [];
+
+                        novos.mensagens = conversas.reduce(
+                            (total, conversa) =>
+                                total + Math.max(
+                                    0,
+                                    Number(conversa.mensagens_nao_lidas || 0)
+                                ),
+                            0
+                        );
+                    }
+
+                    if (videos.status === "fulfilled") {
+                        const lista = videos.value.videos || [];
+
+                        novos.videos = lista.filter((video) => {
+                            if (video.ja_visualizado === false) return true;
+                            if (video.visualizado === false) return true;
+                            if (video.ja_visualizado === true) return false;
+                            if (video.visualizado === true) return false;
+                            return false;
+                        }).length;
+                    }
+
+                    return novos;
+                });
+
+            } catch (erro) {
+                console.error(
+                    "Erro ao actualizar os contadores SMART BOOK:",
+                    erro
+                );
+            }
+        }
+
+        atualizarContadores();
+
+        temporizador = window.setInterval(
+            atualizarContadores,
+            10000
+        );
+
+        window.addEventListener(
+            "smartbook:atualizar-contadores",
+            atualizarContadores
+        );
+
+        return () => {
+            activo = false;
+
+            if (temporizador) {
+                window.clearInterval(temporizador);
+            }
+
+            window.removeEventListener(
+                "smartbook:atualizar-contadores",
+                atualizarContadores
+            );
+        };
+    }, []);
+
+    function renderizarBadgeContador(valor) {
+        const quantidade = Number(valor || 0);
+
+        if (quantidade <= 0) return null;
+
+        return (
+            <span className="sb-badge-contador">
+                {quantidade > 99 ? "99+" : quantidade}
+            </span>
+        );
+    }
+
     const [utilizador, setUtilizador] = useState(null);
     const [pagina, setPagina] = useState("login");
     const [carregando, setCarregando] = useState(false);
@@ -162,6 +524,7 @@ export default function App() {
     const [publicando, setPublicando] = useState(false);
 
     const [perfil, setPerfil] = useState(null);
+    const [mostrarPainelPaginas, setMostrarPainelPaginas] = useState(false);
     const [perfilFormulario, setPerfilFormulario] = useState({
         biografia: "",
         localizacao: "",
@@ -1256,13 +1619,125 @@ if (aValidarSessao) {
         });
         setRascunhosComentario((atuais) => ({ ...atuais, [publicacaoId]: "" }));
     }
+    
+    async function adicionarComentarioAudio(publicacaoId, audio) {
+        if (!audio || !audio.blob) {
+            alert("Não foi possível obter o áudio.");
+            return;
+        }
+
+        try {
+            const form = new FormData();
+            form.append("ficheiro_audio", audio.blob, "comentario.webm");
+
+            const resposta = await fetch(
+                `${API_URL}/api/posts/${publicacaoId}/comentarios`,
+                {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${obterToken()}`
+                    },
+                    body: form
+                }
+            );
+
+            const dados = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    dados.detail || dados.mensagem ||
+                    "Não foi possível publicar o áudio."
+                );
+            }
+
+            const carregamento = await fetch(
+                `${API_URL}/api/posts/${publicacaoId}/comentarios`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${obterToken()}`
+                    }
+                }
+            );
+
+            if (!carregamento.ok) {
+                throw new Error("Áudio publicado, mas não foi possível atualizar os comentários.");
+            }
+
+            const resultado = await carregamento.json();
+            const comentarios = Array.isArray(resultado)
+                ? resultado
+                : (resultado.comentarios || []);
+
+            setInteracoes((atuais) => {
+                const chave = String(publicacaoId);
+                const post = atuais[chave] || {
+                    gostos: [],
+                    comentarios: []
+                };
+
+                const comentariosLocais = (
+                    post.comentarios || []
+                ).filter(c => !c.audio_url);
+
+                return {
+                    ...atuais,
+                    [chave]: {
+                        ...post,
+                        gostos: post.gostos || [],
+                        comentarios: [
+                            ...comentariosLocais,
+                            ...comentarios
+                        ]
+                    }
+                };
+            });
+
+        } catch (erro) {
+            console.error("Erro ao enviar comentário de áudio:", erro);
+            alert(erro.message || "Erro ao enviar o áudio.");
+        }
+    }
+
+
+
+
 
     function renderizarInteracoes(publicacao) {
         const dados = interacoes[String(publicacao.id)] || { gostos: [], comentarios: [] };
         const username = utilizador?.username || "visitante";
         const gostou = (dados.gostos || []).includes(username);
         return (
+            
             <div className="sb-interacoes">
+<CarregarComentariosAudioPublicacao
+                publicacaoId={publicacao.id}
+                token={obterToken()}
+                onCarregar={(comentarios) => {
+                    setInteracoes((atuais) => {
+                        const chave = String(publicacao.id);
+                        const post = atuais[chave] || {
+                            gostos: [],
+                            comentarios: []
+                        };
+
+                        const comentariosLocais = (
+                            post.comentarios || []
+                        ).filter(c => !c.audio_url);
+
+                        return {
+                            ...atuais,
+                            [chave]: {
+                                ...post,
+                                gostos: post.gostos || [],
+                                comentarios: [
+                                    ...comentariosLocais,
+                                    ...comentarios
+                                ]
+                            }
+                        };
+                    });
+                }}
+            />
                 <div className="sb-interacao-acoes">
                     <button type="button" className={gostou ? "sb-like ativo" : "sb-like"} onClick={() => alternarGosto(publicacao.id)}>♥ {gostou ? "Gostaste" : "Gosto"} · {(dados.gostos || []).length}</button>
                     <span>💬 {(dados.comentarios || []).length} comentário(s)</span>
@@ -1270,14 +1745,27 @@ if (aValidarSessao) {
                 {(dados.comentarios || []).map((comentario, i) => (
                     <div className="sb-comentario" key={`${publicacao.id}-${i}`}>
                         <strong>{comentario.autor} <small>@{comentario.username}</small></strong>
-                        <p>{comentario.texto}</p>
+                        {comentario.texto && <p>{comentario.texto}</p>}
+                        {comentario.audio_url && (
+                            <audio
+                                controls
+                                preload="metadata"
+                                src={resolverImagem(comentario.audio_url)}
+                            />
+                        )}
                     </div>
                 ))}
                 <form className="sb-comentar-form" onSubmit={(e) => adicionarComentario(e, publicacao.id)}>
                     <input value={rascunhosComentario[publicacao.id] || ""} onChange={(e) => setRascunhosComentario((a) => ({ ...a, [publicacao.id]: e.target.value }))} placeholder="Escreve um comentário..." maxLength={1000} />
                     <button type="submit" disabled={!(rascunhosComentario[publicacao.id] || "").trim()}>Comentar</button>
                 </form>
-                <small className="sb-provisorio">Gostos e comentários estão nesta versão guardados neste navegador; a sincronização entre contas será ligada ao backend.</small>
+                <GravadorAudioPublicacao
+                    onEnviar={(audio) =>
+                        adicionarComentarioAudio(publicacao.id, audio)
+                    }
+                />
+
+                
             </div>
         );
     }
@@ -1286,30 +1774,7 @@ if (aValidarSessao) {
         return (
             <div className="colunas-inicio">
                 <section className="feed-coluna">
-                    <div className="boas-vindas">
-                          {/* STORIES */}
-                             <Stories />
-                        <div>
-                            <span className="subtitulo">
-                                O TEU ESPAÇO
-                            </span>
-
-                            <h2>
-                                Olá, {nomeUtilizador.split(" ")[0]}.
-                            </h2>
-
-                            <p>
-                                O que gostarias de partilhar hoje?
-                            </p>
-                        </div>
-
-                        <Avatar
-                            nome={nomeUtilizador}
-                            foto={perfil?.foto_url}
-                            tamanho="avatar-grande"
-                        />
-                    </div>
-                    
+                    <Stories />
 
                     <form
                         className="criador-publicacao"
@@ -1479,72 +1944,19 @@ if (aValidarSessao) {
                     )}
                 </section>
 
-                <aside className="coluna-direita">
-                    <div className="cartao-lateral caren-cartao">
-                        <div className="caren-simbolo">✳</div>
-
-                        <span className="subtitulo">
-                            ASSISTENTE INTELIGENTE
-                        </span>
-
-                        <h3>Conhece a Caren</h3>
-
-                        <p>
-                            A tua assistente de IA dentro do
-                            SMART BOOK.
-                        </p>
-
-                        <button
-                            type="button"
-                            className="botao-secundario"
-                            onClick={() => navegar("caren")}
-                        >
-                            Abrir Caren →
-                        </button>
-                    </div>
-
-                    <div className="cartao-lateral">
-                        <h3>O teu perfil</h3>
-
-                        <div className="perfil-miniatura">
-                            <Avatar
-                                nome={nomeUtilizador}
-                                foto={perfil?.foto_url}
-                                tamanho="avatar-grande"
-                            />
-
-                            <div>
-                                <strong>{nomeUtilizador}</strong>
-                                <span>@{utilizador.username}</span>
-                            </div>
-                        </div>
-
-                        <button
-                            type="button"
-                            className="botao-secundario largura-total"
-                            onClick={() => navegar("perfil")}
-                        >
-                            Ver perfil
-                        </button>
-                    </div>
-
-                    <div className="cartao-lateral cartao-info">
-                        <span>SMART BOOK</span>
-
-                        <p>
-                            O teu mundo. As tuas conexões.
-                        </p>
-
-                        <small>
-                            Criado por Cristiano Manzo.
-                        </small>
-                    </div>
-                </aside>
+                
             </div>
         );
     }
 
     function renderizarPerfil() {
+        if (mostrarPainelPaginas) {
+            return (
+                <PainelPaginas
+                    onVoltar={() => setMostrarPainelPaginas(false)}
+                />
+            );
+        }
         return (
             <div className="pagina-conteudo">
                 <section className="perfil-cabecalho">
@@ -1586,6 +1998,16 @@ if (aValidarSessao) {
                             onClick={() => navegar("definicoes")}
                         >
                             Editar perfil
+                        </button>
+                    </div>
+
+                    <div className="perfil-privatizar">
+                        <button
+                            type="button"
+                            className="botao-secundario"
+                            onClick={() => setMostrarPainelPaginas(true)}
+                        >
+                            Privatizar conta
                         </button>
                     </div>
 
@@ -1785,204 +2207,7 @@ if (aValidarSessao) {
     }
 
     function renderizarDefinicoes() {
-        return (
-            <div className="pagina-conteudo">
-                <div className="secao-titulo">
-                    <div>
-                        <h2>Definições da conta</h2>
-
-                        <p>
-                            Gere as informações do teu perfil.
-                        </p>
-                    </div>
-                </div>
-
-                <div className="definicoes-layout">
-                    <aside className="definicoes-menu">
-                        <button className="ativa" type="button">
-                            ♙ Informações pessoais
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={() =>
-                                mostrarMensagem(
-                                    "As opções de segurança e alteração de palavra-passe serão ligadas no módulo de autenticação.",
-                                    "info"
-                                )
-                            }
-                        >
-                            ◈ Segurança e palavra-passe
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={() =>
-                                mostrarMensagem(
-                                    "As opções de privacidade serão implementadas no módulo de privacidade.",
-                                    "info"
-                                )
-                            }
-                        >
-                            ◉ Privacidade
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={alternarTema}
-                        >
-                            ☾ Aparência
-                        </button>
-                    </aside>
-
-                    <form
-                        className="cartao-branco definicoes-formulario"
-                        onSubmit={guardarPerfil}
-                    >
-                        <div className="secao-titulo">
-                            <div>
-                                <h3>Editar perfil</h3>
-
-                                <p>
-                                    As alterações serão guardadas
-                                    na tua conta.
-                                </p>
-                            </div>
-                        </div>
-
-                        <label>
-                            Nome completo
-
-                            <input
-                                type="text"
-                                value={nomeUtilizador}
-                                disabled
-                            />
-
-                            <small>
-                                A alteração do nome será disponibilizada
-                                nas definições gerais da conta.
-                            </small>
-                        </label>
-
-                        <label>
-                            Nome de utilizador
-
-                            <input
-                                type="text"
-                                value={`@${utilizador.username}`}
-                                disabled
-                            />
-                        </label>
-
-                        <label>
-                            Biografia
-
-                            <textarea
-                                rows={4}
-                                maxLength={1000}
-                                value={perfilFormulario.biografia}
-                                onChange={(evento) =>
-                                    setPerfilFormulario({
-                                        ...perfilFormulario,
-                                        biografia: evento.target.value,
-                                    })
-                                }
-                                placeholder="Conta-nos um pouco sobre ti..."
-                            />
-                        </label>
-
-                        <label>
-                            Localização
-
-                            <input
-                                type="text"
-                                maxLength={150}
-                                value={perfilFormulario.localizacao}
-                                onChange={(evento) =>
-                                    setPerfilFormulario({
-                                        ...perfilFormulario,
-                                        localizacao: evento.target.value,
-                                    })
-                                }
-                                placeholder="Cidade, país"
-                            />
-                        </label>
-
-                        <div className="campo-imagem-perfil">
-                            <label htmlFor="foto-perfil-upload">Fotografia de perfil</label>
-                            <div className="pré-visualizacao-imagem">
-                                <Avatar nome={nomeUtilizador} foto={perfilFormulario.foto_url || perfil?.foto_url} tamanho="avatar-perfil" />
-                            </div>
-                            <input
-                                id="foto-perfil-upload"
-                                type="file"
-                                accept="image/*"
-                                onChange={(evento) => carregarImagemPerfil(evento, "perfil")}
-                            />
-                            <label htmlFor="foto-perfil-url">Ou endereço da fotografia</label>
-                            <input
-                                id="foto-perfil-url"
-                                type="url"
-                                maxLength={500}
-                                value={perfilFormulario.foto_url}
-                                onChange={(evento) => setPerfilFormulario({ ...perfilFormulario, foto_url: evento.target.value })}
-                                placeholder="https://..."
-                            />
-                        </div>
-
-                        <div className="campo-imagem-capa">
-                            <label htmlFor="foto-capa-upload">Fotografia de capa</label>
-                            {perfilFormulario.capa_url && (
-                                <img className="pré-visualizacao-capa" src={resolverImagem(perfilFormulario.capa_url)} alt="Pré-visualização da capa" />
-                            )}
-                            <input
-                                id="foto-capa-upload"
-                                type="file"
-                                accept="image/*"
-                                onChange={(evento) => carregarImagemPerfil(evento, "capa")}
-                            />
-                        </div>
-
-                        <label>
-                            Endereço da fotografia de capa
-
-                            <input
-                                type="url"
-                                maxLength={500}
-                                value={perfilFormulario.capa_url}
-                                onChange={(evento) =>
-                                    setPerfilFormulario({
-                                        ...perfilFormulario,
-                                        capa_url: evento.target.value,
-                                    })
-                                }
-                                placeholder="https://..."
-                            />
-                        </label>
-
-                        {mensagem && (
-                            <div
-                                className={`alerta ${tipoMensagem}`}
-                                role="status"
-                            >
-                                {mensagem}
-                            </div>
-                        )}
-
-                        <button
-                            className="botao-principal"
-                            type="submit"
-                            disabled={aGuardarPerfil}
-                        >
-                            {aGuardarPerfil
-                                ? "A guardar..."
-                                : "Guardar alterações"}
-                        </button>
-                    </form>
-                </div>
-            </div>
-        );
+        return <DefinicoesConta />;
     }
 
     function renderizarCaren() {
@@ -2066,9 +2291,6 @@ if (aValidarSessao) {
                         </button>
                     </form>
 
-                    <p className="caren-aviso">
-                        As respostas são geradas pela Caren através do backend. A chave da API fica protegida no servidor.
-                    </p>
                 </section>
             </div>
         );
@@ -2320,6 +2542,15 @@ if (aValidarSessao) {
             case "negocio":
                 return <NegocioOportunidade utilizador={utilizador} />;
 
+            case "mercado":
+                return (
+                    <MercadoBisno
+                        apiUrl={API_URL}
+                        token={obterToken()}
+                        utilizador={utilizador}
+                    />
+                );
+
             case "casa":
                 return <CasaInteligente />;
 
@@ -2334,6 +2565,7 @@ if (aValidarSessao) {
 
     return (
         <div className="app-shell">
+      <GestorChamadas utilizador={utilizador} token={obterToken()} />
             <aside
                 className={
                     menuAberto
@@ -2395,7 +2627,15 @@ if (aValidarSessao) {
                                 {item.icon}
                             </span>
 
-                            <span>{item.label}</span>
+                            <span className="sb-menu-label">
+                                {item.label}
+                                {item.id === "notificacoes" &&
+                                    renderizarBadgeContador(sbContadoresGlobais.notificacoes)}
+                                {item.id === "mensagens" &&
+                                    renderizarBadgeContador(sbContadoresGlobais.mensagens)}
+                                {item.id === "videos" &&
+                                    renderizarBadgeContador(sbContadoresGlobais.videos)}
+                            </span>
                         </button>
                     ))}
                 </nav>
@@ -2558,6 +2798,7 @@ if (aValidarSessao) {
                     {renderizarPagina()}
                 </section>
 
+                {paginaAtual !== "inicio" && (
                 <footer className="rodape-principal">
                     <span>
                         © {new Date().getFullYear()} SMART BOOK
@@ -2581,7 +2822,49 @@ if (aValidarSessao) {
                             : "Servidor indisponível"}
                     </span>
                 </footer>
+                )}
             </main>
+
+            <nav
+                className="sb-bottom-nav"
+                aria-label="Navegação principal"
+            >
+                {[
+                    { id: "inicio", icon: "⌂", label: "Início" },
+                    { id: "mensagens", icon: "✉", label: "Mensagens" },
+                    { id: "amigos", icon: "♧", label: "Amigos" },
+                    { id: "notificacoes", icon: "♧", label: "Notificações" },
+                    { id: "seguidores", icon: "♡", label: "Seguidores" },
+                    { id: "grupos", icon: "♧", label: "Grupos" },
+                    { id: "videos", icon: "▷", label: "Vídeos" },
+                ].map((item) => (
+                    <button
+                        type="button"
+                        key={item.id}
+                        className={
+                            paginaAtual === item.id
+                                ? "sb-bottom-item ativo"
+                                : "sb-bottom-item"
+                        }
+                        aria-current={
+                            paginaAtual === item.id
+                                ? "page"
+                                : undefined
+                        }
+                        onClick={() => navegar(item.id)}
+                    >
+                        <span className="sb-bottom-icon">
+                            {item.icon}
+                        </span>
+
+                        <span className="sb-bottom-label">
+                            {item.label}
+                        </span>
+                    </button>
+                ))}
+            </nav>
         </div>
     );
 }
+
+

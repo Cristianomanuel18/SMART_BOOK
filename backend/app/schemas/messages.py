@@ -8,6 +8,7 @@ class CriarMensagem(BaseModel):
         min_length=1,
         max_length=5000,
     )
+    reply_to_id: int | None = Field(default=None, gt=0)
 
 
 class MensagemPublica(BaseModel):

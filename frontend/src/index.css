@@ -2566,3 +2566,772 @@ img {
         font-size: 9px;
     }
 }
+
+
+/* SMART BOOK — NAVEGAÇÃO INFERIOR GLASS */
+
+.sb-bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 5px;
+
+    width: min(760px, calc(100% - 30px));
+    min-height: 68px;
+    padding: 8px 12px;
+
+    background: rgba(255, 255, 255, 0.58);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 24px;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sb-bottom-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.sb-bottom-item {
+    flex: 1 0 85px;
+    min-width: 75px;
+    max-width: 120px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 7px 5px;
+    border: none;
+    border-radius: 16px;
+
+    background: transparent;
+    color: var(--text-secondary, #777777);
+
+    font: inherit;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.sb-bottom-item:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.sb-bottom-item.ativo {
+    color: var(--accent, #1877f2);
+    background: rgba(255, 255, 255, 0.48);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.sb-bottom-icon {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.sb-bottom-label {
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sb-bottom-item:focus-visible {
+    outline: 2px solid var(--accent, #1877f2);
+    outline-offset: 2px;
+}
+
+/* MODO ESCURO */
+
+[data-theme="dark"] .sb-bottom-nav {
+    background: rgba(20, 22, 30, 0.66);
+    border-color: rgba(255, 255, 255, 0.10);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .sb-bottom-item {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+[data-theme="dark"] .sb-bottom-item.ativo {
+    color: #d8b45a;
+    background: rgba(216, 180, 90, 0.13);
+}
+
+/* ESPAÇO PARA O CONTEÚDO */
+
+.conteudo-principal {
+    padding-bottom: calc(115px + env(safe-area-inset-bottom));
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 600px) {
+    .sb-bottom-nav {
+        width: calc(100% - 20px);
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        min-height: 64px;
+        padding: 7px 5px;
+        border-radius: 21px;
+        justify-content: flex-start;
+    }
+
+    .sb-bottom-item {
+        flex: 0 0 78px;
+        min-width: 78px;
+        padding: 6px 3px;
+    }
+
+    .sb-bottom-icon {
+        font-size: 21px;
+    }
+
+    .sb-bottom-label {
+        font-size: 9px;
+    }
+
+    .conteudo-principal {
+        padding-bottom: calc(105px + env(safe-area-inset-bottom));
+    }
+}
+
+
+
+/* SMART BOOK - GRAVADOR DE AUDIO */
+.sb-audio-publicacao {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.sb-audio-gravar-btn {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 68px;
+    padding: 12px 16px;
+    border: 1px solid rgba(99, 102, 241, .25);
+    border-radius: 17px;
+    background: linear-gradient(120deg, #171b35, #29245a);
+    color: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.sb-audio-gravar-btn:hover {
+    transform: translateY(-2px);
+    border-color: #8585ff;
+    box-shadow: 0 8px 25px rgba(79, 70, 229, .22);
+}
+
+.sb-audio-mic-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #7775ff, #5145c9);
+    font-size: 23px;
+}
+
+.sb-audio-btn-texto,
+.sb-audio-gravacao-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sb-audio-btn-texto strong,
+.sb-audio-gravacao-texto strong {
+    color: #fff;
+    font-size: 14px;
+}
+
+.sb-audio-btn-texto small,
+.sb-audio-gravacao-texto small {
+    color: #c3c4e8;
+    font-size: 12px;
+}
+
+.sb-audio-seta {
+    margin-left: auto;
+    color: #c7c5ff;
+    font-size: 28px;
+}
+
+.sb-audio-a-gravar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 68px;
+    padding: 12px 15px;
+    border: 1px solid rgba(239, 68, 68, .35);
+    border-radius: 17px;
+    background: linear-gradient(120deg, #351b28, #251b30);
+}
+
+.sb-audio-pulso {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, .16);
+    color: #ff5555;
+    font-size: 19px;
+    animation: sbAudioPulso 1.2s infinite;
+}
+
+@keyframes sbAudioPulso {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, .4);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+    }
+}
+
+.sb-audio-parar-btn {
+    margin-left: auto;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 11px;
+    background: #ef4444;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sb-audio-preview-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 12px;
+    padding: 16px;
+    border: 1px solid rgba(120, 120, 160, .22);
+    border-radius: 16px;
+    background: var(--cor-card, #171923);
+}
+
+.sb-audio-preview-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+}
+
+.sb-audio-preview-titulo > span {
+    font-size: 25px;
+}
+
+.sb-audio-preview-titulo div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sb-audio-preview-titulo strong {
+    font-size: 14px;
+}
+
+.sb-audio-preview-titulo small {
+    opacity: .65;
+    font-size: 12px;
+}
+
+.sb-audio-preview-card audio {
+    width: 100%;
+    max-width: 100%;
+}
+
+.sb-audio-preview-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.sb-audio-publicar-btn,
+.sb-audio-cancelar-btn {
+    min-height: 40px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sb-audio-publicar-btn {
+    background: linear-gradient(120deg, #635bdf, #4540b8);
+    color: #fff;
+}
+
+.sb-audio-cancelar-btn {
+    background: rgba(128, 128, 128, .16);
+    color: inherit;
+}
+
+@media (max-width: 480px) {
+    .sb-audio-a-gravar {
+        flex-wrap: wrap;
+    }
+
+    .sb-audio-parar-btn {
+        margin-left: auto;
+    }
+
+    .sb-audio-preview-acoes button {
+        flex: 1;
+    }
+}
+
+
+
+
+/* SMART BOOK - INTERFACES IMERSIVAS FULLSCREEN */
+
+
+/* =========================================================
+   SMART BOOK ? LAYOUT DEFINITIVO DAS MENSAGENS
+   ========================================================= */
+
+/* Permitir deslocamento vertical da p?gina */
+html:has(.sb-messenger),
+body:has(.sb-messenger) {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* Restaurar o layout normal da aplica??o */
+body:has(.sb-messenger) .area-principal {
+    position: relative !important;
+    inset: auto !important;
+    z-index: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* Manter cabe?alho e rodap? */
+body:has(.sb-messenger) .cabecalho-principal,
+body:has(.sb-messenger) .rodape-principal {
+    display: flex !important;
+}
+
+/* ?rea principal com espa?o suficiente */
+body:has(.sb-messenger) .conteudo-principal {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 24px 28px 40px !important;
+    overflow: visible !important;
+}
+
+/* Janela de mensagens */
+body:has(.sb-messenger) .sb-messenger {
+    display: grid !important;
+    grid-template-columns: 290px minmax(0, 1fr) !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: 1500px !important;
+    height: calc(100dvh - 190px) !important;
+    min-height: 560px !important;
+    max-height: 850px !important;
+    margin: 0 auto 30px !important;
+    padding: 0 !important;
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border-radius: 16px !important;
+}
+
+/* Evitar que os elementos fiquem comprimidos */
+body:has(.sb-messenger) .sb-messenger *,
+body:has(.sb-messenger) .sb-messenger *::before,
+body:has(.sb-messenger) .sb-messenger *::after {
+    box-sizing: border-box !important;
+}
+
+/* Painel esquerdo */
+body:has(.sb-messenger) .sb-messenger-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 22px 18px !important;
+    gap: 16px !important;
+    overflow: hidden !important;
+}
+
+/* Cabe?alho das conversas */
+body:has(.sb-messenger) .sb-messenger-sidebar-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    width: 100% !important;
+    margin: 0 0 8px !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-sidebar-top h3 {
+    margin: 7px 0 !important;
+    line-height: 1.3 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-sidebar-top p {
+    margin: 5px 0 0 !important;
+    line-height: 1.5 !important;
+}
+
+/* Bot?o nova conversa */
+body:has(.sb-messenger) .sb-messenger-new {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+}
+
+/* Pesquisa */
+body:has(.sb-messenger) .sb-messenger-search {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 0 13px !important;
+    margin: 0 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-search input {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    margin: 0 !important;
+    padding: 8px 5px !important;
+}
+
+/* Caixa de nova conversa */
+body:has(.sb-messenger) .sb-messenger-new-box {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+    padding: 13px !important;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-new-box label {
+    display: block !important;
+    margin: 0 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-new-box select {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+}
+
+/* Lista de conversas com deslocamento pr?prio */
+body:has(.sb-messenger) .sb-messenger-list {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 100px !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+}
+
+/* Cada contacto */
+body:has(.sb-messenger) .sb-messenger-contact {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 70px !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-contact-info {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-contact-info strong,
+body:has(.sb-messenger) .sb-messenger-contact-info span {
+    display: block !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* Bot?o atualizar conversas */
+body:has(.sb-messenger) .sb-messenger-refresh {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    margin: 8px 0 0 !important;
+    padding: 10px 12px !important;
+}
+
+/* Painel direito */
+body:has(.sb-messenger) .sb-messenger-chat {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Cabe?alho da conversa */
+body:has(.sb-messenger) .sb-messenger-chat-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 76px !important;
+    padding: 12px 22px !important;
+    margin: 0 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-chat-header > div:not(.sb-messenger-avatar) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-chat-header strong,
+body:has(.sb-messenger) .sb-messenger-chat-header span {
+    display: block !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+}
+
+/* Hist?rico com barra vertical */
+body:has(.sb-messenger) .sb-messenger-history {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    overscroll-behavior: contain !important;
+}
+
+/* Mensagens */
+body:has(.sb-messenger) .sb-messenger-message {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 9px !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-bubble {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    max-width: min(75%, 650px) !important;
+    min-width: 80px !important;
+    padding: 12px 15px !important;
+    margin: 0 !important;
+    overflow-wrap: anywhere !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-bubble p {
+    margin: 0 !important;
+    line-height: 1.55 !important;
+    white-space: pre-wrap !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-bubble time {
+    display: block !important;
+    margin: 0 !important;
+    align-self: flex-end !important;
+}
+
+/* Resposta a uma mensagem */
+body:has(.sb-messenger) .sb-messenger-reply-composer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    padding: 12px 20px !important;
+    margin: 0 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-reply-composer > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-reply-composer button {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Campo de escrever mensagem */
+body:has(.sb-messenger) .sb-messenger-composer {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 12px !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    padding: 16px 20px 10px !important;
+    margin: 0 !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-composer textarea {
+    display: block !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    max-height: 130px !important;
+    padding: 12px 15px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+    resize: vertical !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-composer button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Informa??o abaixo do campo */
+body:has(.sb-messenger) .sb-messenger-hint {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    padding: 0 20px 12px !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+}
+
+/* Barras de deslocamento vis?veis */
+body:has(.sb-messenger) .sb-messenger-list::-webkit-scrollbar,
+body:has(.sb-messenger) .sb-messenger-history::-webkit-scrollbar,
+body:has(.sb-messenger) .conteudo-principal::-webkit-scrollbar,
+body:has(.sb-messenger)::-webkit-scrollbar {
+    width: 9px !important;
+}
+
+body:has(.sb-messenger) .sb-messenger-list::-webkit-scrollbar-thumb,
+body:has(.sb-messenger) .sb-messenger-history::-webkit-scrollbar-thumb,
+body:has(.sb-messenger) .conteudo-principal::-webkit-scrollbar-thumb,
+body:has(.sb-messenger)::-webkit-scrollbar-thumb {
+    background: #aeb8c7 !important;
+    border-radius: 10px !important;
+}
+
+/* Ecr?s mais pequenos */
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .conteudo-principal {
+        padding: 12px 10px 100px !important;
+    }
+
+    body:has(.sb-messenger) .sb-messenger {
+        grid-template-columns: minmax(0, 1fr) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    body:has(.sb-messenger) .sb-messenger-sidebar {
+        height: 350px !important;
+        min-height: 300px !important;
+    }
+
+    body:has(.sb-messenger) .sb-messenger-chat {
+        height: 620px !important;
+        min-height: 500px !important;
+    }
+
+    body:has(.sb-messenger) .sb-messenger-history {
+        padding: 16px !important;
+    }
+
+    body:has(.sb-messenger) .sb-messenger-bubble {
+        max-width: 88% !important;
+    }
+}

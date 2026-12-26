@@ -1,18 +1,40 @@
 from datetime import UTC, datetime
 
-from app.database.connection import get_db
-from app.models import Mensagem, PedidoAmizade, User
+from app.database.connection import get_db, engine
+from app.models import Bloqueio, Mensagem, PedidoAmizade, User
 from app.schemas.messages import CriarMensagem
 from app.security.auth import obter_token, validar_token_acesso
 from app.services.notifications import notificar_mensagem
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import and_, or_
+from sqlalchemy import and_, or_, text
 from sqlalchemy.orm import Session
 
 router = APIRouter(
     prefix="/api/mensagens",
     tags=["Mensagens"],
 )
+
+
+@router.on_event("startup")
+def migrar_coluna_reply_mensagens():
+    """Adiciona a refer?ncia de resposta sem apagar mensagens antigas."""
+    with engine.begin() as conn:
+        colunas = conn.execute(
+            text("PRAGMA table_info(mensagens)")
+        ).fetchall()
+
+        nomes = {linha[1] for linha in colunas}
+
+        if "reply_to_id" not in nomes:
+            conn.execute(text(
+                "ALTER TABLE mensagens ADD COLUMN reply_to_id INTEGER "
+                "REFERENCES mensagens(id) ON DELETE SET NULL"
+            ))
+
+        conn.execute(text(
+            "CREATE INDEX IF NOT EXISTS ix_mensagens_reply_to_id "
+            "ON mensagens(reply_to_id)"
+        ))
 
 
 # ============================================================
@@ -82,9 +104,29 @@ def verificar_amizade(
     utilizador_b_id: int,
 ) -> bool:
     """
-    Só permite mensagens privadas entre utilizadores
-    cuja amizade tenha sido aceite.
+    Permite mensagens entre amigos aceites.
+
+    Exce??o controlada:
+    tamb?m permite continuar uma conversa iniciada atrav?s
+    do Mercado do Bisno, identificada na primeira mensagem.
     """
+
+    bloqueio = db.query(Bloqueio).filter(
+        or_(
+            and_(
+                Bloqueio.bloqueador_id == utilizador_a_id,
+                Bloqueio.bloqueado_id == utilizador_b_id,
+            ),
+            and_(
+                Bloqueio.bloqueador_id == utilizador_b_id,
+                Bloqueio.bloqueado_id == utilizador_a_id,
+            ),
+        )
+    ).first()
+
+    if bloqueio:
+        return False
+
 
     pedido = (
         db.query(PedidoAmizade)
@@ -104,9 +146,28 @@ def verificar_amizade(
         .first()
     )
 
-    return pedido is not None
+    if pedido:
+        return True
 
+    conversa_mercado = (
+        db.query(Mensagem)
+        .filter(
+            or_(
+                and_(
+                    Mensagem.remetente_id == utilizador_a_id,
+                    Mensagem.destinatario_id == utilizador_b_id,
+                ),
+                and_(
+                    Mensagem.remetente_id == utilizador_b_id,
+                    Mensagem.destinatario_id == utilizador_a_id,
+                ),
+            ),
+            Mensagem.conteudo.like("%[SB_MERCADO:%"),
+        )
+        .first()
+    )
 
+    return conversa_mercado is not None
 # ============================================================
 # FORMATAÇÃO
 # ============================================================
@@ -129,11 +190,42 @@ def formatar_mensagem(
         .first()
     )
 
+    resposta = None
+
+    if getattr(mensagem, "reply_to_id", None):
+        original = (
+            db.query(Mensagem)
+            .filter(
+                Mensagem.id == mensagem.reply_to_id,
+                or_(
+                    and_(
+                        Mensagem.remetente_id == mensagem.remetente_id,
+                        Mensagem.destinatario_id == mensagem.destinatario_id,
+                    ),
+                    and_(
+                        Mensagem.remetente_id == mensagem.destinatario_id,
+                        Mensagem.destinatario_id == mensagem.remetente_id,
+                    ),
+                ),
+            )
+            .first()
+        )
+
+        if original:
+            resposta = {
+                "id": original.id,
+                "remetente_id": original.remetente_id,
+                "conteudo": original.conteudo[:500],
+                "audio_url": original.audio_url,
+            }
+
     return {
         "id": mensagem.id,
+        "reply_to_id": getattr(mensagem, "reply_to_id", None),
+        "reply_to": resposta,
         "remetente_id": mensagem.remetente_id,
         "destinatario_id": mensagem.destinatario_id,
-        "conteudo": mensagem.conteudo,
+        "conteudo": mensagem.conteudo.split("\n\n[SB_MERCADO:", 1)[0],
         "lida": mensagem.lida,
         "data_criacao": mensagem.data_criacao,
         "remetente": (
@@ -154,7 +246,8 @@ def formatar_mensagem(
             if destinatario
             else None
         ),
-    }
+                   "audio_url": mensagem.audio_url,
+}
 
 
 # ============================================================
@@ -217,10 +310,38 @@ def enviar_mensagem(
             detail="A mensagem não pode estar vazia.",
         )
 
+    mensagem_original = None
+
+    if dados.reply_to_id is not None:
+        mensagem_original = (
+            db.query(Mensagem)
+            .filter(
+                Mensagem.id == dados.reply_to_id,
+                or_(
+                    and_(
+                        Mensagem.remetente_id == atual.id,
+                        Mensagem.destinatario_id == destinatario.id,
+                    ),
+                    and_(
+                        Mensagem.remetente_id == destinatario.id,
+                        Mensagem.destinatario_id == atual.id,
+                    ),
+                ),
+            )
+            .first()
+        )
+
+        if not mensagem_original:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="A mensagem que pretendes responder n?o existe nesta conversa.",
+            )
+
     mensagem = Mensagem(
         remetente_id=atual.id,
         destinatario_id=destinatario.id,
         conteudo=conteudo,
+        reply_to_id=mensagem_original.id if mensagem_original else None,
         lida=False,
         data_criacao=datetime.now(UTC),
     )
@@ -515,3 +636,115 @@ def eliminar_mensagem(
         "mensagem": "Mensagem eliminada com sucesso.",
         "mensagem_id": mensagem_id,
     }
+# ============================================================
+# SMART BOOK - ENVIO DE AUDIO NAS MENSAGENS PRIVADAS
+# ============================================================
+
+from pathlib import Path as AudioPath
+from uuid import uuid4 as audio_uuid4
+
+from fastapi import UploadFile as AudioUploadFile
+from fastapi import File as AudioFile
+from fastapi import HTTPException as AudioHTTPException
+
+PASTA_AUDIO_PRIVADO = (
+    AudioPath(__file__).resolve().parents[3]
+    / "media"
+    / "videos"
+    / "mensagens_audio"
+)
+
+PASTA_AUDIO_PRIVADO.mkdir(parents=True, exist_ok=True)
+
+TIPOS_AUDIO_PRIVADO = {
+    "audio/webm": ".webm",
+    "audio/ogg": ".ogg",
+    "audio/mp4": ".m4a",
+    "audio/mpeg": ".mp3",
+    "audio/wav": ".wav",
+    "audio/x-wav": ".wav",
+}
+
+LIMITE_AUDIO_PRIVADO = 10 * 1024 * 1024
+
+
+@router.post("/{utilizador_id}/audio")
+async def enviar_audio_mensagem_privada(
+    utilizador_id: int,
+    ficheiro_audio: AudioUploadFile = AudioFile(...),
+    db: Session = Depends(get_db),
+    utilizador_atual: User = Depends(obter_utilizador_atual),
+):
+    if utilizador_id == utilizador_atual.id:
+        raise AudioHTTPException(
+            status_code=400,
+            detail="Não podes enviar áudio para ti próprio."
+        )
+
+    destinatario = db.query(User).filter(
+        User.id == utilizador_id
+    ).first()
+
+    if not destinatario:
+        raise AudioHTTPException(
+            status_code=404,
+            detail="Utilizador não encontrado."
+        )
+
+    tipo_audio = (
+        ficheiro_audio.content_type or ""
+    ).lower().split(";")[0].strip()
+
+    extensao = TIPOS_AUDIO_PRIVADO.get(tipo_audio)
+
+    if not extensao:
+        raise AudioHTTPException(
+            status_code=400,
+            detail="Formato de áudio não permitido."
+        )
+
+    conteudo = await ficheiro_audio.read(
+        LIMITE_AUDIO_PRIVADO + 1
+    )
+
+    if not conteudo or len(conteudo) > LIMITE_AUDIO_PRIVADO:
+        raise AudioHTTPException(
+            status_code=400,
+            detail="O áudio deve ter até 10 MB."
+        )
+
+    nome = f"{audio_uuid4().hex}{extensao}"
+    caminho = PASTA_AUDIO_PRIVADO / nome
+
+    try:
+        caminho.write_bytes(conteudo)
+
+        mensagem = Mensagem(
+            remetente_id=utilizador_atual.id,
+            destinatario_id=utilizador_id,
+            conteudo="",
+            audio_url=f"/media/videos/mensagens_audio/{nome}",
+        )
+
+        db.add(mensagem)
+        db.commit()
+        db.refresh(mensagem)
+
+        return {
+            "mensagem": "Áudio enviado com sucesso.",
+            "id": mensagem.id,
+            "remetente_id": mensagem.remetente_id,
+            "destinatario_id": mensagem.destinatario_id,
+            "conteudo": mensagem.conteudo,
+            "audio_url": mensagem.audio_url,
+            "lida": mensagem.lida,
+            "data_criacao": mensagem.data_criacao,
+        }
+
+    except Exception:
+        db.rollback()
+
+        if caminho.exists():
+            caminho.unlink()
+
+        raise

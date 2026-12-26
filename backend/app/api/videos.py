@@ -1,9 +1,6 @@
-import uuid
+﻿import uuid
 from pathlib import Path
 
-from app.database.connection import obter_sessao
-from app.models import User, Video
-from app.security.auth import obter_token, validar_token_acesso
 from fastapi import (
     APIRouter,
     Depends,
@@ -12,7 +9,18 @@ from fastapi import (
     HTTPException,
     UploadFile,
 )
+
+from sqlalchemy import func
 from sqlalchemy.orm import Session
+
+from app.database.connection import obter_sessao
+from app.models import User, Video
+from app.models.profile import Profile
+from app.models.video_like import VideoLike
+from app.models.video_comment import VideoComment
+from app.models.video_view import VideoView
+from app.security.auth import obter_token, validar_token_acesso
+
 
 router = APIRouter(
     prefix="/api/videos",
@@ -33,7 +41,25 @@ PASTA_VIDEOS.mkdir(
     exist_ok=True,
 )
 
-TAMANHO_MAXIMO = 100 * 1024 * 1024  # 100 MB
+
+PASTA_AUDIO_COMENTARIOS = PASTA_VIDEOS / "comentarios_audio"
+PASTA_AUDIO_COMENTARIOS.mkdir(parents=True, exist_ok=True)
+
+TIPOS_AUDIO_COMENTARIOS = {
+    "audio/webm": ".webm",
+    "audio/ogg": ".ogg",
+    "application/ogg": ".ogg",
+    "audio/mp4": ".m4a",
+    "audio/mpeg": ".mp3",
+    "audio/mp3": ".mp3",
+    "audio/wav": ".wav",
+    "audio/x-wav": ".wav",
+    "audio/aac": ".aac",
+}
+
+TAMANHO_AUDIO_COMENTARIO = 10 * 1024 * 1024
+
+TAMANHO_MAXIMO = 100 * 1024 * 1024
 
 FORMATOS_PERMITIDOS = {
     ".mp4": {"video/mp4"},
@@ -90,11 +116,54 @@ def obter_utilizador_atual(
 
 
 # ============================================================
+# ESTATÍSTICAS DO VÍDEO
+# ============================================================
+
+def obter_estatisticas(
+    db: Session,
+    video_id: int,
+    utilizador_id: int,
+):
+    gostos = db.query(func.count(VideoLike.id)).filter(
+        VideoLike.video_id == video_id
+    ).scalar() or 0
+
+    comentarios = db.query(func.count(VideoComment.id)).filter(
+        VideoComment.video_id == video_id
+    ).scalar() or 0
+
+    visualizacoes = db.query(func.count(VideoView.id)).filter(
+        VideoView.video_id == video_id
+    ).scalar() or 0
+
+    curtiu = db.query(VideoLike.id).filter(
+        VideoLike.video_id == video_id,
+        VideoLike.user_id == utilizador_id,
+    ).first() is not None
+
+    return {
+        "total_gostos": gostos,
+        "total_comentarios": comentarios,
+        "total_visualizacoes": visualizacoes,
+        "curtiu": curtiu,
+    }
+
+
+# ============================================================
 # FORMATAR VÍDEO
 # ============================================================
 
-def formatar_video(video: Video, autor: User):
-    return {
+def formatar_video(
+    video: Video,
+    autor: User,
+    db: Session,
+    atual: User,
+):
+    perfil = db.query(Profile).filter(
+        Profile.user_id == autor.id
+    ).first()
+
+    resultado = {
         "id": video.id,
         "titulo": video.titulo,
         "descricao": video.descricao,
@@ -106,9 +175,23 @@ def formatar_video(video: Video, autor: User):
             "id": autor.id,
             "nome_completo": autor.nome_completo,
             "username": autor.username,
+            "foto_url": perfil.foto_url if perfil else None,
         },
-        "pode_apagar": False,
+        "pode_apagar": (
+            video.autor_id == atual.id
+            or atual.administrador
+        ),
     }
+
+    resultado.update(
+        obter_estatisticas(
+            db,
+            video.id,
+            atual.id,
+        )
+    )
+
+    return resultado
 
 
 # ============================================================
@@ -131,7 +214,9 @@ async def publicar_video(
             detail="O título do vídeo é obrigatório.",
         )
 
-    extensao = Path(ficheiro.filename or "").suffix.lower()
+    extensao = Path(
+        ficheiro.filename or ""
+    ).suffix.lower()
 
     if extensao not in FORMATOS_PERMITIDOS:
         raise HTTPException(
@@ -139,7 +224,9 @@ async def publicar_video(
             detail="Formato não suportado. Utiliza MP4, WebM, MOV ou MKV.",
         )
 
-    tipo_mime = (ficheiro.content_type or "").lower()
+    tipo_mime = (
+        ficheiro.content_type or ""
+    ).lower()
 
     if tipo_mime not in FORMATOS_PERMITIDOS[extensao]:
         raise HTTPException(
@@ -148,12 +235,14 @@ async def publicar_video(
         )
 
     nome_seguro = f"{uuid.uuid4().hex}{extensao}"
+
     caminho = PASTA_VIDEOS / nome_seguro
 
     tamanho = 0
 
     try:
         with caminho.open("xb") as destino:
+
             while True:
                 bloco = await ficheiro.read(CHUNK_SIZE)
 
@@ -190,8 +279,12 @@ async def publicar_video(
         db.commit()
         db.refresh(video)
 
-        resposta = formatar_video(video, atual)
-        resposta["pode_apagar"] = True
+        resposta = formatar_video(
+            video,
+            atual,
+            db,
+            atual,
+        )
 
         return {
             "mensagem": "Vídeo publicado com sucesso.",
@@ -248,6 +341,7 @@ def listar_videos(
     resultado = []
 
     for video in videos:
+
         autor = db.query(User).filter(
             User.id == video.autor_id,
         ).first()
@@ -255,13 +349,14 @@ def listar_videos(
         if not autor:
             continue
 
-        item = formatar_video(video, autor)
-        item["pode_apagar"] = (
-            video.autor_id == atual.id
-            or atual.administrador
+        resultado.append(
+            formatar_video(
+                video,
+                autor,
+                db,
+                atual,
+            )
         )
-
-        resultado.append(item)
 
     return {
         "total": len(resultado),
@@ -300,14 +395,381 @@ def consultar_video(
             detail="O autor deste vídeo não está disponível.",
         )
 
-    resultado = formatar_video(video, autor)
-
-    resultado["pode_apagar"] = (
-        video.autor_id == atual.id
-        or atual.administrador
+    return formatar_video(
+        video,
+        autor,
+        db,
+        atual,
     )
 
-    return resultado
+
+# ============================================================
+# GOSTAR / RETIRAR GOSTO
+# ============================================================
+
+@router.post("/{video_id}/like")
+def alternar_gosto(
+    video_id: int,
+    db: Session = Depends(obter_sessao),
+    atual: User = Depends(obter_utilizador_atual),
+):
+    video = db.query(Video).filter(
+        Video.id == video_id
+    ).first()
+
+    if not video:
+        raise HTTPException(
+            status_code=404,
+            detail="Vídeo não encontrado.",
+        )
+
+    gosto = db.query(VideoLike).filter(
+        VideoLike.video_id == video_id,
+        VideoLike.user_id == atual.id,
+    ).first()
+
+    try:
+        if gosto:
+            db.delete(gosto)
+            curtiu = False
+        else:
+            db.add(
+                VideoLike(
+                    video_id=video_id,
+                    user_id=atual.id,
+                )
+            )
+            curtiu = True
+
+        db.commit()
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Não foi possível atualizar o gosto.",
+        )
+
+    total = db.query(func.count(VideoLike.id)).filter(
+        VideoLike.video_id == video_id
+    ).scalar() or 0
+
+    return {
+        "curtiu": curtiu,
+        "total_gostos": total,
+    }
+
+
+# ============================================================
+# LISTAR COMENTÁRIOS
+# ============================================================
+
+@router.get("/{video_id}/comentarios")
+def listar_comentarios(
+    video_id: int,
+    limite: int = 100,
+    db: Session = Depends(obter_sessao),
+    atual: User = Depends(obter_utilizador_atual),
+):
+    video = db.query(Video).filter(
+        Video.id == video_id
+    ).first()
+
+    if not video:
+        raise HTTPException(
+            status_code=404,
+            detail="Vídeo não encontrado.",
+        )
+
+    limite = max(1, min(limite, 200))
+
+    comentarios = (
+        db.query(VideoComment)
+        .filter(VideoComment.video_id == video_id)
+        .order_by(
+            VideoComment.data_criacao.asc(),
+            VideoComment.id.asc(),
+        )
+        .limit(limite)
+        .all()
+    )
+
+    resultado = []
+
+    for comentario in comentarios:
+
+        autor = db.query(User).filter(
+            User.id == comentario.user_id,
+            User.ativo.is_(True),
+        ).first()
+
+        if not autor:
+            continue
+
+        perfil = db.query(Profile).filter(
+            Profile.user_id == autor.id
+        ).first()
+
+        resultado.append({
+            "id": comentario.id,
+            "texto": comentario.texto,
+            "audio_url": comentario.audio_url,
+            "data_criacao": comentario.data_criacao,
+            "autor": {
+                "id": autor.id,
+                "nome_completo": autor.nome_completo,
+                "username": autor.username,
+                "foto_url": perfil.foto_url if perfil else None,
+            },
+            "pode_apagar": (
+                comentario.user_id == atual.id
+                or atual.administrador
+            ),
+        })
+
+    return {
+        "total": len(resultado),
+        "comentarios": resultado,
+    }
+
+
+# ============================================================
+# PUBLICAR COMENTÁRIO
+# ============================================================
+
+@router.post("/{video_id}/comentarios")
+async def publicar_comentario(
+    video_id: int,
+    texto: str = Form(default="", max_length=2000),
+    ficheiro_audio: UploadFile | None = File(default=None),
+    db: Session = Depends(obter_sessao),
+    atual: User = Depends(obter_utilizador_atual),
+):
+    video = db.query(Video).filter(
+        Video.id == video_id
+    ).first()
+
+    if not video:
+        raise HTTPException(
+            status_code=404,
+            detail="Vídeo não encontrado.",
+        )
+
+    texto = texto.strip()
+
+    texto = (texto or "").strip()
+
+    if not texto and not ficheiro_audio:
+        raise HTTPException(
+            status_code=400,
+            detail="O comentário não pode estar vazio.",
+        )
+
+
+    audio_url = None
+    destino_audio = None
+
+    if ficheiro_audio:
+        tipo = (ficheiro_audio.content_type or "").lower().split(";")[0].strip()
+        extensao = TIPOS_AUDIO_COMENTARIOS.get(tipo)
+
+        if not extensao:
+            raise HTTPException(
+                status_code=400,
+                detail="Formato de ?udio n?o permitido.",
+            )
+
+        conteudo_audio = await ficheiro_audio.read(
+            TAMANHO_AUDIO_COMENTARIO + 1
+        )
+
+        if not conteudo_audio:
+            raise HTTPException(
+                status_code=400,
+                detail="O ?udio est? vazio.",
+            )
+
+        if len(conteudo_audio) > TAMANHO_AUDIO_COMENTARIO:
+            raise HTTPException(
+                status_code=413,
+                detail="O ?udio n?o pode ultrapassar 10 MB.",
+            )
+
+        nome_audio = f"{uuid.uuid4().hex}{extensao}"
+        destino_audio = PASTA_AUDIO_COMENTARIOS / nome_audio
+
+        if extensao == ".webm" and not conteudo_audio.startswith(b"\x1a\x45\xdf\xa3"):
+            raise HTTPException(status_code=400, detail="?udio inv?lido.")
+
+        if extensao == ".ogg" and not conteudo_audio.startswith(b"OggS"):
+            raise HTTPException(status_code=400, detail="?udio inv?lido.")
+
+        if extensao == ".wav" and not (
+            len(conteudo_audio) >= 12
+            and conteudo_audio.startswith(b"RIFF")
+            and conteudo_audio[8:12] == b"WAVE"
+        ):
+            raise HTTPException(status_code=400, detail="?udio inv?lido.")
+
+        destino_audio.write_bytes(conteudo_audio)
+        audio_url = f"/media/videos/comentarios_audio/{nome_audio}"
+
+    comentario = VideoComment(
+        video_id=video_id,
+        user_id=atual.id,
+        texto=texto or "Coment?rio de ?udio",
+        audio_url=audio_url,
+    )
+
+
+    try:
+        db.add(comentario)
+        db.commit()
+        db.refresh(comentario)
+
+    except Exception:
+        db.rollback()
+        if destino_audio and destino_audio.exists():
+            destino_audio.unlink(missing_ok=True)
+
+        raise HTTPException(
+            status_code=500,
+            detail="Não foi possível publicar o comentário.",
+        )
+
+    perfil = db.query(Profile).filter(
+        Profile.user_id == atual.id
+    ).first()
+
+    return {
+        "mensagem": "Comentário publicado.",
+        "comentario": {
+            "id": comentario.id,
+            "texto": comentario.texto,
+            "audio_url": comentario.audio_url,
+            "data_criacao": comentario.data_criacao,
+            "autor": {
+                "id": atual.id,
+                "nome_completo": atual.nome_completo,
+                "username": atual.username,
+                "foto_url": perfil.foto_url if perfil else None,
+            },
+            "pode_apagar": True,
+        },
+    }
+
+
+# ============================================================
+# APAGAR COMENTÁRIO
+# ============================================================
+
+@router.delete("/{video_id}/comentarios/{comentario_id}")
+def apagar_comentario(
+    video_id: int,
+    comentario_id: int,
+    db: Session = Depends(obter_sessao),
+    atual: User = Depends(obter_utilizador_atual),
+):
+    comentario = db.query(VideoComment).filter(
+        VideoComment.id == comentario_id,
+        VideoComment.video_id == video_id,
+    ).first()
+
+    if not comentario:
+        raise HTTPException(
+            status_code=404,
+            detail="Comentário não encontrado.",
+        )
+
+    if (
+        comentario.user_id != atual.id
+        and not atual.administrador
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail="Não tens permissão para apagar este comentário.",
+        )
+
+    try:
+        db.delete(comentario)
+        db.commit()
+
+    except Exception:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Não foi possível apagar o comentário.",
+        )
+
+    return {
+        "mensagem": "Comentário apagado.",
+        "id": comentario_id,
+    }
+
+
+# ============================================================
+# REGISTAR VISUALIZAÇÃO
+# ============================================================
+
+@router.post("/{video_id}/visualizacao")
+def registar_visualizacao(
+    video_id: int,
+    db: Session = Depends(obter_sessao),
+    atual: User = Depends(obter_utilizador_atual),
+):
+    video = db.query(Video).filter(
+        Video.id == video_id
+    ).first()
+
+    if not video:
+        raise HTTPException(
+            status_code=404,
+            detail="Vídeo não encontrado.",
+        )
+
+    existente = db.query(VideoView).filter(
+        VideoView.video_id == video_id,
+        VideoView.user_id == atual.id,
+    ).first()
+
+    registada = False
+
+    if not existente:
+        try:
+            db.add(
+                VideoView(
+                    video_id=video_id,
+                    user_id=atual.id,
+                )
+            )
+
+            db.commit()
+            registada = True
+
+        except Exception:
+            db.rollback()
+
+            existente = db.query(VideoView).filter(
+                VideoView.video_id == video_id,
+                VideoView.user_id == atual.id,
+            ).first()
+
+            if not existente:
+                raise HTTPException(
+                    status_code=500,
+                    detail="Não foi possível registar a visualização.",
+                )
+
+    total = db.query(func.count(VideoView.id)).filter(
+        VideoView.video_id == video_id
+    ).scalar() or 0
+
+    return {
+        "registada": registada,
+        "total_visualizacoes": total,
+    }
 
 
 # ============================================================
@@ -353,18 +815,17 @@ def apagar_video(
             detail="Não foi possível apagar o registo do vídeo.",
         )
 
-    # Apagar o ficheiro depois de confirmar a eliminação
-    # do registo na base de dados.
     try:
         if caminho.exists():
             caminho.unlink()
+
     except OSError:
-        # O registo foi apagado; uma falha de disco não deve
-        # transformar a resposta numa falsa indicação de sucesso.
         raise HTTPException(
             status_code=500,
-            detail="O registo foi apagado, mas não foi possível "
-                   "remover o ficheiro do disco.",
+            detail=(
+                "O registo foi apagado, mas não foi possível "
+                "remover o ficheiro do disco."
+            ),
         )
 
     return {

@@ -143,6 +143,6 @@ export default function NegocioOportunidade({ utilizador }) {
       {meus.map(r => <div className="sb-person" key={r.id}><div className="sb-avatar">{(r.nome || "U").slice(0, 1).toUpperCase()}</div><div className="sb-person-info"><strong>{r.nome}</strong><small>{r.area} · {r.tipo === "empresa" ? "Empreendimento" : "Profissional"}</small></div><button className="sb-secondary" onClick={() => eliminar(r.id)} disabled={carregando}>Eliminar</button></div>)}
       {!carregando && !meus.length && <div className="sb-empty">Ainda não publicaste nenhum registo nesta conta.</div>}
     </section>}
-    <p className="sb-disclaimer">Os registos são guardados na base de dados do SMART BOOK e podem ser encontrados por outros membros autenticados. Partilha dados de contacto apenas com autorização.</p>
+    
   </div>;
 }

@@ -1,19 +1,35 @@
+
+from app.api.mensagens_avancadas import router as mensagens_avancadas_router
+from app.security.caren_security_engine import criar_tabela_security_engine
 from pathlib import Path
 from fastapi.responses import FileResponse
 
 from app.api.admin import router as admin_router
+from app.api.paginas_admin import router as paginas_admin_router
 from app.api.auth import router as auth_router
+from app.api.account_settings import router as account_settings_router
 from app.api.caren import router as caren_router
 from app.api.friendships import router as friendships_router
 from app.api.groups import router as groups_router
+from app.api.grupos_avancados import router as grupos_avancados_router
 from app.api.home import router as home_router
 from app.api.messages import router as messages_router
 from app.api.notifications import router as notifications_router
 from app.api.oportunidades import router as oportunidades_router
 from app.api.posts import router as posts_router
 from app.api.profile import router as profile_router
+from app.api.paginas_pagamentos import router as paginas_pagamentos_router
 from app.api.videos import router as videos_router
+from app.api.livekit_calls import router as livekit_calls_router
 from fastapi import FastAPI
+from app.api.mercado_bisno import router as mercado_bisno_router
+from app.models.produto_mercado import ProdutoMercado, FotoProdutoMercado, ComentarioMercado, MensagemMercado
+from app.security.caren_monitorizacao import (
+    CarenMonitorizacaoMiddleware,
+    criar_tabela_incidentes,
+)
+from app.database.connection import engine
+
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from app.api.followers import router as followers_router
@@ -21,9 +37,10 @@ from app.api.stories import router as stories_router
 
 from app.models.follower import Seguidor
 from app.models.story import Story, VisualizacaoStory
+from app.models.block import Bloqueio
 
 # ============================================================
-# APLICAÇÃO
+# APLICAÃƒÆ’Ã¢â‚¬Â¡ÃƒÆ’Ã†â€™O
 # ============================================================
 
 app = FastAPI(
@@ -35,6 +52,43 @@ app = FastAPI(
     version="0.3.0",
 )
 
+app.add_middleware(CarenMonitorizacaoMiddleware)
+
+@app.on_event("startup")
+def iniciar_monitorizacao_caren():
+    from app.models.pagina import criar_tabelas_paginas
+    criar_tabelas_paginas()
+    from app.security.caren_monitorizacao import (
+        iniciar_caren_automaticamente,
+    )
+
+    criar_tabela_incidentes()
+    criar_tabela_security_engine()
+
+    from app.database.connection import Base, engine
+    Base.metadata.create_all(bind=engine, tables=[
+        ProdutoMercado.__table__,
+        FotoProdutoMercado.__table__,
+        ComentarioMercado.__table__,
+        MensagemMercado.__table__,
+        Bloqueio.__table__,
+    ])
+    from app.api.account_settings import criar_tabelas_definicoes
+    criar_tabelas_definicoes()
+    iniciar_caren_automaticamente()
+
+
+@app.on_event("shutdown")
+def terminar_monitorizacao_caren():
+    from app.security.caren_monitorizacao import (
+        parar_caren_automaticamente,
+    )
+
+    parar_caren_automaticamente()
+
+
+
+
 
 # ============================================================
 # PASTAS DE FICHEIROS
@@ -43,12 +97,20 @@ app = FastAPI(
 RAIZ_PROJETO = Path(__file__).resolve().parents[2]
 
 PASTA_MEDIA = RAIZ_PROJETO / "media"
+PASTA_MERCADO = PASTA_MEDIA / "mercado"
+PASTA_MERCADO.mkdir(parents=True, exist_ok=True)
 PASTA_IMAGENS_PERFIS = PASTA_MEDIA / "perfis"
 PASTA_IMAGENS_GRUPOS = PASTA_MEDIA / "grupos"
 PASTA_VIDEOS = PASTA_MEDIA / "videos"
 PASTA_STORIES = PASTA_MEDIA / "stories"
+PASTA_POSTS = PASTA_MEDIA / "posts"
 
 PASTA_STORIES.mkdir(
+    parents=True,
+    exist_ok=True,
+)
+
+PASTA_POSTS.mkdir(
     parents=True,
     exist_ok=True,
 )
@@ -67,7 +129,7 @@ for pasta in (
 
 
 # ============================================================
-# SERVIR FOTOGRAFIAS E VÍDEOS
+# SERVIR FOTOGRAFIAS E VÃƒÆ’Ã‚ÂDEOS
 # ============================================================
 
 app.mount(
@@ -96,9 +158,15 @@ app.mount(
     name="stories",
 )
 
+app.mount(
+    "/media/posts",
+    StaticFiles(directory=str(PASTA_POSTS)),
+    name="posts",
+)
+
 
 # ============================================================
-# CORS — LIGAÇÃO AO FRONTEND
+# CORS ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â LIGAÃƒÆ’Ã¢â‚¬Â¡ÃƒÆ’Ã†â€™O AO FRONTEND
 # ============================================================
 
 app.add_middleware(
@@ -124,27 +192,32 @@ app.add_middleware(
 
 
 # ============================================================
-# MÓDULOS DA REDE SOCIAL
+# MÃƒÆ’Ã¢â‚¬Å“DULOS DA REDE SOCIAL
 # ============================================================
 
 app.include_router(auth_router)
+app.include_router(account_settings_router)
 app.include_router(posts_router)
 app.include_router(friendships_router)
 app.include_router(messages_router)
+app.include_router(livekit_calls_router)
+app.include_router(mensagens_avancadas_router)
 app.include_router(notifications_router)
 app.include_router(videos_router)
 app.include_router(profile_router)
 app.include_router(caren_router)
 app.include_router(home_router)
 app.include_router(admin_router)
+app.include_router(paginas_pagamentos_router)
+app.include_router(paginas_admin_router)
 app.include_router(oportunidades_router)
 app.include_router(groups_router)
+app.include_router(grupos_avancados_router)
 app.include_router(followers_router)
 app.include_router(stories_router)
-
-
+app.include_router(mercado_bisno_router)
 # ============================================================
-# INFORMAÇÕES DO SISTEMA
+# INFORMAÃƒÆ’Ã¢â‚¬Â¡ÃƒÆ’Ã¢â‚¬Â¢ES DO SISTEMA
 # ============================================================
 
 
@@ -157,8 +230,8 @@ def inicio():
         "nome": "SMART BOOK",
         "criador": "Cristiano Manzo",
         "mensagem": (
-            "Frontend não encontrado. "
-            "Verifica a compilação do React."
+            "Frontend nÃƒÆ’Ã‚Â£o encontrado. "
+            "Verifica a compilaÃƒÆ’Ã‚Â§ÃƒÆ’Ã‚Â£o do React."
         ),
         "estado": "online",
     }
@@ -189,7 +262,7 @@ def informacoes():
     }
 
 # ============================================================
-# FRONTEND REACT — SMART BOOK
+# FRONTEND REACT ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â SMART BOOK
 # ============================================================
 
 if PASTA_FRONTEND.is_dir():
@@ -203,7 +276,7 @@ if PASTA_FRONTEND.is_dir():
     )
 
 # ============================================================
-# FRONTEND REACT — SMART BOOK
+# FRONTEND REACT ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â SMART BOOK
 # ============================================================
 
 if PASTA_FRONTEND.is_dir():
@@ -212,3 +285,19 @@ if PASTA_FRONTEND.is_dir():
         StaticFiles(directory=str(PASTA_FRONTEND), html=True),
         name="frontend",
     )
+
+
+@app.on_event("startup")
+def iniciar_security_engine_caren():
+    criar_tabela_security_engine()
+
+    from app.database.connection import Base, engine
+    Base.metadata.create_all(bind=engine, tables=[
+        ProdutoMercado.__table__,
+        FotoProdutoMercado.__table__,
+        ComentarioMercado.__table__,
+        MensagemMercado.__table__,
+        Bloqueio.__table__,
+    ])
+    from app.api.account_settings import criar_tabelas_definicoes
+    criar_tabelas_definicoes()

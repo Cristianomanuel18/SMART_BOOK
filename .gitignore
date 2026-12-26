@@ -8,3 +8,25 @@ node_modules/
 dist/
 .venv.bak/
 *.db.venv/
+
+backend/.env
+
+# Dados locais e bases de dados
+*.db
+*.db-shm
+*.db-wal
+backend/data/
+backend/media/
+media/
+
+# Backups do projeto
+BACKUP*/
+backup*/
+backups_codigo/
+*.backup_*
+*.bak_*
+*.BACKUP_*
+
+# Dependencias e compilacoes
+frontend/node_modules/
+frontend/dist/

@@ -1374,3 +1374,1154 @@
         align-items: flex-start;
     }
 }
+
+
+/* SMART BOOK - AUDIO NOS GRUPOS */
+
+.sb-audio-mensagem {
+    display: block;
+    width: min(280px, 100%);
+    max-width: 100%;
+    margin-top: 8px;
+}
+
+.sb-botao-audio {
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 18px;
+    background: #eee9ff;
+    color: #5635a5;
+    flex-shrink: 0;
+}
+
+.sb-botao-audio:hover {
+    filter: brightness(0.96);
+}
+
+.sb-audio-gravando {
+    background: #dc3545;
+    color: #fff;
+    animation: sb-pulso-audio 1s infinite;
+}
+
+.sb-audio-preparado {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.sb-audio-preparado audio {
+    max-width: 220px;
+    width: 100%;
+}
+
+.sb-audio-preparado button {
+    border: 0;
+    border-radius: 9px;
+    padding: 9px 12px;
+    cursor: pointer;
+}
+
+.sb-audio-preparado button:last-child {
+    background: #5635a5;
+    color: #fff;
+}
+
+.sb-audio-preparado button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes sb-pulso-audio {
+    50% {
+        opacity: 0.55;
+    }
+}
+
+
+
+/* SMART BOOK - GRUPOS EM ECR? INTEIRO */
+.sb-grupos {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background:
+        radial-gradient(ellipse at top right, rgba(91, 111, 170, .13), transparent 42%),
+        linear-gradient(145deg, #111827, #172033 55%, #111827);
+    color: #edf2fa;
+}
+
+.sb-grupos-sidebar {
+    min-height: 0;
+    overflow-y: auto;
+    background: rgba(15, 23, 42, .84) !important;
+    border-right: 1px solid rgba(255,255,255,.09) !important;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+.sb-grupos-main {
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    background: rgba(17, 24, 39, .70);
+    color: #edf2fa;
+}
+
+.sb-grupos-marca,
+.sb-grupos-sidebar-titulo,
+.sb-grupos-sidebar-titulo h2,
+.sb-grupos-sidebar-titulo span {
+    color: #edf2fa !important;
+}
+
+.sb-grupos-pesquisa,
+.sb-grupos-pesquisa input {
+    color: #edf2fa !important;
+    background: rgba(255,255,255,.07) !important;
+    border-color: rgba(255,255,255,.12) !important;
+}
+
+.sb-grupos-pesquisa input::placeholder {
+    color: #aab6ca !important;
+}
+
+.sb-grupo-item,
+.sb-grupo-lista-item {
+    background: transparent !important;
+    color: #edf2fa !important;
+    border-color: rgba(255,255,255,.07) !important;
+}
+
+.sb-grupo-item:hover,
+.sb-grupo-item.ativo,
+.sb-grupo-lista-item:hover,
+.sb-grupo-lista-item.ativo {
+    background: rgba(255,255,255,.09) !important;
+}
+
+.sb-grupo-conteudo {
+    min-height: 100%;
+    color: #edf2fa;
+}
+
+.sb-grupo-cabecalho,
+.sb-grupo-corpo,
+.sb-grupo-membros,
+.sb-grupo-mensagens,
+.sb-grupos-boas-vindas {
+    background: rgba(20, 29, 46, .72) !important;
+    color: #edf2fa !important;
+    border-color: rgba(255,255,255,.09) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.sb-grupo-mensagem {
+    color: #edf2fa;
+}
+
+.sb-grupo-mensagem:not(.minha),
+.sb-mensagem:not(.sb-mensagem-minha) {
+    background: rgba(45, 57, 77, .92);
+    color: #f4f7fc;
+}
+
+.sb-mensagem-minha {
+    background: rgba(31, 111, 96, .92);
+    color: #fff;
+}
+
+.sb-grupos input,
+.sb-grupos textarea,
+.sb-grupos select {
+    color: #f4f7fc;
+    background: rgba(255,255,255,.07);
+    border-color: rgba(255,255,255,.13);
+}
+
+.sb-grupos input::placeholder,
+.sb-grupos textarea::placeholder {
+    color: #aab6ca;
+}
+
+@media (max-width: 900px) {
+    .sb-grupos {
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        overflow: hidden;
+    }
+
+    .sb-grupos-main {
+        min-height: 0;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    .sb-grupos {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+        border-radius: 0;
+    }
+
+    .sb-grupos-sidebar {
+        width: 100%;
+        min-width: 0;
+        max-height: 185px;
+        flex: 0 0 auto;
+        overflow-y: auto;
+        border-right: 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,.10) !important;
+    }
+
+    .sb-grupos-main {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 12px;
+    }
+}
+
+
+/* =====================================================
+   SMART BOOK — CHAMADAS DE GRUPO LIVEKIT
+===================================================== */
+
+.sb-botao-chamada-audio,
+.sb-botao-chamada-video {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.sb-botao-chamada-audio {
+    background: linear-gradient(135deg, #087f68, #10a37f);
+}
+
+.sb-botao-chamada-video {
+    background: linear-gradient(135deg, #354fc0, #586fe0);
+}
+
+.sb-botao-chamada-audio:hover,
+.sb-botao-chamada-video:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.sb-botao-chamada-audio:disabled,
+.sb-botao-chamada-video:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.sb-livekit-grupo-container {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(0, 0, 0, .88);
+}
+
+.sb-livekit-grupo-container > * {
+    width: 100%;
+    height: 100%;
+    max-width: 1500px;
+    max-height: 950px;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+@media (max-width: 700px) {
+    .sb-botao-chamada-audio,
+    .sb-botao-chamada-video {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .sb-livekit-grupo-container {
+        padding: 0;
+    }
+
+    .sb-livekit-grupo-container > * {
+        border-radius: 0;
+    }
+}
+
+
+
+/* =====================================================
+   SMART BOOK — CONVITES LIVEKIT GRUPOS
+===================================================== */
+
+.sb-convite-chamada-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .82);
+    backdrop-filter: blur(12px);
+}
+
+.sb-convite-chamada-cartao {
+    width: min(420px, 100%);
+    padding: 32px 25px;
+    text-align: center;
+    color: #f5f7ff;
+    background: linear-gradient(145deg, #172033, #101827);
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 20px;
+    box-shadow: 0 25px 90px rgba(0, 0, 0, .5);
+}
+
+.sb-convite-chamada-icone {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 48px;
+}
+
+.sb-convite-chamada-etiqueta {
+    color: #a9b7d5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sb-convite-chamada-cartao h2 {
+    margin: 15px 0 8px;
+    font-size: 25px;
+}
+
+.sb-convite-chamada-cartao p {
+    color: #bac5d8;
+    line-height: 1.6;
+}
+
+.sb-convite-chamada-acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.sb-convite-chamada-acoes button {
+    flex: 1;
+    padding: 13px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.sb-convite-aceitar {
+    background: #079b70;
+}
+
+.sb-convite-recusar {
+    background: #c53b4b;
+}
+
+.sb-convite-chamada-acoes button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+
+
+/* SMART BOOK - ANEXOS NAS CONVERSAS */
+
+.sb-anexos-conversa {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 12px 0;
+    padding: 14px;
+    border: 1px solid rgba(190, 160, 90, .24);
+    border-radius: 14px;
+    background: rgba(15, 15, 18, .72);
+    color: #f5f5f5;
+}
+
+.sb-anexos-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.sb-anexos-topo > div,
+.sb-anexo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sb-anexos-topo small,
+.sb-anexo-info small {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.sb-anexos-topo button,
+.sb-anexo-item button {
+    border: 1px solid #b99a52;
+    border-radius: 9px;
+    padding: 9px 13px;
+    background: #b99a52;
+    color: #111;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sb-anexos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sb-anexo-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    background: rgba(255,255,255,.035);
+}
+
+.sb-anexo-icone {
+    flex: 0 0 35px;
+    font-size: 25px;
+    text-align: center;
+}
+
+.sb-anexo-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sb-anexo-info strong {
+    overflow: hidden;
+    color: #eee;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sb-anexo-item button:disabled,
+.sb-anexos-topo button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.sb-anexos-vazio {
+    margin: 8px 0;
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+}
+
+.sb-anexos-erro,
+.sb-anexos-sucesso {
+    margin: 8px 0;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.sb-anexos-erro {
+    background: rgba(190, 55, 55, .15);
+    color: #ffaaaa;
+}
+
+.sb-anexos-sucesso {
+    background: rgba(50, 160, 95, .15);
+    color: #9ce6b4;
+}
+
+@media (max-width: 600px) {
+    .sb-anexos-conversa {
+        padding: 10px;
+    }
+
+    .sb-anexo-item {
+        gap: 7px;
+        padding: 8px;
+    }
+}
+
+
+/* SMART BOOK - ANEXOS COMPACTOS NO COMPOSITOR */
+
+.sb-anexos-inline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    z-index: 30;
+}
+
+.sb-anexos-botao {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(190, 160, 90, .35);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 21px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.sb-anexos-botao:hover {
+    background: rgba(190, 160, 90, .15);
+    transform: scale(1.05);
+}
+
+.sb-anexos-botao:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.sb-anexos-popover {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 12px);
+    width: min(330px, calc(100vw - 36px));
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid rgba(190, 160, 90, .35);
+    border-radius: 14px;
+    background: var(--sb-card, #171717);
+    color: var(--sb-text, #fff);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .3);
+    box-sizing: border-box;
+    z-index: 999;
+}
+
+.sb-anexos-popover-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(190, 160, 90, .2);
+}
+
+.sb-anexos-popover-topo strong {
+    font-size: 14px;
+}
+
+.sb-anexos-popover-topo > button {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    color: inherit;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.sb-anexos-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sb-anexos-acoes > button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 9px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sb-anexos-acoes > button:hover {
+    background: rgba(190, 160, 90, .13);
+}
+
+.sb-anexos-acoes > button > span:first-child {
+    font-size: 23px;
+}
+
+.sb-anexos-acoes > button > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sb-anexos-acoes strong {
+    font-size: 13px;
+}
+
+.sb-anexos-acoes small {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.sb-anexos-acoes .sb-anexos-ver-lista {
+    margin-top: 6px;
+    border-top: 1px solid rgba(190, 160, 90, .2);
+    border-radius: 0;
+    font-size: 12px;
+}
+
+.sb-anexos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sb-anexo-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.045);
+    min-width: 0;
+}
+
+.sb-anexo-icone {
+    font-size: 22px;
+    flex: 0 0 auto;
+}
+
+.sb-anexo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+}
+
+.sb-anexo-info strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.sb-anexo-info small {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.sb-anexo-item button {
+    flex: 0 0 auto;
+    border: 1px solid #b99a52;
+    border-radius: 7px;
+    padding: 6px 9px;
+    background: #b99a52;
+    color: #171717;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.sb-anexos-vazio {
+    padding: 12px 5px;
+    color: #aaa;
+    font-size: 12px;
+    text-align: center;
+}
+
+.sb-anexos-erro,
+.sb-anexos-sucesso,
+.sb-anexos-progresso {
+    margin-top: 9px;
+    padding: 8px;
+    border-radius: 7px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.sb-anexos-erro {
+    background: rgba(220, 60, 60, .12);
+    color: #ff9292;
+}
+
+.sb-anexos-sucesso {
+    background: rgba(50, 180, 100, .12);
+    color: #80dfa0;
+}
+
+.sb-anexos-progresso {
+    color: #d9bd78;
+}
+
+.sb-messenger-composer .sb-anexos-inline,
+.sb-escrever-mensagem .sb-anexos-inline {
+    align-self: center;
+}
+
+@media (max-width: 600px) {
+    .sb-anexos-botao {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .sb-anexos-popover {
+        width: min(300px, calc(100vw - 24px));
+    }
+}
+
+
+
+/* =========================================================
+   SMART BOOK - ANEXOS E COMPOSITORES
+   Design escuro, dourado e compacto
+   ========================================================= */
+
+.sb-anexos-inline {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    z-index: 100 !important;
+}
+
+.sb-anexos-botao {
+    display: grid !important;
+    place-items: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(213, 177, 96, .28) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(145deg, #25221b, #171717) !important;
+    color: #e4c477 !important;
+    font-size: 21px !important;
+    cursor: pointer !important;
+    transition: .2s ease !important;
+}
+
+.sb-anexos-botao:hover {
+    background: linear-gradient(145deg, #40351e, #252016) !important;
+    border-color: #c9a653 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(201, 166, 83, .15);
+}
+
+.sb-anexos-popover {
+    position: absolute !important;
+    left: 0 !important;
+    bottom: calc(100% + 13px) !important;
+    width: min(350px, calc(100vw - 30px)) !important;
+    max-height: min(430px, 70vh) !important;
+    overflow-y: auto !important;
+    padding: 15px !important;
+    border: 1px solid rgba(210, 174, 91, .42) !important;
+    border-radius: 17px !important;
+    background: linear-gradient(155deg, #24221d, #111214 72%) !important;
+    color: #f5f1e8 !important;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .65),
+                0 0 0 1px rgba(255,255,255,.025) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 9999 !important;
+    animation: sb-anexos-entrada .18s ease-out;
+}
+
+@keyframes sb-anexos-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sb-anexos-popover-topo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 2px 1px 13px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid rgba(211, 176, 95, .23) !important;
+}
+
+.sb-anexos-popover-topo strong {
+    color: #e7c77f !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    letter-spacing: .2px;
+}
+
+.sb-anexos-popover-topo > button {
+    display: grid !important;
+    place-items: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.09) !important;
+    border-radius: 9px !important;
+    background: rgba(255,255,255,.06) !important;
+    color: #ddd !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+}
+
+.sb-anexos-popover-topo > button:hover {
+    background: rgba(220, 180, 90, .16) !important;
+    color: #f0ce7e !important;
+}
+
+.sb-anexos-acoes {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.sb-anexos-acoes > button {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 64px !important;
+    gap: 12px !important;
+    padding: 10px 11px !important;
+    border: 1px solid rgba(255,255,255,.065) !important;
+    border-radius: 12px !important;
+    background: rgba(255,255,255,.035) !important;
+    color: #f3f0e9 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: .18s ease !important;
+}
+
+.sb-anexos-acoes > button:hover {
+    border-color: rgba(210, 174, 91, .48) !important;
+    background: rgba(205, 166, 78, .11) !important;
+    transform: translateX(2px);
+}
+
+.sb-anexos-acoes > button > span:first-child {
+    display: grid !important;
+    place-items: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    border: 1px solid rgba(213, 177, 96, .2) !important;
+    border-radius: 11px !important;
+    background: rgba(205, 166, 78, .10) !important;
+    color: #e6c477 !important;
+    font-size: 21px !important;
+}
+
+.sb-anexos-acoes > button > span:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    min-width: 0;
+}
+
+.sb-anexos-acoes strong {
+    color: #f4e6c4 !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+}
+
+.sb-anexos-acoes small {
+    color: #a9a49a !important;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+}
+
+.sb-anexos-acoes .sb-anexos-ver-lista {
+    min-height: 47px !important;
+    margin-top: 7px !important;
+    padding-top: 10px !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(211, 176, 95, .22) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #e5c77f !important;
+    font-size: 12px !important;
+}
+
+.sb-anexos-lista {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    max-height: 240px !important;
+    overflow-y: auto !important;
+}
+
+.sb-anexo-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,255,.035) !important;
+    color: #eee !important;
+}
+
+.sb-anexo-info {
+    min-width: 0 !important;
+    color: #eee !important;
+}
+
+.sb-anexo-info strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #f0dfb8 !important;
+    font-size: 11px !important;
+}
+
+.sb-anexo-info small {
+    color: #999 !important;
+    font-size: 10px !important;
+}
+
+.sb-anexos-erro {
+    padding: 9px 10px !important;
+    border: 1px solid rgba(220, 75, 75, .25) !important;
+    border-radius: 9px !important;
+    background: rgba(180, 45, 45, .12) !important;
+    color: #ffaaaa !important;
+    font-size: 11px !important;
+}
+
+.sb-anexos-inline button:focus-visible,
+.sb-botao-audio:focus-visible {
+    outline: 2px solid #d9bd78 !important;
+    outline-offset: 3px !important;
+}
+
+/* Compositor privado: preservar os elementos e alinhá-los */
+.sb-messenger-composer {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+.sb-messenger-composer > .sb-anexos-inline {
+    flex: 0 0 auto !important;
+}
+
+.sb-messenger-composer textarea {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+/* Compositor de grupos */
+.sb-escrever-mensagem {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+.sb-escrever-mensagem > .sb-anexos-inline {
+    flex: 0 0 auto !important;
+}
+
+.sb-escrever-mensagem .sb-botao-audio {
+    display: grid !important;
+    place-items: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(210, 174, 91, .35) !important;
+    border-radius: 12px !important;
+    background: #25221b !important;
+    color: #e5c477 !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+}
+
+.sb-escrever-mensagem .sb-botao-audio:hover {
+    background: #40351e !important;
+}
+
+.sb-escrever-mensagem .sb-audio-gravando {
+    background: #a52e36 !important;
+    color: #fff !important;
+    border-color: #e45c65 !important;
+}
+
+@media (max-width: 600px) {
+    .sb-anexos-popover {
+        width: min(310px, calc(100vw - 24px)) !important;
+    }
+
+    .sb-messenger-composer,
+    .sb-escrever-mensagem {
+        gap: 6px !important;
+    }
+
+    .sb-anexos-botao,
+    .sb-escrever-mensagem .sb-botao-audio {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+    }
+}
+
+/* FIM - SMART BOOK ANEXOS */
+
+/* SB GROUP ATTACHMENTS V2 */
+
+.sb-file-image-card,
+.sb-file-audio-card,
+.sb-file-video-card,
+.sb-file-document-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 340px;
+    padding: 8px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, .12);
+    overflow: hidden;
+}
+
+.sb-file-image-card img {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform .2s ease;
+}
+
+.sb-file-image-card img:hover {
+    transform: scale(1.02);
+}
+
+.sb-file-image-card span,
+.sb-file-video-card span {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.sb-file-audio-card audio {
+    width: 100%;
+    max-width: 310px;
+}
+
+.sb-file-video-card video {
+    width: 100%;
+    max-height: 260px;
+    border-radius: 10px;
+    background: #000;
+}
+
+.sb-file-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+.sb-file-icon,
+.sb-file-document-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .12);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.sb-file-document-card {
+    flex-direction: row;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+    min-width: 220px;
+}
+
+.sb-file-document-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    overflow-wrap: anywhere;
+}
+
+.sb-file-document-info small {
+    opacity: .65;
+}
+
+.sb-file-open {
+    font-size: 10px;
+    font-weight: 800;
+    opacity: .7;
+}
+
+.sb-file-loading,
+.sb-file-error {
+    padding: 12px;
+    font-size: 12px;
+    opacity: .75;
+}
+
+.sb-file-loading-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: sb-file-pulse 1s infinite alternate;
+}
+
+@keyframes sb-file-pulse {
+    from { opacity: .25; }
+    to { opacity: 1; }
+}

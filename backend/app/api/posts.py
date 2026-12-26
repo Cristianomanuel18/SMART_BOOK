@@ -1,4 +1,15 @@
 
+
+from datetime import UTC, datetime
+from pathlib import Path
+from uuid import uuid4
+
+from fastapi import File, Form, UploadFile
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database.connection import Base
+
 from app.database.connection import obter_sessao
 from app.models.post import Post
 from app.models.user import User
@@ -137,3 +148,236 @@ def apagar_publicacao(
     db.delete(publicacao)
     db.commit()
 
+
+
+# ============================================================
+# COMENTÁRIOS DE PUBLICAÇÕES COM ÁUDIO
+# ============================================================
+
+PASTA_AUDIO_PUBLICACOES = (
+    Path(__file__).resolve().parents[3]
+    / "media"
+    / "posts"
+    / "comentarios_audio"
+)
+
+PASTA_AUDIO_PUBLICACOES.mkdir(parents=True, exist_ok=True)
+
+LIMITE_AUDIO_PUBLICACAO = 10 * 1024 * 1024
+
+TIPOS_AUDIO_PUBLICACAO = {
+    "audio/webm",
+    "audio/mp4",
+    "audio/mpeg",
+    "audio/ogg",
+    "audio/wav",
+    "audio/x-wav",
+    "audio/aac",
+    "audio/3gpp",
+}
+
+
+class PostComentarioAudio(Base):
+    __tablename__ = "post_comentarios_audio"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True,
+    )
+
+    publicacao_id: Mapped[int] = mapped_column(
+        ForeignKey("posts.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+
+    autor_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+
+    texto: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    audio_url: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True,
+    )
+
+    data_criacao: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(UTC),
+        nullable=False,
+        index=True,
+    )
+
+
+def garantir_tabela_comentarios_audio(db):
+    Base.metadata.create_all(
+        bind=db.get_bind(),
+        tables=[PostComentarioAudio.__table__],
+    )
+
+
+def representar_comentario_audio(comentario, autor):
+    return {
+        "id": comentario.id,
+        "publicacao_id": comentario.publicacao_id,
+        "autor_id": autor.id,
+        "autor": autor.nome_completo,
+        "username": autor.username,
+        "texto": comentario.texto or "",
+        "audio_url": comentario.audio_url,
+        "data": comentario.data_criacao,
+    }
+
+
+@router.get("/{publicacao_id}/comentarios")
+def listar_comentarios_publicacao(
+    publicacao_id: int,
+    token: str = Depends(obter_token),
+    db: Session = Depends(obter_sessao),
+):
+    utilizador_da_sessao(token, db)
+    garantir_tabela_comentarios_audio(db)
+
+    publicacao = db.query(Post).filter(
+        Post.id == publicacao_id
+    ).first()
+
+    if not publicacao:
+        raise HTTPException(
+            status_code=404,
+            detail="Publicação não encontrada.",
+        )
+
+    resultados = (
+        db.query(PostComentarioAudio, User)
+        .join(User, PostComentarioAudio.autor_id == User.id)
+        .filter(
+            PostComentarioAudio.publicacao_id == publicacao_id,
+            User.ativo.is_(True),
+        )
+        .order_by(
+            PostComentarioAudio.data_criacao.asc(),
+            PostComentarioAudio.id.asc(),
+        )
+        .all()
+    )
+
+    return [
+        representar_comentario_audio(comentario, autor)
+        for comentario, autor in resultados
+    ]
+
+
+@router.post("/{publicacao_id}/comentarios", status_code=201)
+async def criar_comentario_publicacao(
+    publicacao_id: int,
+    texto: str = Form(default="", max_length=2000),
+    ficheiro_audio: UploadFile | None = File(default=None),
+    token: str = Depends(obter_token),
+    db: Session = Depends(obter_sessao),
+):
+    autor = utilizador_da_sessao(token, db)
+    garantir_tabela_comentarios_audio(db)
+
+    publicacao = db.query(Post).filter(
+        Post.id == publicacao_id
+    ).first()
+
+    if not publicacao:
+        raise HTTPException(
+            status_code=404,
+            detail="Publicação não encontrada.",
+        )
+
+    texto = texto.strip()
+
+    if not texto and not ficheiro_audio:
+        raise HTTPException(
+            status_code=422,
+            detail="Escreve um comentário ou grava um áudio.",
+        )
+
+    audio_url = None
+    caminho_audio = None
+
+    if ficheiro_audio:
+        tipo = (ficheiro_audio.content_type or "").split(";")[0].lower()
+
+        if tipo not in TIPOS_AUDIO_PUBLICACAO:
+            raise HTTPException(
+                status_code=415,
+                detail="Formato de áudio não permitido.",
+            )
+
+        conteudo = await ficheiro_audio.read(
+            LIMITE_AUDIO_PUBLICACAO + 1
+        )
+
+        if not conteudo:
+            raise HTTPException(
+                status_code=400,
+                detail="O ficheiro de áudio está vazio.",
+            )
+
+        if len(conteudo) > LIMITE_AUDIO_PUBLICACAO:
+            raise HTTPException(
+                status_code=413,
+                detail="O áudio não pode ultrapassar 10 MB.",
+            )
+
+        extensoes = {
+            "audio/webm": ".webm",
+            "audio/mp4": ".m4a",
+            "audio/mpeg": ".mp3",
+            "audio/ogg": ".ogg",
+            "audio/wav": ".wav",
+            "audio/x-wav": ".wav",
+            "audio/aac": ".aac",
+            "audio/3gpp": ".3gp",
+        }
+
+        extensao = extensoes.get(tipo, ".audio")
+        nome = f"{uuid4().hex}{extensao}"
+
+        caminho_audio = PASTA_AUDIO_PUBLICACOES / nome
+        caminho_audio.write_bytes(conteudo)
+
+        audio_url = f"/media/posts/comentarios_audio/{nome}"
+
+    comentario = PostComentarioAudio(
+        publicacao_id=publicacao_id,
+        autor_id=autor.id,
+        texto=texto or None,
+        audio_url=audio_url,
+    )
+
+    try:
+        db.add(comentario)
+        db.commit()
+        db.refresh(comentario)
+
+        return {
+            "mensagem": "Comentário publicado com sucesso.",
+            "comentario": representar_comentario_audio(
+                comentario,
+                autor,
+            ),
+        }
+
+    except Exception:
+        db.rollback()
+
+        if caminho_audio and caminho_audio.exists():
+            caminho_audio.unlink()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Não foi possível guardar o comentário.",
+        )

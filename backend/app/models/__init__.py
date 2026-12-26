@@ -47,3 +47,10 @@ __all__ = list(dict.fromkeys([
     "ParticipanteGrupo",
     "MensagemGrupo",
 ]))
+from app.models.video_like import VideoLike
+from app.models.video_comment import VideoComment
+from app.models.video_view import VideoView
+
+from app.models.block import Bloqueio
+
+__all__ = list(dict.fromkeys([*(globals().get("__all__", [])), "Bloqueio"]))

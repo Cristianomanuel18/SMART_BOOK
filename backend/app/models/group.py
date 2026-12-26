@@ -1,9 +1,4 @@
-# ============================================================
-# SMART BOOK — MODELOS DOS GRUPOS
-# Criado por Cristiano Manzo
-# ============================================================
-
-from datetime import UTC, datetime
+﻿from datetime import UTC, datetime
 
 from app.database.connection import Base
 from sqlalchemy import (
@@ -16,12 +11,8 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
-# ============================================================
-# GRUPOS
-# ============================================================
 
 class Grupo(Base):
-
     __tablename__ = "grupos"
 
     id: Mapped[int] = mapped_column(
@@ -53,25 +44,18 @@ class Grupo(Base):
         nullable=False,
     )
 
-    # Fotografia do grupo
     imagem_url: Mapped[str | None] = mapped_column(
         String(500),
         nullable=True,
     )
 
-    # Imagem de capa do grupo
     capa_url: Mapped[str | None] = mapped_column(
         String(500),
         nullable=True,
     )
 
 
-# ============================================================
-# PARTICIPANTES DOS GRUPOS
-# ============================================================
-
 class ParticipanteGrupo(Base):
-
     __tablename__ = "participantes_grupo"
 
     __table_args__ = (
@@ -109,12 +93,7 @@ class ParticipanteGrupo(Base):
     )
 
 
-# ============================================================
-# MENSAGENS DOS GRUPOS
-# ============================================================
-
 class MensagemGrupo(Base):
-
     __tablename__ = "mensagens_grupo"
 
     id: Mapped[int] = mapped_column(
@@ -140,6 +119,11 @@ class MensagemGrupo(Base):
     conteudo: Mapped[str] = mapped_column(
         Text,
         nullable=False,
+    )
+
+    audio_url: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True,
     )
 
     data_criacao: Mapped[datetime] = mapped_column(

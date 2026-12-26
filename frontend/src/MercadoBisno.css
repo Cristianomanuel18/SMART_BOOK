@@ -1,0 +1,641 @@
+﻿.mercado-bisno {
+    color: #f4f1e9;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 12px 4px 50px;
+}
+
+.mercado-bisno button,
+.mercado-bisno input,
+.mercado-bisno textarea,
+.mercado-bisno select {
+    font: inherit;
+}
+
+.mercado-bisno button {
+    cursor: pointer;
+}
+
+.mercado-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    border: 1px solid rgba(211, 170, 78, .24);
+    border-radius: 20px;
+    background: linear-gradient(120deg, #171715, #252116);
+    margin-bottom: 22px;
+}
+
+.mercado-etiqueta {
+    color: #d7ad58;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.mercado-topo h1 {
+    font-size: clamp(25px, 4vw, 38px);
+    margin: 9px 0 5px;
+}
+
+.mercado-topo p,
+.mercado-seccao-titulo p {
+    color: #aaa69b;
+    margin: 0;
+}
+
+.mercado-botao-publicar {
+    background: linear-gradient(135deg, #e3c477, #b68b38);
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 19px;
+    color: #17130b;
+    font-weight: 800;
+}
+
+.mercado-abas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid #34312a;
+    margin-bottom: 22px;
+}
+
+.mercado-abas button {
+    background: transparent;
+    color: #aaa69b;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 13px 17px;
+}
+
+.mercado-abas button.ativo {
+    color: #e4c478;
+    border-bottom-color: #d7ad58;
+}
+
+.mercado-pesquisa {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 1px solid #39362e;
+    border-radius: 12px;
+    background: #191917;
+    margin-bottom: 17px;
+}
+
+.mercado-pesquisa span {
+    font-size: 23px;
+    color: #d7ad58;
+}
+
+.mercado-pesquisa input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: white;
+    padding: 9px;
+}
+
+.mercado-pesquisa button,
+.mercado-contacto button,
+.mercado-comentarios form button,
+.mercado-lista-mensagens form button {
+    background: #d5ad5d;
+    color: #17130b;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-weight: 750;
+}
+
+.mercado-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.mercado-categorias button {
+    background: #1d1c19;
+    color: #c9c4b8;
+    border: 1px solid #39352c;
+    border-radius: 30px;
+    padding: 9px 15px;
+}
+
+.mercado-categorias button.ativo {
+    background: rgba(211, 170, 78, .15);
+    border-color: #d5ad5d;
+    color: #e4c478;
+}
+
+.mercado-seccao-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.mercado-seccao-titulo h2 {
+    margin: 0 0 5px;
+}
+
+.mercado-seccao-titulo > span {
+    color: #d7ad58;
+    font-size: 13px;
+}
+
+.mercado-grelha {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 18px;
+}
+
+.mercado-card {
+    overflow: hidden;
+    border: 1px solid #353127;
+    background: #191917;
+    border-radius: 15px;
+    transition: transform .2s, border-color .2s;
+}
+
+.mercado-card:hover {
+    transform: translateY(-4px);
+    border-color: #ad8a45;
+}
+
+.mercado-card-imagem {
+    width: 100%;
+    height: 210px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: #24221d;
+    border: 0;
+    overflow: hidden;
+}
+
+.mercado-card-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mercado-card-imagem > span:not(.mercado-vendido) {
+    font-size: 50px;
+    color: #82775e;
+}
+
+.mercado-vendido {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #9d3434;
+    color: white;
+    font-size: 10px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-weight: 800;
+}
+
+.mercado-card-conteudo {
+    padding: 15px;
+}
+
+.mercado-card-categoria {
+    font-size: 10px;
+    color: #d6ae5c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.mercado-card h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.mercado-preco {
+    display: block;
+    color: #e4c478;
+    font-size: 19px;
+}
+
+.mercado-localizacao {
+    color: #aaa69b;
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+.mercado-card-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid #333027;
+    padding-top: 12px;
+}
+
+.mercado-card-rodape span {
+    color: #a7a194;
+    font-size: 11px;
+}
+
+.mercado-card-rodape button {
+    background: transparent;
+    border: 0;
+    color: #d7ad58;
+    font-size: 12px;
+}
+
+.mercado-vazio {
+    text-align: center;
+    padding: 65px 20px;
+    border: 1px dashed #4b4433;
+    border-radius: 15px;
+    color: #aaa69b;
+    margin-top: 20px;
+}
+
+.mercado-vazio > span {
+    font-size: 45px;
+    color: #d7ad58;
+}
+
+.mercado-vazio h3 {
+    color: #eee8da;
+}
+
+.mercado-alerta {
+    padding: 13px 15px;
+    border-radius: 9px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.mercado-alerta button {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font-size: 20px;
+}
+
+.mercado-alerta.erro {
+    background: #492222;
+    color: #ffcccc;
+}
+
+.mercado-alerta.sucesso {
+    background: #203b2b;
+    color: #c4f2d2;
+}
+
+.mercado-modal-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, .78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.mercado-modal {
+    width: min(100%, 560px);
+    max-height: 94vh;
+    overflow-y: auto;
+    background: #191917;
+    border: 1px solid #5a492b;
+    border-radius: 17px;
+    padding: 23px;
+    color: #f4f1e9;
+}
+
+.mercado-modal-grande {
+    width: min(100%, 720px);
+}
+
+.mercado-modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.mercado-modal-topo h2 {
+    margin: 7px 0 0;
+}
+
+.mercado-modal-topo > button {
+    background: #302c24;
+    border: 0;
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 23px;
+}
+
+.mercado-modal label {
+    display: block;
+    color: #d7c9a6;
+    font-size: 13px;
+    margin: 15px 0 7px;
+}
+
+.mercado-modal input,
+.mercado-modal textarea,
+.mercado-modal select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background: #24231f;
+    border: 1px solid #494335;
+    border-radius: 8px;
+    color: white;
+    outline: 0;
+}
+
+.mercado-modal textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.mercado-modal input:focus,
+.mercado-modal textarea:focus,
+.mercado-modal select:focus {
+    border-color: #d5ad5d;
+}
+
+.mercado-form-linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.mercado-estilos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.mercado-estilos button {
+    background: #292720;
+    color: #c5bda9;
+    border: 1px solid #4a4333;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.mercado-estilos button.ativo {
+    border-color: #d5ad5d;
+    color: #e5c77e;
+    background: #39301d;
+}
+
+.mercado-previews {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.mercado-previews img {
+    width: 100%;
+    height: 95px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.mercado-ajuda {
+    color: #d5ad5d;
+    font-size: 12px;
+}
+
+.mercado-modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.mercado-botao-secundario {
+    background: #34312a;
+    color: white;
+    border: 0;
+    padding: 12px 17px;
+    border-radius: 8px;
+}
+
+.mercado-detalhes-fotos {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin-bottom: 18px;
+}
+
+.mercado-detalhes-fotos img {
+    width: 180px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.mercado-preco-grande {
+    font-size: 26px;
+    margin: 15px 0;
+}
+
+.mercado-detalhes > p {
+    color: #c7c0b3;
+    line-height: 1.6;
+}
+
+.mercado-detalhes-informacoes {
+    display: grid;
+    gap: 8px;
+    color: #aaa69b;
+    font-size: 13px;
+    padding: 14px 0;
+    border-top: 1px solid #39352c;
+    border-bottom: 1px solid #39352c;
+}
+
+.mercado-acoes-vendedor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 17px 0;
+}
+
+.mercado-acoes-vendedor button {
+    background: #383123;
+    color: #e4c478;
+    border: 1px solid #6b5530;
+    padding: 9px 12px;
+    border-radius: 7px;
+}
+
+.mercado-acoes-vendedor button.perigo {
+    background: #492222;
+    border-color: #783b3b;
+    color: #ffbcbc;
+}
+
+.mercado-contacto,
+.mercado-comentarios {
+    margin-top: 23px;
+}
+
+.mercado-contacto h3,
+.mercado-comentarios h3 {
+    margin-bottom: 12px;
+}
+
+.mercado-contacto button {
+    margin-top: 10px;
+}
+
+.mercado-comentarios form,
+.mercado-lista-mensagens form {
+    display: flex;
+    gap: 8px;
+}
+
+.mercado-comentarios form input,
+.mercado-lista-mensagens form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.mercado-comentario {
+    padding: 13px 0;
+    border-bottom: 1px solid #39352c;
+}
+
+.mercado-comentario strong {
+    color: #e4c478;
+}
+
+.mercado-comentario p {
+    margin: 7px 0;
+    color: #ddd7ca;
+}
+
+.mercado-comentario small,
+.mercado-mensagem small {
+    color: #918b7d;
+    font-size: 11px;
+}
+
+.mercado-lista-mensagens {
+    display: grid;
+    gap: 13px;
+}
+
+.mercado-mensagem {
+    background: #1b1a17;
+    border: 1px solid #39352c;
+    padding: 17px;
+    border-radius: 12px;
+}
+
+.mercado-mensagem-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mercado-mensagem-cabecalho strong {
+    color: #e4c478;
+}
+
+.mercado-mensagem-cabecalho span {
+    color: #aaa69b;
+    font-size: 12px;
+}
+
+.mercado-mensagem-texto {
+    color: #e5dfd2;
+    margin: 13px 0;
+}
+
+.mercado-mensagem form {
+    margin-top: 13px;
+}
+
+@media (max-width: 650px) {
+    .mercado-topo {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .mercado-botao-publicar {
+        width: 100%;
+    }
+
+    .mercado-form-linha {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .mercado-grelha {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .mercado-card-imagem {
+        height: 155px;
+    }
+
+    .mercado-card-conteudo {
+        padding: 10px;
+    }
+
+    .mercado-card h3 {
+        font-size: 14px;
+    }
+
+    .mercado-preco {
+        font-size: 16px;
+    }
+
+    .mercado-card-rodape {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mercado-modal {
+        padding: 16px;
+    }
+
+    .mercado-modal-acoes {
+        flex-direction: column;
+    }
+
+    .mercado-modal-acoes button {
+        width: 100%;
+    }
+
+    .mercado-abas button {
+        padding: 11px 9px;
+        font-size: 12px;
+    }
+}

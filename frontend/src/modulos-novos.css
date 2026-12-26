@@ -5,7 +5,7 @@
 .sb-eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:800;color:#6174a8}
 .sb-modulo-hero h2,.sb-casa-hero h2{font-size:27px;margin:5px 0 6px;line-height:1.2}.sb-modulo-hero p,.sb-casa-hero p{margin:0;color:var(--texto-suave,#697386)}
 .sb-card{padding:22px;margin:0 0 18px;background:var(--cartao,#fff);border:1px solid var(--borda,#e4e7ec);border-radius:18px;box-shadow:0 7px 22px #18223006}.sb-card h3{margin:0 0 8px;font-size:18px}.sb-card>p{margin:0 0 16px;color:var(--texto-suave,#697386);line-height:1.6}.sb-search{display:flex;gap:10px;align-items:center;margin-top:15px}.sb-search input,.sb-search select,.sb-stack input,.sb-stack textarea,.sb-business-form input,.sb-business-form textarea,.sb-business-form select{width:100%;min-width:0;border:1px solid var(--borda,#dfe3ea);border-radius:11px;padding:12px 13px;background:var(--fundo-input,#fff);color:inherit;font:inherit;outline:none}.sb-search input:focus,.sb-stack input:focus,.sb-stack textarea:focus,.sb-business-form input:focus,.sb-business-form textarea:focus,.sb-business-form select:focus{border-color:#6b86e8;box-shadow:0 0 0 3px #6b86e81b}.sb-search button,.sb-person>button,.sb-stack button,.sb-business-form>button,.sb-device button{border:0;border-radius:11px;background:#345bd5;color:white;font-weight:750;padding:12px 16px;cursor:pointer;white-space:nowrap}.sb-search button:disabled{opacity:.55;cursor:wait}.sb-alerta{padding:13px 16px;margin:0 0 18px;border:1px solid #d8e3ff;background:#f2f6ff;color:#344b8b;border-radius:12px;line-height:1.5}.sb-empty{padding:25px 18px;text-align:center;color:var(--texto-suave,#697386);border:1px dashed var(--borda,#dfe3ea);border-radius:13px;line-height:1.6}.sb-empty-wide{grid-column:1/-1}.sb-person{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--borda,#edf0f4)}.sb-person:last-child{border-bottom:0}.sb-avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:#e8edff;color:#3159cb;font-weight:800;flex-shrink:0}.sb-person-info{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.sb-person-info small,.sb-message small{color:var(--texto-suave,#737b8b)}.sb-secondary{background:var(--fundo-suave,#f1f3f7)!important;color:var(--texto,#343a46)!important;border:1px solid var(--borda,#e1e4eb)!important}.sb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.sb-tabs button{border:1px solid var(--borda,#e2e6ed);background:var(--cartao,#fff);color:inherit;border-radius:10px;padding:11px 15px;cursor:pointer;font-weight:700}.sb-tabs button.ativo{background:#e9efff;color:#2f51b8;border-color:#cbd8ff}.sb-card-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.sb-status{font-size:12px;font-weight:700;color:#986400;background:#fff4d5;padding:7px 10px;border-radius:9px}.sb-stack{display:grid;gap:15px}.sb-stack label,.sb-business-form label{display:grid;gap:7px;font-weight:700;font-size:13px}.sb-stack textarea,.sb-business-form textarea{resize:vertical}.sb-note,.sb-disclaimer{display:block;margin-top:12px;color:var(--texto-suave,#737b8b);font-size:12px;line-height:1.6}.sb-video-grid,.sb-opportunity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sb-video-placeholder{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#17264a,#496fe0);color:white;font-size:48px;border-radius:12px;margin-bottom:14px}.sb-video p{color:var(--texto-suave,#737b8b)}.sb-video a,.sb-contact-actions a{display:inline-flex;text-decoration:none;font-weight:750;color:#3159cb;padding:10px 12px;border:1px solid #d5defc;border-radius:10px}.sb-message{padding:14px 0;border-bottom:1px solid var(--borda,#edf0f4)}.sb-message>div{display:flex;justify-content:space-between;gap:12px}.sb-message p{margin:10px 0 0;line-height:1.5}.sb-disclaimer{margin:15px 4px}.sb-negocio-hero{padding:30px;margin-bottom:20px;border-radius:22px;background:linear-gradient(125deg,#132247,#3158c7 65%,#6e8cf1);color:white}.sb-negocio-emblema{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#ffffff20;font-size:29px;margin-bottom:14px}.sb-negocio-hero .sb-eyebrow{color:#d8e1ff}.sb-negocio-hero h2{font-size:32px;margin:7px 0 8px}.sb-negocio-hero>p{margin:0;color:#e0e7ff}.sb-negocio-stats{display:flex;flex-wrap:wrap;gap:35px;margin-top:24px}.sb-negocio-stats div{display:grid;gap:4px}.sb-negocio-stats strong{font-size:25px}.sb-negocio-stats span{font-size:12px;color:#dbe3ff}.sb-negocio-tabs{margin-bottom:20px}.sb-business-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sb-business-form .sb-full{grid-column:1/-1}.sb-privacy-note{padding:12px;border-radius:10px;background:var(--fundo-suave,#f4f6fa);color:var(--texto-suave,#697386);font-size:12px;line-height:1.5}.sb-opportunity-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.sb-opportunity-type{font-size:10px;font-weight:850;letter-spacing:1px;color:#345bd5;background:#edf1ff;padding:7px 9px;border-radius:8px}.sb-location{font-size:12px;color:var(--texto-suave,#737b8b)}.sb-opportunity h3{margin-top:16px}.sb-opportunity h4{margin:0 0 10px;color:#4968bf}.sb-opportunity>p{line-height:1.55;color:var(--texto-suave,#697386)}.sb-chips{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}.sb-chips span{font-size:11px;padding:6px 8px;border-radius:7px;background:var(--fundo-suave,#f0f3f8)}.sb-opportunity dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.sb-opportunity dl div{padding:10px;background:var(--fundo-suave,#f7f8fb);border-radius:9px}.sb-opportunity dt{font-size:11px;color:var(--texto-suave,#737b8b)}.sb-opportunity dd{margin:5px 0 0;font-size:13px;font-weight:700}.sb-contact-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.sb-smart-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.sb-smart-stats .sb-card{display:grid;gap:7px;margin:0}.sb-smart-stats span{color:var(--texto-suave,#737b8b);font-size:12px}.sb-smart-stats strong{font-size:25px}.sb-device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}.sb-device{position:relative;border:1px solid var(--borda,#e4e7ec);border-radius:15px;padding:18px;background:var(--fundo-suave,#fafbfc)}.sb-device.ligado{border-color:#9bd8b0;background:#f0fbf3}.sb-device-icon{font-size:28px;color:#4968bf;margin-bottom:14px}.sb-device-state{position:absolute;right:12px;top:12px;font-size:10px;font-weight:800;color:#7a8290}.sb-device-state.on{color:#20864a}.sb-device h3{font-size:15px;margin:0 0 6px}.sb-device p{font-size:12px;color:var(--texto-suave,#737b8b);margin:0 0 15px}.sb-device button{width:100%}.sb-automation p{line-height:1.6;color:var(--texto-suave,#697386)}
-.sb-interacoes{padding-top:13px;margin-top:13px;border-top:1px solid var(--borda,#edf0f4)}.sb-interacao-acoes{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--texto-suave,#737b8b)}.sb-like{border:0;background:transparent;color:var(--texto-suave,#737b8b);padding:8px 0;cursor:pointer;font-weight:700}.sb-like.ativo{color:#d52d61}.sb-comentario{margin:9px 0;padding:10px 12px;border-radius:10px;background:var(--fundo-suave,#f4f6fa)}.sb-comentario strong{font-size:12px}.sb-comentario strong small{font-weight:500;color:var(--texto-suave,#737b8b)}.sb-comentario p{margin:5px 0 0;font-size:13px;line-height:1.45}.sb-comentar-form{display:flex;gap:8px;margin-top:10px}.sb-comentar-form input{min-width:0;flex:1;border:1px solid var(--borda,#dfe3ea);border-radius:10px;padding:10px 12px;background:var(--fundo-input,#fff);color:inherit;font:inherit}.sb-comentar-form button{border:0;border-radius:10px;background:#345bd5;color:#fff;font-weight:700;padding:0 13px;cursor:pointer}.sb-comentar-form button:disabled{opacity:.45;cursor:not-allowed}.sb-provisorio{display:block;margin-top:9px;color:var(--texto-suave,#89909e);font-size:10px;line-height:1.4}
+.sb-interacoes{padding-top:13px;margin-top:13px;border-top:1px solid var(--borda,#edf0f4)}.sb-interacao-acoes{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--texto-suave,#737b8b)}.sb-like{border:0;background:transparent;color:var(--texto-suave,#737b8b);padding:8px 0;cursor:pointer;font-weight:700}.sb-like.ativo{color:#d52d61}.sb-comentario{margin:9px 0;padding:10px 12px;border-radius:10px;background:var(--fundo-suave,#f4f6fa)}.sb-comentario strong{font-size:12px}.sb-comentario strong small{font-weight:500;color:var(--texto-suave,#737b8b)}.sb-comentario p{margin:5px 0 0;font-size:13px;line-height:1.45}.sb-comentar-form{display:flex;gap:8px;margin-top:10px}.sb-comentar-form input{min-width:0;flex:1;border:1px solid var(--borda,#dfe3ea);border-radius:10px;padding:10px 12px;background:var(--fundo-input,#fff);color:inherit;font:inherit}.sb-comentar-form button{border:0;border-radius:10px;background:#345bd5;color:#fff;font-weight:700;padding:0 13px;cursor:pointer}.sb-comentar-form button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:760px){.sb-modulo-hero,.sb-casa-hero{align-items:flex-start;padding:18px}.sb-modulo-hero h2,.sb-casa-hero h2{font-size:22px}.sb-search{flex-direction:column;align-items:stretch}.sb-video-grid,.sb-opportunity-grid{grid-template-columns:1fr}.sb-business-form{grid-template-columns:1fr}.sb-business-form .sb-full{grid-column:auto}.sb-device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sb-smart-stats{grid-template-columns:1fr}.sb-negocio-hero{padding:22px}.sb-negocio-hero h2{font-size:27px}.sb-negocio-stats{gap:20px}.sb-person{flex-wrap:wrap}.sb-person-info{min-width:55%}.sb-card-title{align-items:flex-start;flex-direction:column}.sb-opportunity dl{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.sb-device-grid{grid-template-columns:1fr}.sb-negocio-stats{display:grid;grid-template-columns:1fr 1fr}.sb-interacao-acoes{align-items:flex-start;flex-direction:column}.sb-comentar-form{flex-direction:column}.sb-comentar-form button{padding:11px}}
 
@@ -41,4 +41,6005 @@
     border-radius: 12px;
     object-fit: contain;
     background: #f5f5f5;
+}
+/* ==========================================================
+   SMART BOOK - MENSAGENS / INTERFACE MESSENGER
+   ========================================================== */
+
+.sb-messenger {
+    display: grid;
+    grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+    min-height: 620px;
+    max-height: 760px;
+    overflow: hidden;
+    border: 1px solid var(--borda, #e5e7eb);
+    border-radius: 20px;
+    background: var(--cartao, #fff);
+    box-shadow: 0 12px 40px rgba(15, 23, 42, .07);
+}
+
+.sb-messenger-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--borda, #e5e7eb);
+    background: var(--cartao, #fff);
+}
+
+.sb-messenger-sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 23px 20px 17px;
+}
+
+.sb-messenger-label {
+    color: #7655d9;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+}
+
+.sb-messenger-sidebar-top h3 {
+    margin: 5px 0;
+    font-size: 23px;
+    font-weight: 850;
+}
+
+.sb-messenger-sidebar-top p {
+    margin: 0;
+    color: var(--texto-suave, #8991a0);
+    font-size: 12px;
+}
+
+.sb-messenger-new {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7655d9, #a16ae9);
+    color: #fff;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(118, 85, 217, .25);
+}
+
+.sb-messenger-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 16px 15px;
+    padding: 0 13px;
+    border: 1px solid var(--borda, #e7e8ef);
+    border-radius: 13px;
+    background: var(--fundo-suave, #f7f7fb);
+}
+
+.sb-messenger-search span {
+    color: #8b7ac7;
+    font-size: 22px;
+}
+
+.sb-messenger-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+}
+
+.sb-messenger-new-box {
+    display: grid;
+    gap: 8px;
+    margin: 0 15px 14px;
+    padding: 13px;
+    border: 1px solid #e7ddff;
+    border-radius: 13px;
+    background: #faf8ff;
+}
+
+.sb-messenger-new-box label {
+    color: #6344b8;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.sb-messenger-new-box select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e3d9fa;
+    border-radius: 9px;
+    background: white;
+    color: #29243a;
+}
+
+.sb-messenger-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 9px 10px;
+}
+
+.sb-messenger-contact {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 11px;
+    padding: 12px 10px;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.sb-messenger-contact:hover {
+    background: var(--fundo-suave, #f5f3fb);
+}
+
+.sb-messenger-contact.ativo {
+    background: #f0ebff;
+}
+
+.sb-messenger-avatar {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7555d9, #b27bea);
+    color: white;
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.sb-messenger-avatar.grande {
+    width: 45px;
+    height: 45px;
+}
+
+.sb-messenger-contact-info {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+}
+
+.sb-messenger-contact-info strong {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sb-messenger-contact-info span {
+    overflow: hidden;
+    color: var(--texto-suave, #858b99);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sb-messenger-unread {
+    display: grid;
+    min-width: 21px;
+    height: 21px;
+    place-items: center;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #7655d9;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.sb-messenger-empty-list {
+    padding: 30px 15px;
+    color: var(--texto-suave, #8a8d99);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.sb-messenger-refresh {
+    margin: 10px 15px 15px;
+    padding: 11px;
+    border: 1px solid var(--borda, #e7e7ee);
+    border-radius: 11px;
+    background: transparent;
+    color: var(--texto-suave, #777);
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.sb-messenger-chat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 620px;
+    background: var(--fundo-suave, #fafaff);
+}
+
+.sb-messenger-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 21px;
+    border-bottom: 1px solid var(--borda, #e8e8ef);
+    background: var(--cartao, #fff);
+}
+
+.sb-messenger-chat-header > div:nth-child(2) {
+    display: grid;
+    flex: 1;
+    gap: 5px;
+}
+
+.sb-messenger-chat-header strong {
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.sb-messenger-chat-header span {
+    color: var(--texto-suave, #858b99);
+    font-size: 11px;
+}
+
+.sb-messenger-refresh-chat {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--borda, #e7e7ee);
+    border-radius: 11px;
+    background: transparent;
+    color: #7655d9;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.sb-messenger-history {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    gap: 14px;
+    overflow-y: auto;
+    padding: 23px;
+}
+
+.sb-messenger-date {
+    align-self: center;
+    margin-bottom: 8px;
+    color: var(--texto-suave, #9a9aaa);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.4px;
+}
+
+.sb-messenger-message {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 85%;
+}
+
+.sb-messenger-message.minha {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.sb-messenger-message.recebida {
+    align-self: flex-start;
+}
+
+.sb-messenger-small-avatar {
+    display: grid;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 50%;
+    background: #ddd2fa;
+    color: #6748ba;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.sb-messenger-bubble {
+    padding: 11px 14px;
+    border: 1px solid var(--borda, #e9e6f0);
+    border-radius: 17px 17px 17px 5px;
+    background: var(--cartao, #fff);
+    box-shadow: 0 3px 10px rgba(20, 20, 40, .035);
+}
+
+.sb-messenger-message.minha .sb-messenger-bubble {
+    border-color: #7655d9;
+    border-radius: 17px 17px 5px 17px;
+    background: linear-gradient(135deg, #7655d9, #9065df);
+    color: #fff;
+}
+
+.sb-messenger-bubble p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.sb-messenger-bubble time {
+    display: block;
+    margin-top: 6px;
+    color: var(--texto-suave, #999);
+    font-size: 9px;
+    text-align: right;
+}
+
+.sb-messenger-message.minha .sb-messenger-bubble time {
+    color: rgba(255, 255, 255, .75);
+}
+
+.sb-messenger-composer {
+    display: flex;
+    align-items: flex-end;
+    gap: 11px;
+    margin: 0 17px;
+    padding: 10px 12px;
+    border: 1px solid var(--borda, #e5e5ed);
+    border-radius: 16px;
+    background: var(--cartao, #fff);
+    box-shadow: 0 4px 15px rgba(20, 20, 40, .04);
+}
+
+.sb-messenger-composer textarea {
+    flex: 1;
+    min-width: 0;
+    max-height: 120px;
+    resize: vertical;
+    padding: 9px 5px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+}
+
+.sb-messenger-composer button {
+    display: grid;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #7655d9, #a16ae9);
+    color: #fff;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.sb-messenger-composer button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.sb-messenger-hint {
+    padding: 9px 20px 14px;
+    color: var(--texto-suave, #999);
+    font-size: 10px;
+    text-align: center;
+}
+
+.sb-messenger-welcome,
+.sb-messenger-no-chat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.sb-messenger-welcome-icon {
+    display: grid;
+    width: 72px;
+    height: 72px;
+    place-items: center;
+    border-radius: 24px;
+    background: #eee8ff;
+    color: #7655d9;
+    font-size: 32px;
+}
+
+.sb-messenger-welcome h3,
+.sb-messenger-no-chat h3 {
+    margin: 18px 0 7px;
+    font-size: 19px;
+    font-weight: 850;
+}
+
+.sb-messenger-welcome p,
+.sb-messenger-no-chat p {
+    color: var(--texto-suave, #858b99);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.sb-messenger-no-chat small {
+    max-width: 330px;
+    margin: 10px 0;
+    color: var(--texto-suave, #858b99);
+    line-height: 1.6;
+}
+
+.sb-messenger-no-chat > button {
+    margin-top: 13px;
+    padding: 12px 19px;
+    border: 0;
+    border-radius: 12px;
+    background: #7655d9;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+@media(max-width:850px) {
+    .sb-messenger {
+        grid-template-columns: 245px minmax(0, 1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .sb-messenger {
+        grid-template-columns: 1fr;
+        max-height: none;
+        min-height: 650px;
+    }
+
+    .sb-messenger-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--borda, #e5e7eb);
+    }
+
+    .sb-messenger-list {
+        display: flex;
+        gap: 5px;
+        max-height: 125px;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .sb-messenger-contact {
+        flex: 0 0 175px;
+    }
+
+    .sb-messenger-refresh {
+        margin-top: 3px;
+    }
+
+    .sb-messenger-chat {
+        min-height: 480px;
+    }
+
+    .sb-messenger-history {
+        padding: 16px 11px;
+    }
+
+    .sb-messenger-message {
+        max-width: 94%;
+    }
+
+    .sb-messenger-composer {
+        margin: 0 9px;
+    }
+}
+
+/* ==========================================================
+   SMART BOOK - REELS
+   ========================================================== */
+
+.sb-reels-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 10px 0 35px;
+}
+
+.sb-reels-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.sb-reels-kicker {
+    color: #8565dc;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.sb-reels-topbar h2 {
+    margin: 7px 0;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.sb-reels-topbar p {
+    margin: 0;
+    color: var(--texto-suave, #858b99);
+    font-size: 13px;
+}
+
+.sb-reels-publish-button,
+.sb-reels-upload button[type="submit"],
+.sb-reels-empty button {
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7655d9, #a16ae9);
+    color: #fff;
+    font-weight: 850;
+    cursor: pointer;
+}
+
+.sb-reels-upload {
+    margin-bottom: 25px;
+    padding: 22px;
+    border: 1px solid var(--borda, #e8e5ef);
+    border-radius: 19px;
+    background: var(--cartao, #fff);
+    box-shadow: 0 8px 30px rgba(40, 25, 80, .06);
+}
+
+.sb-reels-upload-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.sb-reels-upload-header h3 {
+    margin: 6px 0;
+}
+
+.sb-reels-close {
+    width: 35px;
+    height: 35px;
+    border: 0;
+    border-radius: 10px;
+    background: #f0ecfa;
+    color: #7655d9;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.sb-reels-feed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+.sb-reels-card {
+    width: 100%;
+    max-width: 560px;
+    overflow: hidden;
+    border: 1px solid var(--borda, #e8e5ef);
+    border-radius: 22px;
+    background: var(--cartao, #fff);
+    box-shadow: 0 12px 35px rgba(20, 15, 50, .09);
+}
+
+.sb-reels-video-stage {
+    position: relative;
+    width: 100%;
+    height: min(76vh, 720px);
+    min-height: 390px;
+    overflow: hidden;
+    background: #08080c;
+}
+
+.sb-reels-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #08080c;
+    cursor: pointer;
+}
+
+.sb-reels-video-gradient {
+    position: absolute;
+    inset: 35% 0 0;
+    pointer-events: none;
+    background: linear-gradient(transparent, rgba(0,0,0,.78));
+}
+
+.sb-reels-video-controls {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.sb-reels-video-controls button {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    background: rgba(0,0,0,.55);
+    color: white;
+    cursor: pointer;
+}
+
+.sb-reels-video-info {
+    position: absolute;
+    right: 18px;
+    bottom: 20px;
+    left: 18px;
+    color: white;
+}
+
+.sb-reels-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.sb-reels-author img,
+.sb-reels-avatar {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    border: 2px solid white;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.sb-reels-avatar {
+    display: grid;
+    place-items: center;
+    background: #7655d9;
+    font-weight: 900;
+}
+
+.sb-reels-author strong,
+.sb-reels-author small {
+    display: block;
+}
+
+.sb-reels-author strong {
+    font-size: 13px;
+}
+
+.sb-reels-author small {
+    margin-top: 4px;
+    color: rgba(255,255,255,.75);
+    font-size: 10px;
+}
+
+.sb-reels-video-info h3 {
+    margin: 0 0 7px;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.sb-reels-video-info p {
+    margin: 0;
+    max-width: 95%;
+    color: rgba(255,255,255,.88);
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.sb-reels-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--borda, #eeeaf4);
+}
+
+.sb-reels-actions button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--texto, #333);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.sb-reels-actions button:hover {
+    background: #f0ebfa;
+    color: #7655d9;
+}
+
+.sb-reels-actions button strong {
+    color: #7655d9;
+}
+
+.sb-reels-views {
+    margin-left: auto;
+    color: var(--texto-suave, #92909b);
+    font-size: 11px;
+}
+
+.sb-reels-actions .sb-reels-delete {
+    color: #d14b61;
+}
+
+.sb-reels-comments {
+    padding: 18px;
+}
+
+.sb-reels-comments-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.sb-reels-comments-header h4 {
+    margin: 0;
+}
+
+.sb-reels-comments-header button {
+    border: 0;
+    background: transparent;
+    color: #7655d9;
+    cursor: pointer;
+}
+
+.sb-reels-comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.sb-reels-comment {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.sb-reels-comment-avatar {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 50%;
+    background: #eee8ff;
+    color: #7655d9;
+    font-weight: 850;
+}
+
+.sb-reels-comment-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.sb-reels-comment-content strong {
+    font-size: 12px;
+}
+
+.sb-reels-comment-content p {
+    margin: 4px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.sb-reels-comment-content small {
+    color: var(--texto-suave, #999);
+    font-size: 10px;
+}
+
+.sb-reels-delete-comment {
+    border: 0;
+    background: transparent;
+    color: #d14b61;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.sb-reels-no-comments {
+    padding: 15px;
+    color: var(--texto-suave, #999);
+    font-size: 12px;
+    text-align: center;
+}
+
+.sb-reels-comment-form {
+    display: flex;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.sb-reels-comment-form input {
+    min-width: 0;
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid var(--borda, #e5e5ed);
+    border-radius: 12px;
+    outline-color: #8565dc;
+    background: var(--cartao, #fff);
+    color: inherit;
+}
+
+.sb-reels-comment-form button {
+    padding: 0 17px;
+    border: 0;
+    border-radius: 12px;
+    background: #7655d9;
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.sb-reels-empty {
+    width: 100%;
+    padding: 65px 20px;
+    border: 1px dashed var(--borda, #dcd7e8);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.sb-reels-empty > span {
+    color: #8565dc;
+    font-size: 45px;
+}
+
+.sb-reels-empty h3 {
+    margin: 13px 0 8px;
+}
+
+.sb-reels-empty p {
+    color: var(--texto-suave, #92909b);
+    font-size: 13px;
+}
+
+.sb-reels-empty button {
+    margin-top: 15px;
+}
+
+.sb-reels-refresh {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 20px;
+    border: 1px solid var(--borda, #e5e5ed);
+    border-radius: 12px;
+    background: var(--cartao, #fff);
+    color: #7655d9;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+@media(max-width:650px) {
+
+    .sb-reels-topbar {
+        align-items: flex-start;
+    }
+
+    .sb-reels-topbar h2 {
+        font-size: 25px;
+    }
+
+    .sb-reels-publish-button {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .sb-reels-card {
+        border-radius: 15px;
+    }
+
+    .sb-reels-video-stage {
+        height: 70vh;
+        min-height: 390px;
+    }
+
+    .sb-reels-actions {
+        gap: 2px;
+        padding: 9px 6px;
+    }
+
+    .sb-reels-actions button {
+        gap: 4px;
+        padding: 8px 7px;
+        font-size: 10px;
+    }
+
+    .sb-reels-views {
+        width: 100%;
+        margin: 5px 0 0;
+        padding-left: 8px;
+    }
+
+    .sb-reels-upload {
+        padding: 15px;
+    }
+
+    .sb-reels-comments {
+        padding: 13px;
+    }
+
+}
+
+
+/* SMART BOOK - DEFINICOES DA CONTA */
+
+.sb-definicoes {
+    width: min(100%, 1050px);
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+    color: inherit;
+}
+
+.sb-definicoes-topo {
+    margin-bottom: 25px;
+}
+
+.sb-definicoes-etiqueta {
+    color: #c9a34a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.sb-definicoes-topo h1 {
+    margin: 8px 0;
+    font-size: 30px;
+}
+
+.sb-definicoes-topo p,
+.sb-definicoes-cartao p {
+    opacity: .7;
+}
+
+.sb-definicoes-cartao {
+    padding: 24px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(201, 163, 74, .25);
+    border-radius: 15px;
+    background: rgba(20, 20, 20, .94);
+    color: #fff;
+}
+
+.sb-definicoes-cartao h2 {
+    margin-top: 0;
+    color: #d8b45c;
+}
+
+.sb-definicoes-cartao form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sb-definicoes-cartao label {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #ddd;
+}
+
+.sb-definicoes-cartao input {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #49443a;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    outline: none;
+}
+
+.sb-definicoes-cartao input:focus {
+    border-color: #c9a34a;
+}
+
+.sb-definicoes-cartao button {
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #c9a34a;
+    color: #17130b;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.sb-definicoes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sb-definicoes-utilizador {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px;
+    border: 1px solid #39352c;
+    border-radius: 10px;
+}
+
+.sb-definicoes-utilizador div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sb-definicoes-utilizador span {
+    opacity: .65;
+    font-size: 13px;
+}
+
+.sb-definicoes-cartao .sb-definicoes-desbloquear {
+    margin: 0;
+    background: transparent;
+    border: 1px solid #c9a34a;
+    color: #e4c46e;
+}
+
+.sb-definicoes-sucesso,
+.sb-definicoes-erro {
+    padding: 13px 16px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+}
+
+.sb-definicoes-sucesso {
+    background: rgba(34, 150, 90, .15);
+    border: 1px solid #27945d;
+    color: #72e3a7;
+}
+
+.sb-definicoes-erro {
+    background: rgba(190, 50, 50, .15);
+    border: 1px solid #a94444;
+    color: #ff9999;
+}
+
+.sb-definicoes-vazio {
+    padding: 15px;
+    border: 1px dashed #514936;
+    border-radius: 9px;
+}
+
+@media (max-width: 600px) {
+    .sb-definicoes {
+        padding: 20px 12px 40px;
+    }
+
+    .sb-definicoes-topo h1 {
+        font-size: 24px;
+    }
+
+    .sb-definicoes-cartao {
+        padding: 17px;
+    }
+
+    .sb-definicoes-utilizador {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+.sb-estudio {
+  width: 100%;
+  color: #fff;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.sb-estudio-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.sb-estudio-topo span {
+  color: #d6ae55;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.sb-estudio-topo h2 {
+  margin: 7px 0;
+  font-size: 27px;
+}
+
+.sb-estudio-topo p {
+  color: #aaa;
+  margin: 0;
+}
+
+.sb-escolher-ficheiro,
+.sb-estudio button {
+  cursor: pointer;
+}
+
+.sb-escolher-ficheiro {
+  background: #d6ae55;
+  color: #111;
+  padding: 12px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+}
+
+.sb-estudio-estado {
+  background: #252525;
+  border: 1px solid #494949;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 15px;
+  color: #e9d29b;
+}
+
+.sb-estudio-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.sb-camera-area {
+  min-width: 0;
+}
+
+.sb-camera {
+  width: 100%;
+  max-width: 570px;
+  margin: auto;
+  aspect-ratio: 9 / 16;
+  max-height: 720px;
+  background: #080808;
+  border: 1px solid #333;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sb-camera-video,
+.sb-preview-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sb-camera-inicial {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #292929, #080808);
+  text-align: center;
+  padding: 20px;
+}
+
+.sb-camera-inicial div {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.sb-camera-inicial p {
+  color: #aaa;
+}
+
+.sb-estudio button,
+.sb-camera-inicial button {
+  border: 0;
+  border-radius: 25px;
+  padding: 11px 17px;
+  background: #d6ae55;
+  color: #111;
+  font-weight: bold;
+}
+
+.sb-camera-acoes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 5px;
+}
+
+.sb-camera-acoes button {
+  min-width: 48px;
+  min-height: 45px;
+}
+
+.sb-camera-acoes button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.sb-botao-gravar {
+  border-radius: 30px !important;
+  padding: 15px 27px !important;
+}
+
+.sb-estudio .sb-botao-gravando {
+  background: #d83232;
+  color: white;
+}
+
+.sb-gravacao-indicador {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #c72222;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.sb-gravacao-indicador i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  margin-right: 6px;
+  animation: sb-piscar 1s infinite;
+}
+
+@keyframes sb-piscar {
+  50% { opacity: .2; }
+}
+
+.sb-sticker-rosto {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(55px, 12vw, 100px);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px #000);
+}
+
+.sb-estudio-painel {
+  background: #171717;
+  border: 1px solid #303030;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.sb-estudio-painel h3,
+.sb-editor-detalhes h3 {
+  margin: 8px 0 15px;
+  font-size: 16px;
+}
+
+.sb-modos {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.sb-modos button {
+  flex: 1;
+  background: #292929;
+  color: #ddd;
+}
+
+.sb-estudio button.ativo {
+  background: #d6ae55;
+  color: #111;
+  outline: 2px solid #f3d48c;
+}
+
+.sb-filtros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.sb-filtros button {
+  background: #292929;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 12px;
+  min-height: 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.sb-filtros button span {
+  font-size: 24px;
+}
+
+.sb-filtros button small {
+  font-size: 10px;
+}
+
+.sb-stickers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.sb-stickers button {
+  background: #292929;
+  color: white;
+  font-size: 25px;
+  padding: 9px 4px;
+}
+
+.sb-estudio-nota {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+.sb-editor-detalhes {
+  max-width: 750px;
+  margin: 20px auto;
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.sb-editor-detalhes label {
+  display: block;
+  margin: 14px 0;
+  color: #ddd;
+}
+
+.sb-editor-detalhes input,
+.sb-editor-detalhes textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: #252525;
+  color: white;
+  font: inherit;
+}
+
+.sb-editor-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.sb-estudio .sb-publicar-video {
+  background: #d6ae55;
+  color: #111;
+}
+
+.sb-estudio button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 850px) {
+  .sb-estudio-corpo {
+    grid-template-columns: 1fr;
+  }
+
+  .sb-camera {
+    max-width: 430px;
+  }
+}
+
+@media (max-width: 500px) {
+  .sb-estudio {
+    padding: 10px;
+  }
+
+  .sb-estudio-topo h2 {
+    font-size: 21px;
+  }
+
+  .sb-estudio-painel {
+    padding: 13px;
+  }
+}
+
+
+/* SMART BOOK - CAREN ESTUDIO VISUAL V2 */
+
+.sb-caren-estudio {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 22px;
+    color: #202633;
+    box-sizing: border-box;
+}
+
+.sb-caren-estudio * {
+    box-sizing: border-box;
+}
+
+.sb-caren-topo {
+    margin-bottom: 24px;
+}
+
+.sb-caren-topo h2 {
+    color: #172033 !important;
+    font-size: clamp(23px, 4vw, 32px);
+    font-weight: 800;
+    margin: 0 0 9px;
+    line-height: 1.25;
+}
+
+.sb-caren-topo p {
+    color: #596579 !important;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* Sugestões */
+
+.sb-caren-sugestoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    margin: 20px 0 24px;
+    width: 100%;
+}
+
+.sb-caren-sugestoes button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 58px;
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #dce3f1;
+    border-radius: 13px;
+    background: #ffffff;
+    color: #27334a !important;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.5;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+.sb-caren-sugestoes button:hover {
+    background: #f1f4ff;
+    border-color: #879ce8;
+    transform: translateY(-1px);
+}
+
+.sb-caren-sugestoes button:focus-visible {
+    outline: 3px solid #9aabf4;
+    outline-offset: 2px;
+}
+
+/* Conversa */
+
+.sb-caren-conversa {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    min-height: 260px;
+    max-height: 580px;
+    overflow-y: auto;
+    padding: 22px;
+    border: 1px solid #e0e5ee;
+    border-radius: 18px;
+    background: #f7f8fc;
+    scroll-behavior: smooth;
+}
+
+.sb-caren-mensagem {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+}
+
+.sb-caren-mensagem strong {
+    color: #34415a !important;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.sb-caren-mensagem p {
+    display: block;
+    width: fit-content;
+    max-width: min(90%, 760px);
+    margin: 0;
+    padding: 15px 17px;
+    border: 1px solid #e0e5ed;
+    border-radius: 15px;
+    background: #ffffff;
+    color: #202938 !important;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 450;
+    line-height: 1.8;
+    letter-spacing: normal;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    opacity: 1 !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.sb-caren-mensagem.minha {
+    align-items: flex-end;
+}
+
+.sb-caren-mensagem.minha p {
+    background: #e9efff;
+    border-color: #d2dcff;
+    color: #20345f !important;
+}
+
+.sb-caren-mensagem:not(.minha) {
+    align-items: flex-start;
+}
+
+.sb-caren-mensagem:not(.minha) p {
+    border-radius: 4px 15px 15px 15px;
+}
+
+/* Formulário de perguntas */
+
+.sb-caren-formulario {
+    display: flex;
+    align-items: flex-end;
+    gap: 11px;
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+    border: 1px solid #dfe4ed;
+    border-radius: 17px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(25, 38, 65, .06);
+}
+
+.sb-caren-formulario textarea,
+.sb-caren-formulario input {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    max-height: 150px;
+    padding: 13px 14px;
+    border: 1px solid #dce2ec;
+    border-radius: 12px;
+    outline: none;
+    background: #f9faff;
+    color: #202938 !important;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+.sb-caren-formulario textarea::placeholder,
+.sb-caren-formulario input::placeholder {
+    color: #7b8495 !important;
+    opacity: 1;
+}
+
+.sb-caren-formulario textarea:focus,
+.sb-caren-formulario input:focus {
+    border-color: #7189e8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(89, 117, 220, .13);
+}
+
+.sb-caren-formulario button {
+    flex-shrink: 0;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #385bd1, #674ed0);
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s, opacity .2s;
+}
+
+.sb-caren-formulario button:hover {
+    transform: translateY(-1px);
+}
+
+.sb-caren-formulario button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Avisos e erros */
+
+.sb-caren-estudio .erro,
+.sb-caren-estudio .aviso {
+    color: #a32e3c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.sb-caren-estudio .carregando {
+    color: #56647c;
+    font-size: 13px;
+}
+
+/* Imagens enviadas para análise */
+
+.sb-caren-estudio img {
+    max-width: 100%;
+}
+
+@media (max-width: 700px) {
+    .sb-caren-estudio {
+        padding: 12px;
+    }
+
+    .sb-caren-sugestoes {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .sb-caren-sugestoes button {
+        min-height: 50px;
+    }
+
+    .sb-caren-conversa {
+        padding: 13px;
+        max-height: 500px;
+    }
+
+    .sb-caren-mensagem p {
+        max-width: 96%;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .sb-caren-formulario {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sb-caren-formulario button {
+        width: 100%;
+        min-height: 46px;
+    }
+}
+
+/* ==========================================================
+   SMART BOOK - ORGANIZACAO DOS AMIGOS E PEDIDOS
+   ========================================================== */
+
+/* Cartao Encontrar Pessoas */
+#sb-encontrar-pessoas-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+#sb-encontrar-pessoas-pedidos > .sb-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+#sb-encontrar-pessoas-pedidos .sb-card-title h3 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#sb-encontrar-pessoas-pedidos .sb-card-title p {
+    margin: 6px 0 0;
+    opacity: .75;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Pesquisa */
+#sb-encontrar-pessoas-pedidos .sb-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+}
+
+#sb-encontrar-pessoas-pedidos .sb-search input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+#sb-encontrar-pessoas-pedidos .sb-search button,
+#sb-encontrar-pessoas-pedidos > .sb-card-title button {
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Titulo dos resultados */
+#sb-encontrar-pessoas-pedidos .sb-card-title:has(+ *) {
+    margin-top: 4px;
+}
+
+/* Cartao de cada pessoa */
+#sb-encontrar-pessoas-pedidos .sb-person,
+#sb-modal-bloqueio-amigos .sb-person {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px;
+    margin: 8px 0;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* Botoes das pessoas */
+#sb-encontrar-pessoas-pedidos button,
+#sb-modal-bloqueio-amigos button {
+    transition: transform .18s ease, opacity .18s ease;
+}
+
+#sb-encontrar-pessoas-pedidos button:hover,
+#sb-modal-bloqueio-amigos button:hover {
+    transform: translateY(-1px);
+}
+
+#sb-encontrar-pessoas-pedidos button:disabled,
+#sb-modal-bloqueio-amigos button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Estados */
+#sb-encontrar-pessoas-pedidos .sb-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Mensagens vazias */
+#sb-encontrar-pessoas-pedidos .sb-empty,
+#sb-modal-bloqueio-amigos .sb-empty {
+    padding: 22px 14px;
+    text-align: center;
+    border-radius: 12px;
+    opacity: .8;
+}
+
+/* ==========================================================
+   JANELA DE BLOQUEIO
+   ========================================================== */
+
+.sb-modal-overlay {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    animation: sbModalAparecer .2s ease;
+}
+
+#sb-modal-bloqueio-amigos {
+    padding: 22px;
+    border-radius: 18px;
+    box-sizing: border-box;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .35);
+    animation: sbModalSubir .22s ease;
+}
+
+#sb-modal-bloqueio-amigos > .sb-card-title {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+#sb-modal-bloqueio-amigos h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+#sb-modal-bloqueio-amigos p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    opacity: .75;
+    line-height: 1.5;
+}
+
+#sb-modal-bloqueio-amigos input {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 0 14px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#sb-modal-bloqueio-amigos input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, .15);
+}
+
+#sb-modal-bloqueio-amigos .sb-person {
+    border: 1px solid rgba(212, 175, 55, .16);
+}
+
+#sb-modal-bloqueio-amigos .sb-person button {
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Botao Bloquear no cabecalho da lista de amigos */
+.sb-card-title:has([aria-label="Abrir janela de bloqueio"]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sb-card-title [aria-label="Abrir janela de bloqueio"] {
+    min-height: 39px;
+    padding: 0 17px;
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+/* Animacoes */
+@keyframes sbModalAparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes sbModalSubir {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==========================================================
+   RESPONSIVIDADE - TELEMOVEIS
+   ========================================================== */
+
+@media (max-width: 650px) {
+    #sb-encontrar-pessoas-pedidos {
+        padding: 15px;
+        gap: 14px;
+    }
+
+    #sb-encontrar-pessoas-pedidos > .sb-card-title {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #sb-encontrar-pessoas-pedidos > .sb-card-title button {
+        width: 100%;
+    }
+
+    #sb-encontrar-pessoas-pedidos .sb-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #sb-encontrar-pessoas-pedidos .sb-search input,
+    #sb-encontrar-pessoas-pedidos .sb-search button {
+        width: 100%;
+    }
+
+    #sb-modal-bloqueio-amigos {
+        padding: 16px;
+        max-height: 88vh !important;
+    }
+
+    #sb-modal-bloqueio-amigos > .sb-card-title {
+        align-items: flex-start;
+    }
+
+    #sb-modal-bloqueio-amigos .sb-person,
+    #sb-encontrar-pessoas-pedidos .sb-person {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    #sb-modal-bloqueio-amigos .sb-person button,
+    #sb-encontrar-pessoas-pedidos .sb-person button {
+        width: 100%;
+    }
+}
+
+
+/* ============================================================
+   RESPOSTAS A MENSAGENS ? MESSENGER
+   ============================================================ */
+
+.sb-messenger-reply-swipe {
+    touch-action: pan-y;
+    animation: sb-message-enter .2s ease both;
+}
+
+@keyframes sb-message-enter {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sb-messenger-reply-preview {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-left: 3px solid #b69aff;
+    border-radius: 7px;
+    background: rgba(118, 85, 217, .10);
+}
+
+.sb-messenger-reply-preview strong,
+.sb-messenger-reply-composer strong {
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.sb-messenger-reply-preview span,
+.sb-messenger-reply-composer span {
+    display: block;
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sb-messenger-message.minha .sb-messenger-reply-preview {
+    border-left-color: #fff;
+    background: rgba(255, 255, 255, .16);
+}
+
+.sb-messenger-message.minha .sb-messenger-reply-preview span {
+    color: rgba(255, 255, 255, .88);
+}
+
+.sb-messenger-reply-composer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 17px 9px;
+    padding: 10px 13px;
+    border: 1px solid rgba(118, 85, 217, .3);
+    border-left: 4px solid #8762df;
+    border-radius: 12px;
+    background: rgba(118, 85, 217, .08);
+    animation: sb-reply-appear .18s ease-out;
+}
+
+@keyframes sb-reply-appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sb-messenger-reply-composer > div {
+    min-width: 0;
+    flex: 1;
+}
+
+.sb-messenger-reply-composer button {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(118, 85, 217, .13);
+    color: inherit;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+
+
+/* SMART BOOK - MENSAGENS PRIVADAS EM ECR? INTEIRO */
+.sb-messenger {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background:
+        radial-gradient(ellipse at top right, rgba(91, 111, 170, .13), transparent 42%),
+        linear-gradient(145deg, #111827, #172033 55%, #111827);
+    color: #edf2fa;
+}
+
+.sb-messenger-sidebar {
+    min-height: 0;
+    overflow: hidden;
+    background: rgba(15, 23, 42, .82) !important;
+    border-right: 1px solid rgba(255,255,255,.09) !important;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+.sb-messenger-chat {
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    background: rgba(17, 24, 39, .72) !important;
+}
+
+.sb-messenger-chat-header,
+.sb-messenger-header {
+    background: rgba(20, 29, 46, .78) !important;
+    color: #f4f7fc !important;
+    border-bottom: 1px solid rgba(255,255,255,.09) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.sb-messenger-history {
+    min-height: 0;
+    flex: 1 1 auto;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(87, 107, 155, .10), transparent 32%),
+        radial-gradient(circle at 85% 75%, rgba(50, 135, 117, .08), transparent 35%),
+        rgba(12, 19, 32, .52) !important;
+    overscroll-behavior: contain;
+}
+
+.sb-messenger-composer {
+    background: rgba(20, 29, 46, .84) !important;
+    border: 1px solid rgba(255,255,255,.10) !important;
+    border-radius: 18px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.sb-messenger-composer textarea,
+.sb-messenger-composer input {
+    color: #f4f7fc !important;
+    background: rgba(255,255,255,.07) !important;
+    border-color: rgba(255,255,255,.12) !important;
+}
+
+.sb-messenger-composer textarea::placeholder,
+.sb-messenger-composer input::placeholder {
+    color: #9ba8bd !important;
+}
+
+.sb-messenger-message {
+    color: #f4f7fc;
+}
+
+.sb-messenger-bubble {
+    background: rgba(45, 57, 77, .92) !important;
+    color: #f4f7fc !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+}
+
+.sb-messenger-message.minha .sb-messenger-bubble,
+.sb-messenger-message.propria .sb-messenger-bubble {
+    background: linear-gradient(135deg, #245e56, #1d7566) !important;
+    color: #fff !important;
+}
+
+.sb-messenger-welcome,
+.sb-messenger-no-chat {
+    color: #e8edf7;
+    background: transparent !important;
+}
+
+.sb-messenger-welcome p,
+.sb-messenger-no-chat p,
+.sb-messenger-no-chat small {
+    color: #aab6ca !important;
+}
+
+.sb-messenger-contact {
+    background: transparent !important;
+    color: #e8edf7 !important;
+    border-bottom: 1px solid rgba(255,255,255,.06) !important;
+}
+
+.sb-messenger-contact:hover,
+.sb-messenger-contact.ativo {
+    background: rgba(255,255,255,.09) !important;
+}
+
+.sb-messenger-sidebar input,
+.sb-messenger-search input {
+    color: #f4f7fc !important;
+    background: rgba(255,255,255,.07) !important;
+    border-color: rgba(255,255,255,.12) !important;
+}
+
+@media (max-width: 650px) {
+    .sb-messenger {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(115px, 21%) minmax(0, 1fr);
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .sb-messenger-sidebar {
+        min-height: 0;
+        max-height: none;
+        overflow: hidden;
+        border-bottom: 1px solid rgba(255,255,255,.10) !important;
+    }
+
+    .sb-messenger-chat {
+        min-height: 0;
+        height: 100%;
+    }
+
+    .sb-messenger-history {
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .sb-messenger-composer {
+        margin: 0 8px 8px;
+    }
+}
+
+
+
+/* SMART BOOK - CORRECAO DEFINITIVA MENSAGENS FULLSCREEN */
+.sb-messenger {
+    display: grid !important;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 1 1 0 !important;
+    overflow: hidden !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.sb-messenger-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-list {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+
+.sb-messenger-chat {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-chat-header {
+    flex: 0 0 auto !important;
+    position: relative !important;
+    z-index: 2;
+}
+
+.sb-messenger-history {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.sb-messenger-reply-composer,
+.sb-messenger-composer,
+.sb-messenger-hint {
+    flex-shrink: 0 !important;
+}
+
+.sb-messenger-composer {
+    margin-top: 0 !important;
+}
+
+.sb-messenger-composer textarea {
+    resize: none !important;
+}
+
+@media (max-width: 650px) {
+    .sb-messenger {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: minmax(125px, 22%) minmax(0, 1fr) !important;
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+
+    .sb-messenger-sidebar {
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: hidden !important;
+    }
+
+    .sb-messenger-list {
+        display: flex !important;
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+
+    .sb-messenger-chat {
+        min-height: 0 !important;
+        height: 100% !important;
+    }
+
+    .sb-messenger-history {
+        min-height: 0 !important;
+        overflow-y: auto !important;
+    }
+
+    .sb-messenger-composer {
+        margin: 0 8px !important;
+    }
+}
+
+
+
+/* SMART BOOK - MENSAGEIRO: ALTURA E SCROLL */
+.sb-messenger {
+    display: grid !important;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr) !important;
+
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+
+    height: 100% !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+
+    overflow: hidden !important;
+}
+
+.sb-messenger-list {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sb-messenger-chat {
+    display: flex !important;
+    flex-direction: column !important;
+
+    height: 100% !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+
+    overflow: hidden !important;
+}
+
+.sb-messenger-chat-header {
+    flex: 0 0 auto !important;
+}
+
+.sb-messenger-history {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sb-messenger-composer,
+.sb-messenger-reply-composer,
+.sb-messenger-hint {
+    flex-shrink: 0 !important;
+}
+
+@media (max-width: 650px) {
+    .sb-messenger {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: minmax(115px, 21%) minmax(0, 1fr) !important;
+    }
+
+    .sb-messenger-sidebar {
+        min-height: 0 !important;
+        max-height: none !important;
+    }
+
+    .sb-messenger-list {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+
+    .sb-messenger-chat {
+        min-height: 0 !important;
+    }
+
+    .sb-messenger-history {
+        min-height: 0 !important;
+        overflow-y: auto !important;
+    }
+}
+
+/* SMART BOOK - MENSAGENS COMPACTAS E NAVEGACAO VISIVEL */
+.sb-messenger {
+    width: 100% !important;
+    height: min(72vh, 720px) !important;
+    min-height: 500px !important;
+    max-height: 720px !important;
+    flex: none !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+}
+
+.sb-messenger-sidebar,
+.sb-messenger-chat {
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-list,
+.sb-messenger-history {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+@media (max-width: 760px) {
+    .sb-messenger {
+        height: 68vh !important;
+        min-height: 430px !important;
+        max-height: 650px !important;
+    }
+}
+
+/* SMART BOOK - AJUSTE FINAL: MENSAGENS COM SCROLL VERTICAL */
+
+/* Janela ligeiramente mais compacta */
+.sb-messenger {
+    display: grid !important;
+    grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) !important;
+    width: 100% !important;
+    height: min(68vh, 680px) !important;
+    min-height: 460px !important;
+    max-height: 680px !important;
+    flex: none !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+}
+
+/* Painel das conversas */
+.sb-messenger-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+/* Lista de conversas: subir e descer */
+.sb-messenger-list {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+}
+
+/* Área da conversa */
+.sb-messenger-chat {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+/* Cabeçalho da conversa permanece visível */
+.sb-messenger-chat-header {
+    flex: 0 0 auto !important;
+}
+
+/* Histórico: rolagem vertical independente */
+.sb-messenger-history {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+    scroll-behavior: smooth !important;
+}
+
+/* Não comprimir as mensagens */
+.sb-messenger-history > * {
+    flex-shrink: 0 !important;
+}
+
+/* Caixa de escrita sempre acessível */
+.sb-messenger-reply-composer,
+.sb-messenger-composer,
+.sb-messenger-hint {
+    flex-shrink: 0 !important;
+}
+
+.sb-messenger-composer {
+    margin-top: 0 !important;
+}
+
+.sb-messenger-composer textarea {
+    resize: none !important;
+}
+
+/* Ecrãs pequenos */
+@media (max-width: 760px) {
+    .sb-messenger {
+        height: 65vh !important;
+        min-height: 420px !important;
+        max-height: 620px !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: minmax(120px, 22%) minmax(0, 1fr) !important;
+    }
+
+    .sb-messenger-sidebar {
+        min-height: 0 !important;
+    }
+
+    .sb-messenger-list {
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+    }
+
+    .sb-messenger-chat {
+        min-height: 0 !important;
+    }
+
+    .sb-messenger-history {
+        min-height: 0 !important;
+        height: 0 !important;
+        overflow-y: auto !important;
+    }
+}
+
+/* SMART BOOK - MENSAGENS: LARGURA MAIS COMPACTA */
+body:has(.sb-messenger) .conteudo-principal .sb-messenger {
+    width: 92% !important;
+    max-width: 1180px !important;
+    min-width: 0 !important;
+    margin: 12px auto 24px !important;
+    box-sizing: border-box !important;
+    grid-template-columns: minmax(230px, 280px) minmax(0, 1fr) !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .conteudo-principal .sb-messenger {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 8px auto !important;
+    }
+}
+
+/* SMART BOOK - MENSAGENS EXTRA COMPACTAS */
+body:has(.sb-messenger) .conteudo-principal .sb-messenger {
+    width: 75% !important;
+    max-width: 950px !important;
+    min-width: 0 !important;
+    margin: 15px auto 25px !important;
+    box-sizing: border-box !important;
+    grid-template-columns: minmax(210px, 250px) minmax(0, 1fr) !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .conteudo-principal .sb-messenger {
+        width: 96% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* SMART BOOK - COLUNA ESQUERDA MAIS ESTREITA E JANELA À DIREITA */
+body:has(.sb-messenger) .conteudo-principal .sb-messenger {
+    width: 75% !important;
+    max-width: 950px !important;
+    position: relative !important;
+    left: 24px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    grid-template-columns: minmax(170px, 195px) minmax(0, 1fr) !important;
+    box-sizing: border-box !important;
+}
+
+.sb-messenger-sidebar {
+    min-width: 0 !important;
+}
+
+.sb-messenger-contact {
+    min-width: 0 !important;
+}
+
+.sb-messenger-contact-info {
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .conteudo-principal .sb-messenger {
+        width: 96% !important;
+        max-width: 100% !important;
+        left: 0 !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* SMART BOOK - MAIS À DIREITA E COLUNA ESQUERDA REDUZIDA */
+body:has(.sb-messenger) .conteudo-principal .sb-messenger {
+    width: 75% !important;
+    max-width: 950px !important;
+    position: relative !important;
+    left: 65px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    grid-template-columns: minmax(135px, 155px) minmax(0, 1fr) !important;
+    box-sizing: border-box !important;
+}
+
+.sb-messenger-sidebar {
+    min-width: 0 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+.sb-messenger-contact {
+    min-width: 0 !important;
+    gap: 7px !important;
+}
+
+.sb-messenger-contact-info {
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-contact-info strong,
+.sb-messenger-contact-info span {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .conteudo-principal .sb-messenger {
+        width: 96% !important;
+        left: 0 !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* SMART BOOK - CABECALHO DA PAGINA MENSAGENS */
+body:has(.sb-messenger) .conteudo-principal > .cabecalho-modulo,
+body:has(.sb-messenger) .conteudo-principal .cabecalho-modulo {
+    margin-left: 75px !important;
+    position: relative !important;
+    left: 35px !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .conteudo-principal .cabecalho-modulo {
+        margin-left: 12px !important;
+        left: 0 !important;
+    }
+}
+
+/* =====================================================
+   SMART BOOK — AJUSTE DO CABEÇALHO DAS MENSAGENS
+===================================================== */
+
+body:has(.sb-messenger) .sb-modulo-hero {
+    padding-left: 75px !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .sb-modulo-hero {
+        padding-left: 18px !important;
+    }
+}
+
+
+/* DESLOCAR MAIS O CABEÇALHO DAS MENSAGENS */
+body:has(.sb-messenger) .sb-modulo-hero {
+    padding-left: 120px !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .sb-modulo-hero {
+        padding-left: 18px !important;
+    }
+}
+
+
+/* AUMENTAR O RECUO DOS TEXTOS DO CABEÇALHO */
+body:has(.sb-messenger) .sb-modulo-hero {
+    padding-left: 180px !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .sb-modulo-hero {
+        padding-left: 18px !important;
+    }
+}
+
+
+/* CABEÇALHO DAS MENSAGENS — RECUO MAIOR */
+body:has(.sb-messenger) .sb-modulo-hero {
+    padding-left: 250px !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.sb-messenger) .sb-modulo-hero {
+        padding-left: 18px !important;
+    }
+}
+
+
+/* SMART BOOK — ALTURA COMPACTA DAS MENSAGENS */
+.sb-messenger {
+    height: min(520px, 65vh) !important;
+    min-height: 420px !important;
+    max-height: 520px !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-chat {
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-history {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+}
+
+.sb-messenger-composer {
+    flex: 0 0 auto !important;
+    position: relative !important;
+    z-index: 5 !important;
+    display: flex !important;
+    visibility: visible !important;
+}
+
+.sb-messenger-composer textarea {
+    min-height: 40px !important;
+}
+
+@media (max-width: 760px) {
+    .sb-messenger {
+        height: min(560px, 72vh) !important;
+        min-height: 380px !important;
+        max-height: 560px !important;
+    }
+}
+
+
+/* MENSAGENS — ALTURA AINDA MAIS REDUZIDA */
+.sb-messenger {
+    height: min(440px, 58vh) !important;
+    min-height: 340px !important;
+    max-height: 440px !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-chat {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-history {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+}
+
+.sb-messenger-composer {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    visibility: visible !important;
+}
+
+@media (max-width: 760px) {
+    .sb-messenger {
+        height: min(480px, 65vh) !important;
+        min-height: 320px !important;
+        max-height: 480px !important;
+    }
+}
+
+
+/* MENSAGENS — JANELA MAIS COMPACTA */
+.sb-messenger {
+    height: 380px !important;
+    min-height: 280px !important;
+    max-height: 380px !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-chat {
+    height: 100% !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-chat-header {
+    flex: 0 0 auto !important;
+}
+
+.sb-messenger-history {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+}
+
+.sb-messenger-composer {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    visibility: visible !important;
+    margin-bottom: 8px !important;
+}
+
+@media (max-width: 760px) {
+    .sb-messenger {
+        height: 380px !important;
+        min-height: 280px !important;
+        max-height: 380px !important;
+    }
+}
+
+
+/* SUBIR A JANELA PARA NAO FICAR TAPADA PELA BARRA INFERIOR */
+.sb-messenger {
+    position: relative !important;
+    transform: translateY(-45px) !important;
+    margin-bottom: 45px !important;
+    overflow: visible !important;
+}
+
+.sb-messenger-chat {
+    overflow: hidden !important;
+}
+
+.sb-messenger-history {
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+.sb-messenger-list {
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+.sb-messenger-composer {
+    position: relative !important;
+    z-index: 20 !important;
+    margin-bottom: 12px !important;
+}
+
+
+/* MENSAGENS — ALTURA REDUZIDA */
+.sb-messenger {
+    height: 320px !important;
+    min-height: 240px !important;
+    max-height: 320px !important;
+    transform: translateY(-45px) !important;
+    margin-bottom: 45px !important;
+}
+
+.sb-messenger-chat {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-chat-header {
+    flex: 0 0 auto !important;
+}
+
+.sb-messenger-history {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+}
+
+.sb-messenger-composer {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    visibility: visible !important;
+    margin-bottom: 8px !important;
+}
+
+
+/* =====================================================
+   SMART BOOK — RESTAURO VISUAL DO MENSAGEIRO
+   ===================================================== */
+
+.sb-messenger {
+    display: grid !important;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 1100px !important;
+    height: 420px !important;
+    min-height: 360px !important;
+    max-height: 420px !important;
+    position: relative !important;
+    left: 0 !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 0 auto 20px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    box-sizing: border-box !important;
+}
+
+/* PAINEL ESQUERDO */
+.sb-messenger-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    border-right: 1px solid #e5e7eb !important;
+}
+
+/* CABEÇALHO DAS CONVERSAS */
+.sb-messenger-sidebar-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-shrink: 0 !important;
+    background: #ffffff !important;
+    padding: 12px 14px !important;
+}
+
+/* BOTÃO NOVA CONVERSA */
+.sb-messenger-new {
+    display: grid !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    place-items: center !important;
+    background: #7655d9 !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    cursor: pointer !important;
+}
+
+/* PESQUISA */
+.sb-messenger-search {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    visibility: visible !important;
+    background: #f5f6f8 !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+/* CAIXA NOVA CONVERSA */
+.sb-messenger-new-box {
+    display: grid !important;
+    flex-shrink: 0 !important;
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+}
+
+/* LISTA DE CONTACTOS */
+.sb-messenger-list {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    background: #ffffff !important;
+}
+
+/* CONTACTOS */
+.sb-messenger-contact {
+    display: flex !important;
+    width: 100% !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #ffffff !important;
+    color: #202124 !important;
+}
+
+/* CONVERSA DIREITA */
+.sb-messenger-chat {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+
+/* CABEÇALHO DO CONTACTO */
+.sb-messenger-chat-header {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    background: #ffffff !important;
+    color: #202124 !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* HISTÓRICO */
+.sb-messenger-history {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    background: #ffffff !important;
+}
+
+/* CAIXA DE ESCREVER */
+.sb-messenger-composer {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    margin: 8px 12px !important;
+    padding: 8px 10px !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* CAMPO DE TEXTO */
+.sb-messenger-composer textarea {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    color: #202124 !important;
+    background: #ffffff !important;
+}
+
+/* BOTÃO ENVIAR */
+.sb-messenger-composer button {
+    display: grid !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #7655d9 !important;
+    color: #ffffff !important;
+}
+
+/* ATUALIZAR CONVERSAS */
+.sb-messenger-refresh,
+.sb-messenger-refresh-chat {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background: #ffffff !important;
+    color: #7655d9 !important;
+}
+
+/* ECRÃS PEQUENOS */
+@media (max-width: 760px) {
+    .sb-messenger {
+        grid-template-columns: 105px minmax(0, 1fr) !important;
+        width: 100% !important;
+        height: 420px !important;
+        min-height: 340px !important;
+        max-height: 420px !important;
+        left: 0 !important;
+        transform: none !important;
+    }
+
+    .sb-messenger-sidebar-top {
+        padding: 10px 7px !important;
+        gap: 5px !important;
+    }
+
+    .sb-messenger-new {
+        width: 36px !important;
+        height: 36px !important;
+        flex-basis: 36px !important;
+    }
+}
+
+
+/* ===== SMART BOOK - MENSAGENS ===== */
+
+.sb-messenger {
+    display: grid !important;
+    grid-template-columns: 270px minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 1150px !important;
+    height: 540px !important;
+    min-height: 400px !important;
+    margin: 0 auto 20px !important;
+    position: relative !important;
+    left: 0 !important;
+    transform: none !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.sb-messenger-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-sidebar-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 14px !important;
+}
+
+.sb-messenger-new {
+    display: grid !important;
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    place-items: center !important;
+}
+
+.sb-messenger-search {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    margin: 0 12px 12px !important;
+}
+
+.sb-messenger-new-box {
+    flex-shrink: 0 !important;
+    margin: 0 12px 12px !important;
+}
+
+.sb-messenger-list {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+}
+
+.sb-messenger-contact {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.sb-messenger-contact-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.sb-messenger-chat {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-chat-header {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    padding: 12px 18px !important;
+}
+
+.sb-messenger-refresh-chat {
+    margin-left: auto !important;
+}
+
+.sb-messenger-history {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 18px !important;
+}
+
+.sb-messenger-message {
+    display: flex !important;
+    align-items: flex-end !important;
+    max-width: 100% !important;
+}
+
+.sb-messenger-bubble {
+    max-width: 75% !important;
+    overflow-wrap: anywhere !important;
+}
+
+.sb-messenger-composer {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+    margin: 10px 14px !important;
+    padding: 8px 12px !important;
+}
+
+.sb-messenger-composer textarea {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.sb-messenger-composer button {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+}
+
+@media (max-width: 760px) {
+    .sb-messenger {
+        grid-template-columns: 115px minmax(0, 1fr) !important;
+        height: 500px !important;
+        min-height: 380px !important;
+    }
+
+    .sb-messenger-sidebar-top {
+        padding: 9px 6px !important;
+    }
+
+    .sb-messenger-sidebar-top h3 {
+        font-size: 14px !important;
+    }
+
+    .sb-messenger-sidebar-top p {
+        font-size: 10px !important;
+    }
+
+    .sb-messenger-contact {
+        padding: 8px 5px !important;
+        gap: 5px !important;
+    }
+
+    .sb-messenger-history {
+        padding: 9px !important;
+    }
+
+    .sb-messenger-chat-header {
+        padding: 9px !important;
+    }
+
+    .sb-messenger-composer {
+        margin: 7px !important;
+    }
+}
+
+/* ===== FIM DO AJUSTE ===== */
+
+
+/* ===== SMART BOOK - MENSAGENS ===== */
+
+.sb-messenger {
+    display: grid !important;
+    grid-template-columns: 270px minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 1150px !important;
+    height: 540px !important;
+    min-height: 400px !important;
+    margin: 0 auto 20px !important;
+    position: relative !important;
+    left: 0 !important;
+    transform: none !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.sb-messenger-sidebar,
+.sb-messenger-chat {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-sidebar-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 14px !important;
+}
+
+.sb-messenger-new {
+    display: grid !important;
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    place-items: center !important;
+}
+
+.sb-messenger-search {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    margin: 0 12px 12px !important;
+}
+
+.sb-messenger-new-box {
+    flex-shrink: 0 !important;
+    margin: 0 12px 12px !important;
+}
+
+.sb-messenger-list {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+}
+
+.sb-messenger-contact {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.sb-messenger-contact-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.sb-messenger-chat-header {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    padding: 12px 18px !important;
+}
+
+.sb-messenger-refresh-chat {
+    margin-left: auto !important;
+}
+
+.sb-messenger-history {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 18px !important;
+}
+
+.sb-messenger-message {
+    display: flex !important;
+    align-items: flex-end !important;
+    max-width: 100% !important;
+}
+
+.sb-messenger-bubble {
+    max-width: 75% !important;
+    overflow-wrap: anywhere !important;
+}
+
+.sb-messenger-composer {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+    margin: 10px 14px !important;
+    padding: 8px 12px !important;
+}
+
+.sb-messenger-composer textarea {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.sb-messenger-composer button {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+}
+
+@media (max-width: 760px) {
+    .sb-messenger {
+        grid-template-columns: 115px minmax(0, 1fr) !important;
+        height: 500px !important;
+        min-height: 380px !important;
+    }
+
+    .sb-messenger-sidebar-top {
+        padding: 9px 6px !important;
+    }
+
+    .sb-messenger-sidebar-top h3 {
+        font-size: 14px !important;
+    }
+
+    .sb-messenger-sidebar-top p {
+        font-size: 10px !important;
+    }
+
+    .sb-messenger-contact {
+        padding: 8px 5px !important;
+        gap: 5px !important;
+    }
+
+    .sb-messenger-history {
+        padding: 9px !important;
+    }
+
+    .sb-messenger-chat-header {
+        padding: 9px !important;
+    }
+
+    .sb-messenger-composer {
+        margin: 7px !important;
+    }
+}
+
+/* ===== FIM DO AJUSTE ===== */
+
+
+/* ===== SMART BOOK - MENSAGENS ===== */
+
+.sb-messenger {
+    display: grid !important;
+    grid-template-columns: 270px minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 1150px !important;
+    height: 540px !important;
+    min-height: 400px !important;
+    margin: 0 auto 20px !important;
+    position: relative !important;
+    left: 0 !important;
+    transform: none !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+.sb-messenger-sidebar,
+.sb-messenger-chat {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.sb-messenger-sidebar-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 14px !important;
+}
+
+.sb-messenger-new {
+    display: grid !important;
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    place-items: center !important;
+}
+
+.sb-messenger-search {
+    display: flex !important;
+    flex-shrink: 0 !important;
+    margin: 0 12px 12px !important;
+}
+
+.sb-messenger-new-box {
+    flex-shrink: 0 !important;
+    margin: 0 12px 12px !important;
+}
+
+.sb-messenger-list {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+}
+
+.sb-messenger-contact {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.sb-messenger-contact-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.sb-messenger-chat-header {
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    padding: 12px 18px !important;
+}
+
+.sb-messenger-refresh-chat {
+    margin-left: auto !important;
+}
+
+.sb-messenger-history {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 18px !important;
+}
+
+.sb-messenger-message {
+    display: flex !important;
+    align-items: flex-end !important;
+    max-width: 100% !important;
+}
+
+.sb-messenger-bubble {
+    max-width: 75% !important;
+    overflow-wrap: anywhere !important;
+}
+
+.sb-messenger-composer {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+    margin: 10px 14px !important;
+    padding: 8px 12px !important;
+}
+
+.sb-messenger-composer textarea {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.sb-messenger-composer button {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+}
+
+@media (max-width: 760px) {
+    .sb-messenger {
+        grid-template-columns: 115px minmax(0, 1fr) !important;
+        height: 500px !important;
+        min-height: 380px !important;
+    }
+
+    .sb-messenger-sidebar-top {
+        padding: 9px 6px !important;
+    }
+
+    .sb-messenger-sidebar-top h3 {
+        font-size: 14px !important;
+    }
+
+    .sb-messenger-sidebar-top p {
+        font-size: 10px !important;
+    }
+
+    .sb-messenger-contact {
+        padding: 8px 5px !important;
+        gap: 5px !important;
+    }
+
+    .sb-messenger-history {
+        padding: 9px !important;
+    }
+
+    .sb-messenger-chat-header {
+        padding: 9px !important;
+    }
+
+    .sb-messenger-composer {
+        margin: 7px !important;
+    }
+}
+
+/* ===== FIM DO AJUSTE ===== */
+
+
+/* SMART BOOK — CHAMADAS PRIVADAS */
+
+.sb-messenger-call-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+}
+
+.sb-messenger-call-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 163, 75, .45);
+  background: rgba(198, 163, 75, .10);
+  color: #d5b45e;
+  font-size: 19px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.sb-messenger-call-button:hover:not(:disabled) {
+  background: #c6a34b;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.sb-messenger-call-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.sb-incoming-call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .82);
+  backdrop-filter: blur(10px);
+}
+
+.sb-incoming-call-card {
+  width: min(390px, 100%);
+  padding: 32px 24px;
+  text-align: center;
+  color: #fff;
+  background: #151515;
+  border: 1px solid rgba(198, 163, 75, .5);
+  border-radius: 20px;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, .6);
+}
+
+.sb-incoming-call-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(198, 163, 75, .15);
+  color: #d8b85d;
+  font-size: 35px;
+  animation: sb-call-ring 1.6s infinite;
+}
+
+.sb-incoming-call-card h2 {
+  margin: 0 0 9px;
+  font-size: 22px;
+}
+
+.sb-incoming-call-card p {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+.sb-incoming-call-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sb-incoming-call-actions button {
+  min-width: 115px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sb-call-reject {
+  color: white;
+  background: #a72b35;
+}
+
+.sb-call-accept {
+  color: #111;
+  background: #c6a34b;
+}
+
+.sb-incoming-call-actions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+@keyframes sb-call-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(198, 163, 75, .25);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(198, 163, 75, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .sb-messenger-call-actions {
+    gap: 5px;
+  }
+
+  .sb-messenger-call-button {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ==========================================
+   SMART BOOK - GESTOR GLOBAL DE CHAMADAS
+========================================== */
+
+.sb-global-call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.sb-global-call-card {
+  width: min(420px, 100%);
+  padding: 32px 26px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #171717, #080808);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.65);
+  animation: sbCallEntrada .25s ease-out;
+}
+
+.sb-global-call-icon {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.13);
+  border: 1px solid #d4af37;
+  color: #d4af37;
+  font-size: 36px;
+  animation: sbCallPulso 1.8s infinite;
+}
+
+.sb-global-call-card h2 {
+  margin: 0 0 10px;
+  color: #f5d77b;
+  font-size: 23px;
+}
+
+.sb-global-call-card p {
+  margin: 0 0 24px;
+  color: #c8c8c8;
+  font-size: 15px;
+}
+
+.sb-global-call-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.sb-global-call-actions button {
+  flex: 1;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, opacity .2s;
+}
+
+.sb-global-call-actions button:hover {
+  transform: translateY(-2px);
+}
+
+.sb-global-call-actions button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.sb-global-call-reject {
+  background: #b42332;
+  color: #fff;
+}
+
+.sb-global-call-accept {
+  background: linear-gradient(135deg, #d4af37, #f5df91);
+  color: #111;
+}
+
+.sb-global-call-error {
+  color: #ff7777;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.sb-global-call-status {
+  position: fixed;
+  z-index: 999999;
+  bottom: 25px;
+  right: 25px;
+  max-width: 360px;
+  padding: 16px 20px;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  background: #111;
+  color: #f5d77b;
+  box-shadow: 0 10px 40px rgba(0,0,0,.5);
+}
+
+.sb-global-call-status button {
+  margin-left: 12px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+@keyframes sbCallPulso {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212,175,55,.35);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(212,175,55,0);
+  }
+}
+
+@keyframes sbCallEntrada {
+  from {
+    opacity: 0;
+    transform: scale(.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .sb-global-call-card {
+    padding: 26px 18px;
+  }
+
+  .sb-global-call-actions {
+    flex-direction: column;
+  }
+
+  .sb-global-call-status {
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    max-width: none;
+  }
+}
+
+/* SMART BOOK - IDENTIFICAÇÃO DE QUEM LIGA */
+
+.sb-global-caller {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.sb-global-caller img,
+.sb-global-caller-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #d4af37;
+}
+
+.sb-global-caller-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #292929;
+  color: #f5d77b;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.sb-global-caller strong {
+  color: #fff;
+  font-size: 17px;
+}
+
+.sb-global-group-name {
+  color: #d4af37 !important;
+  font-size: 13px !important;
+}
+
+/* HISTÓRICO GLOBAL DE CHAMADAS */
+.sb-historico-global-botao {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border: 1px solid #b99745;
+    border-radius: 30px;
+    background: #111;
+    color: #e8c66a;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 20px #0005;
+}
+
+.sb-historico-global-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    background: #000b;
+}
+
+.sb-historico-global-painel {
+    width: min(600px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 22px;
+    border: 1px solid #806a35;
+    border-radius: 16px;
+    background: #151515;
+    color: #fff;
+}
+
+.sb-historico-global-painel header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.sb-historico-global-painel header h2 {
+    margin: 0;
+    color: #e8c66a;
+}
+
+.sb-historico-global-painel header p {
+    margin: 5px 0 0;
+    color: #aaa;
+}
+
+.sb-historico-global-painel header button {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sb-historico-global-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sb-historico-global-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid #333;
+    border-radius: 12px;
+    background: #202020;
+}
+
+.sb-historico-global-icone {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #302817;
+    color: #e8c66a;
+    font-size: 20px;
+}
+
+.sb-historico-global-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.sb-historico-global-info span,
+.sb-historico-global-info small,
+.sb-historico-global-estado {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.sb-historico-global-erro {
+    color: #ff7777;
+    padding: 12px;
+}
+
+.sb-historico-global-vazio {
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+}
+
+
+/* SMART BOOK - ANEXOS NAS CONVERSAS */
+
+.sb-anexos-conversa {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 12px 0;
+    padding: 14px;
+    border: 1px solid rgba(190, 160, 90, .24);
+    border-radius: 14px;
+    background: rgba(15, 15, 18, .72);
+    color: #f5f5f5;
+}
+
+.sb-anexos-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.sb-anexos-topo > div,
+.sb-anexo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sb-anexos-topo small,
+.sb-anexo-info small {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.sb-anexos-topo button,
+.sb-anexo-item button {
+    border: 1px solid #b99a52;
+    border-radius: 9px;
+    padding: 9px 13px;
+    background: #b99a52;
+    color: #111;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sb-anexos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sb-anexo-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    background: rgba(255,255,255,.035);
+}
+
+.sb-anexo-icone {
+    flex: 0 0 35px;
+    font-size: 25px;
+    text-align: center;
+}
+
+.sb-anexo-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sb-anexo-info strong {
+    overflow: hidden;
+    color: #eee;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sb-anexo-item button:disabled,
+.sb-anexos-topo button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.sb-anexos-vazio {
+    margin: 8px 0;
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+}
+
+.sb-anexos-erro,
+.sb-anexos-sucesso {
+    margin: 8px 0;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.sb-anexos-erro {
+    background: rgba(190, 55, 55, .15);
+    color: #ffaaaa;
+}
+
+.sb-anexos-sucesso {
+    background: rgba(50, 160, 95, .15);
+    color: #9ce6b4;
+}
+
+@media (max-width: 600px) {
+    .sb-anexos-conversa {
+        padding: 10px;
+    }
+
+    .sb-anexo-item {
+        gap: 7px;
+        padding: 8px;
+    }
+}
+
+
+/* SMART BOOK - ANEXOS COMPACTOS NO COMPOSITOR */
+
+.sb-anexos-inline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    z-index: 30;
+}
+
+.sb-anexos-botao {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(190, 160, 90, .35);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 21px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.sb-anexos-botao:hover {
+    background: rgba(190, 160, 90, .15);
+    transform: scale(1.05);
+}
+
+.sb-anexos-botao:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.sb-anexos-popover {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 12px);
+    width: min(330px, calc(100vw - 36px));
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid rgba(190, 160, 90, .35);
+    border-radius: 14px;
+    background: var(--sb-card, #171717);
+    color: var(--sb-text, #fff);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .3);
+    box-sizing: border-box;
+    z-index: 999;
+}
+
+.sb-anexos-popover-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(190, 160, 90, .2);
+}
+
+.sb-anexos-popover-topo strong {
+    font-size: 14px;
+}
+
+.sb-anexos-popover-topo > button {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    color: inherit;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.sb-anexos-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sb-anexos-acoes > button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 9px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sb-anexos-acoes > button:hover {
+    background: rgba(190, 160, 90, .13);
+}
+
+.sb-anexos-acoes > button > span:first-child {
+    font-size: 23px;
+}
+
+.sb-anexos-acoes > button > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sb-anexos-acoes strong {
+    font-size: 13px;
+}
+
+.sb-anexos-acoes small {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.sb-anexos-acoes .sb-anexos-ver-lista {
+    margin-top: 6px;
+    border-top: 1px solid rgba(190, 160, 90, .2);
+    border-radius: 0;
+    font-size: 12px;
+}
+
+.sb-anexos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sb-anexo-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.045);
+    min-width: 0;
+}
+
+.sb-anexo-icone {
+    font-size: 22px;
+    flex: 0 0 auto;
+}
+
+.sb-anexo-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+}
+
+.sb-anexo-info strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.sb-anexo-info small {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.sb-anexo-item button {
+    flex: 0 0 auto;
+    border: 1px solid #b99a52;
+    border-radius: 7px;
+    padding: 6px 9px;
+    background: #b99a52;
+    color: #171717;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.sb-anexos-vazio {
+    padding: 12px 5px;
+    color: #aaa;
+    font-size: 12px;
+    text-align: center;
+}
+
+.sb-anexos-erro,
+.sb-anexos-sucesso,
+.sb-anexos-progresso {
+    margin-top: 9px;
+    padding: 8px;
+    border-radius: 7px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.sb-anexos-erro {
+    background: rgba(220, 60, 60, .12);
+    color: #ff9292;
+}
+
+.sb-anexos-sucesso {
+    background: rgba(50, 180, 100, .12);
+    color: #80dfa0;
+}
+
+.sb-anexos-progresso {
+    color: #d9bd78;
+}
+
+.sb-messenger-composer .sb-anexos-inline,
+.sb-escrever-mensagem .sb-anexos-inline {
+    align-self: center;
+}
+
+@media (max-width: 600px) {
+    .sb-anexos-botao {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .sb-anexos-popover {
+        width: min(300px, calc(100vw - 24px));
+    }
+}
+
+
+
+/* =========================================================
+   SMART BOOK - ANEXOS E COMPOSITORES
+   Design escuro, dourado e compacto
+   ========================================================= */
+
+.sb-anexos-inline {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    z-index: 100 !important;
+}
+
+.sb-anexos-botao {
+    display: grid !important;
+    place-items: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(213, 177, 96, .28) !important;
+    border-radius: 13px !important;
+    background: linear-gradient(145deg, #25221b, #171717) !important;
+    color: #e4c477 !important;
+    font-size: 21px !important;
+    cursor: pointer !important;
+    transition: .2s ease !important;
+}
+
+.sb-anexos-botao:hover {
+    background: linear-gradient(145deg, #40351e, #252016) !important;
+    border-color: #c9a653 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(201, 166, 83, .15);
+}
+
+.sb-anexos-popover {
+    position: absolute !important;
+    left: 0 !important;
+    bottom: calc(100% + 13px) !important;
+    width: min(350px, calc(100vw - 30px)) !important;
+    max-height: min(430px, 70vh) !important;
+    overflow-y: auto !important;
+    padding: 15px !important;
+    border: 1px solid rgba(210, 174, 91, .42) !important;
+    border-radius: 17px !important;
+    background: linear-gradient(155deg, #24221d, #111214 72%) !important;
+    color: #f5f1e8 !important;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .65),
+                0 0 0 1px rgba(255,255,255,.025) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    z-index: 9999 !important;
+    animation: sb-anexos-entrada .18s ease-out;
+}
+
+@keyframes sb-anexos-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sb-anexos-popover-topo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 2px 1px 13px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid rgba(211, 176, 95, .23) !important;
+}
+
+.sb-anexos-popover-topo strong {
+    color: #e7c77f !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    letter-spacing: .2px;
+}
+
+.sb-anexos-popover-topo > button {
+    display: grid !important;
+    place-items: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.09) !important;
+    border-radius: 9px !important;
+    background: rgba(255,255,255,.06) !important;
+    color: #ddd !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+}
+
+.sb-anexos-popover-topo > button:hover {
+    background: rgba(220, 180, 90, .16) !important;
+    color: #f0ce7e !important;
+}
+
+.sb-anexos-acoes {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.sb-anexos-acoes > button {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 64px !important;
+    gap: 12px !important;
+    padding: 10px 11px !important;
+    border: 1px solid rgba(255,255,255,.065) !important;
+    border-radius: 12px !important;
+    background: rgba(255,255,255,.035) !important;
+    color: #f3f0e9 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: .18s ease !important;
+}
+
+.sb-anexos-acoes > button:hover {
+    border-color: rgba(210, 174, 91, .48) !important;
+    background: rgba(205, 166, 78, .11) !important;
+    transform: translateX(2px);
+}
+
+.sb-anexos-acoes > button > span:first-child {
+    display: grid !important;
+    place-items: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    border: 1px solid rgba(213, 177, 96, .2) !important;
+    border-radius: 11px !important;
+    background: rgba(205, 166, 78, .10) !important;
+    color: #e6c477 !important;
+    font-size: 21px !important;
+}
+
+.sb-anexos-acoes > button > span:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    min-width: 0;
+}
+
+.sb-anexos-acoes strong {
+    color: #f4e6c4 !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+}
+
+.sb-anexos-acoes small {
+    color: #a9a49a !important;
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+}
+
+.sb-anexos-acoes .sb-anexos-ver-lista {
+    min-height: 47px !important;
+    margin-top: 7px !important;
+    padding-top: 10px !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(211, 176, 95, .22) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #e5c77f !important;
+    font-size: 12px !important;
+}
+
+.sb-anexos-lista {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    max-height: 240px !important;
+    overflow-y: auto !important;
+}
+
+.sb-anexo-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    border: 1px solid rgba(255,255,255,.07) !important;
+    border-radius: 10px !important;
+    background: rgba(255,255,255,.035) !important;
+    color: #eee !important;
+}
+
+.sb-anexo-info {
+    min-width: 0 !important;
+    color: #eee !important;
+}
+
+.sb-anexo-info strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #f0dfb8 !important;
+    font-size: 11px !important;
+}
+
+.sb-anexo-info small {
+    color: #999 !important;
+    font-size: 10px !important;
+}
+
+.sb-anexos-erro {
+    padding: 9px 10px !important;
+    border: 1px solid rgba(220, 75, 75, .25) !important;
+    border-radius: 9px !important;
+    background: rgba(180, 45, 45, .12) !important;
+    color: #ffaaaa !important;
+    font-size: 11px !important;
+}
+
+.sb-anexos-inline button:focus-visible,
+.sb-botao-audio:focus-visible {
+    outline: 2px solid #d9bd78 !important;
+    outline-offset: 3px !important;
+}
+
+/* Compositor privado: preservar os elementos e alinhá-los */
+.sb-messenger-composer {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+.sb-messenger-composer > .sb-anexos-inline {
+    flex: 0 0 auto !important;
+}
+
+.sb-messenger-composer textarea {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+/* Compositor de grupos */
+.sb-escrever-mensagem {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+.sb-escrever-mensagem > .sb-anexos-inline {
+    flex: 0 0 auto !important;
+}
+
+.sb-escrever-mensagem .sb-botao-audio {
+    display: grid !important;
+    place-items: center !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(210, 174, 91, .35) !important;
+    border-radius: 12px !important;
+    background: #25221b !important;
+    color: #e5c477 !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+}
+
+.sb-escrever-mensagem .sb-botao-audio:hover {
+    background: #40351e !important;
+}
+
+.sb-escrever-mensagem .sb-audio-gravando {
+    background: #a52e36 !important;
+    color: #fff !important;
+    border-color: #e45c65 !important;
+}
+
+@media (max-width: 600px) {
+    .sb-anexos-popover {
+        width: min(310px, calc(100vw - 24px)) !important;
+    }
+
+    .sb-messenger-composer,
+    .sb-escrever-mensagem {
+        gap: 6px !important;
+    }
+
+    .sb-anexos-botao,
+    .sb-escrever-mensagem .sb-botao-audio {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+    }
+}
+
+/* FIM - SMART BOOK ANEXOS */
+/* SMART BOOK - CONTROLOS DE AUDIO NAS CONVERSAS */
+.sb-messenger-composer .sb-botao-audio,
+.sb-escrever-mensagem .sb-botao-audio {
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212, 175, 55, .65);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #29251b, #151515);
+    color: #e4bd55;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.sb-messenger-composer .sb-botao-audio:hover,
+.sb-escrever-mensagem .sb-botao-audio:hover {
+    background: #493916;
+    transform: translateY(-1px);
+}
+
+.sb-messenger-composer .sb-audio-gravando,
+.sb-escrever-mensagem .sb-audio-gravando {
+    width: auto;
+    min-width: 70px;
+    padding: 0 14px;
+    border-radius: 22px;
+    color: #fff;
+    background: #a52222;
+    border-color: #e34b4b;
+}
+
+.sb-audio-privado-preparado {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.sb-audio-privado-preparado audio {
+    width: min(220px, 100%);
+    height: 38px;
+}
+
+.sb-audio-privado-preparado button {
+    min-height: 36px;
+    padding: 7px 12px;
+    border-radius: 18px;
+    border: 1px solid rgba(212, 175, 55, .5);
+    background: #242016;
+    color: #f0d17b;
+    cursor: pointer;
+}
+
+.sb-audio-privado-preparado button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .sb-audio-privado-preparado {
+        flex-basis: 100%;
+    }
+}
+
+/* SMART BOOK - CONTROLos DE AUDIO NAS CONVERSAS */
+.sb-messenger-composer .sb-botao-audio,
+.sb-messenger-composer .sb-audio-gravando,
+.sb-escrever-mensagem .sb-botao-audio,
+.sb-escrever-mensagem .sb-audio-gravando {
+    position: relative !important;
+    z-index: 10 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.sb-messenger-composer .sb-botao-audio,
+.sb-escrever-mensagem .sb-botao-audio {
+    color: #f5c76a !important;
+    background: #171717 !important;
+    border: 1px solid #b58a3b !important;
+}
+
+.sb-messenger-composer .sb-audio-gravando,
+.sb-escrever-mensagem .sb-audio-gravando {
+    color: #fff !important;
+    background: #a92727 !important;
+    border: 1px solid #e45b5b !important;
+}
+
+.sb-messenger-composer .sb-audio-preparado,
+.sb-escrever-mensagem .sb-audio-preparado {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    max-width: 100% !important;
+    pointer-events: auto !important;
+}
+
+.sb-messenger-composer .sb-audio-preparado button,
+.sb-escrever-mensagem .sb-audio-preparado button {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 11 !important;
+}
+
+.sb-messenger-composer button:disabled,
+.sb-escrever-mensagem button:disabled {
+    cursor: not-allowed !important;
+}
+
+
+/* SB_ANEXOS_CRONOLOGIA_CSS */
+.sb-anexo-imagem-link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: min(320px, 100%);
+    color: inherit;
+    text-decoration: none;
+}
+
+.sb-anexo-imagem {
+    display: block;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 12px;
+    cursor: zoom-in;
+}
+
+.sb-anexo-audio,
+.sb-anexo-video,
+.sb-anexo-documento {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 320px;
+    overflow-wrap: anywhere;
+}
+
+.sb-anexo-audio audio,
+.sb-anexo-video video {
+    width: 100%;
+    max-width: 320px;
+}
+
+.sb-anexo-documento {
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(128,128,128,.12);
+    color: inherit;
+    text-decoration: none;
+}
+
+.sb-anexo-documento span {
+    font-size: 12px;
+    opacity: .75;
+}
+
+.sb-anexo-carregando,
+.sb-anexo-erro {
+    padding: 8px;
+    font-size: 13px;
+}
+
+/* SMART BOOK - ANEXOS DENTRO DA CRONOLOGIA */
+.sb-anexo-imagem-mensagem {
+    display: block;
+    max-width: min(280px, 70vw);
+    max-height: 320px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 5px 0;
+}
+
+.sb-anexo-video-mensagem {
+    display: block;
+    width: min(300px, 75vw);
+    max-height: 320px;
+    border-radius: 12px;
+    margin: 5px 0;
+}
+
+.sb-anexo-audio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 220px;
+    max-width: 280px;
+}
+
+.sb-anexo-audio audio {
+    width: 100%;
+}
+
+.sb-anexo-documento-mensagem {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.sb-anexo-documento-mensagem span {
+    font-size: 12px;
+    opacity: .7;
+}
+
+.sb-anexo-carregando,
+.sb-anexo-erro {
+    padding: 10px;
+    font-size: 13px;
+}
+
+
+
+/* =====================================================
+   SMART BOOK - BADGES GLOBAIS DE NOTIFICAÇÕES
+   ===================================================== */
+
+.sb-badge-contador {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    margin-left: 7px;
+    border-radius: 20px;
+    background: #ed263f;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 2px 8px rgba(237, 38, 63, .30);
+    vertical-align: middle;
+    animation: sbBadgeEntrada .2s ease-out;
+}
+
+.sb-icone-com-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sb-icone-com-badge > .sb-badge-contador {
+    position: absolute;
+    top: -11px;
+    right: -13px;
+    min-width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0 4px;
+    border: 2px solid var(--cor-fundo, #ffffff);
+    font-size: 9px;
+}
+
+.sb-bottom-icon.sb-icone-com-badge > .sb-badge-contador {
+    top: -9px;
+    right: -12px;
+}
+
+.sb-menu-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+@keyframes sbBadgeEntrada {
+    from {
+        opacity: 0;
+        transform: scale(.65);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==========================================================
+   SMART BOOK — CENTRO DE NOTIFICAÇÕES PREMIUM
+   ========================================================== */
+
+.sb-notifications-center {
+    width: 100%;
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #111827, #0b1220);
+    border: 1px solid rgba(255,255,255,.09);
+    box-shadow: 0 20px 60px rgba(0,0,0,.22);
+    color: #f8fafc;
+    overflow: hidden;
+}
+
+.sb-notifications-center > .sb-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 25px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.sb-notifications-center > .sb-card-title h3 {
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -.7px;
+    margin: 0 0 7px;
+    color: #fff;
+}
+
+.sb-notifications-center > .sb-card-title p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.sb-notifications-center > .sb-card-title > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sb-notifications-center button {
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+.sb-notifications-center > .sb-card-title button {
+    min-height: 39px;
+    padding: 0 15px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.sb-notifications-center > .sb-card-title button:hover {
+    transform: translateY(-2px);
+}
+
+.sb-notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.sb-notification-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 21px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.07);
+    transition: transform .22s ease, background .22s ease,
+                border-color .22s ease, box-shadow .22s ease;
+}
+
+.sb-notification-item:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,.065);
+    border-color: rgba(212,175,55,.3);
+    box-shadow: 0 12px 30px rgba(0,0,0,.16);
+}
+
+.sb-notification-item.sb-notification-unread {
+    background: linear-gradient(
+        110deg,
+        rgba(212,175,55,.105),
+        rgba(255,255,255,.035) 75%
+    );
+    border-color: rgba(212,175,55,.32);
+}
+
+.sb-notification-item.sb-notification-unread::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 17px;
+    bottom: 17px;
+    width: 3px;
+    border-radius: 0 5px 5px 0;
+    background: #d4af37;
+}
+
+.sb-notification-avatar {
+    width: 53px;
+    height: 53px;
+    flex: 0 0 53px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg,#d4af37,#a87916);
+    color: #101827;
+    font-size: 22px;
+    font-weight: 900;
+    box-shadow: 0 5px 18px rgba(212,175,55,.18);
+}
+
+.sb-notification-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sb-notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sb-notification-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.sb-notification-heading strong {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.sb-notification-new {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: rgba(212,175,55,.16);
+    color: #f5d778;
+    border: 1px solid rgba(212,175,55,.25);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .8px;
+}
+
+.sb-notification-origin {
+    display: block;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 650;
+    margin-bottom: 12px;
+}
+
+.sb-notification-content h4 {
+    margin: 0 0 7px;
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.sb-notification-content p {
+    margin: 0 0 12px;
+    color: #c0cad8;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.sb-notification-content > small {
+    display: inline-block;
+    color: #8290a3;
+    font-size: 11px;
+}
+
+.sb-notification-content > button {
+    display: block;
+    margin-top: 13px;
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.sb-notification-content > button:hover {
+    transform: translateY(-2px);
+}
+
+.sb-notifications-list > .sb-empty {
+    padding: 55px 20px;
+    text-align: center;
+    border: 1px dashed rgba(255,255,255,.14);
+    border-radius: 18px;
+    background: rgba(255,255,255,.025);
+}
+
+.sb-notifications-list > .sb-empty h3 {
+    color: #f5d778;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.sb-notifications-list > .sb-empty p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Animação discreta */
+@keyframes sbNotificationAppear {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sb-notification-item {
+    animation: sbNotificationAppear .35s ease both;
+}
+
+/* Telemóveis */
+@media (max-width: 650px) {
+    .sb-notifications-center {
+        margin: 10px auto;
+        padding: 17px 13px;
+        border-radius: 17px;
+    }
+
+    .sb-notifications-center > .sb-card-title {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        padding-bottom: 17px;
+    }
+
+    .sb-notifications-center > .sb-card-title h3 {
+        font-size: 21px;
+    }
+
+    .sb-notifications-center > .sb-card-title > div:last-child {
+        width: 100%;
+    }
+
+    .sb-notifications-center > .sb-card-title button {
+        flex: 1;
+        padding: 0 9px;
+        font-size: 11px;
+    }
+
+    .sb-notification-item {
+        gap: 12px;
+        padding: 15px 12px;
+        border-radius: 14px;
+    }
+
+    .sb-notification-avatar {
+        width: 43px;
+        height: 43px;
+        flex-basis: 43px;
+        border-radius: 13px;
+        font-size: 18px;
+    }
+
+    .sb-notification-heading strong {
+        font-size: 13px;
+    }
+
+    .sb-notification-content h4 {
+        font-size: 14px;
+    }
+
+    .sb-notification-content p {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sb-notification-item {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* =========================================================
+   SMART BOOK - CORRECAO VISUAL DA CONVERSA DOS GRUPOS
+   ========================================================= */
+
+.sb-conversa {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background: #111827 !important;
+    color: #f8fafc;
+    box-sizing: border-box;
+}
+
+.sb-conversa-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    background: #151f30 !important;
+    color: #ffffff;
+}
+
+.sb-mensagens {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px;
+    box-sizing: border-box;
+    background: #0b1220 !important;
+}
+
+.sb-mensagem {
+    display: flex;
+    align-items: flex-end;
+    align-self: flex-start;
+    gap: 8px;
+    width: fit-content;
+    max-width: 78%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.sb-mensagem-minha {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+    margin-left: auto;
+}
+
+.sb-mensagem-conteudo {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.sb-mensagem-autor {
+    color: #d6b56d;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.sb-balao {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #202c40 !important;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.sb-mensagem-minha .sb-balao {
+    background: #34445e !important;
+}
+
+.sb-mensagem-data {
+    display: block;
+    margin-top: 4px;
+    color: #9ca3af;
+    font-size: 10px;
+}
+
+.sb-mensagem-avatar {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.sb-audio-mensagem {
+    max-width: 100%;
+}
+
+.sb-escrever-mensagem {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    background: #151f30 !important;
+}
+
+.sb-escrever-mensagem input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.sb-escrever-mensagem button,
+.sb-botao-audio {
+    flex: 0 0 auto;
+    max-width: 100%;
+    white-space: nowrap;
+}
+
+.sb-audio-preparado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.sb-mensagens-vazio {
+    width: 100%;
+    text-align: center;
+    color: #9ca3af;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .sb-mensagens {
+        padding: 10px;
+    }
+
+    .sb-mensagem {
+        max-width: 90%;
+    }
+
+    .sb-escrever-mensagem {
+        gap: 6px;
+        padding: 8px;
+    }
+}
+/* =====================================================
+   SMART BOOK - MAIS ESPACO PARA ESCREVER MENSAGENS
+   ===================================================== */
+
+.sb-grupo-conteudo,
+.sb-grupo-corpo,
+.sb-conversa {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.sb-conversa {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+}
+
+.sb-mensagens {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 18px !important;
+}
+
+.sb-mensagem {
+    max-width: 85% !important;
+    width: fit-content;
+}
+
+.sb-escrever-mensagem {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+    background: #151f30 !important;
+}
+
+.sb-escrever-mensagem input,
+.sb-escrever-mensagem textarea {
+    display: block !important;
+    flex: 1 1 0% !important;
+    width: 100% !important;
+    min-width: 100px !important;
+    height: 46px !important;
+    padding: 0 14px !important;
+    border: 1px solid #46536a !important;
+    border-radius: 12px !important;
+    background: #0b1220 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    box-sizing: border-box !important;
+}
+
+.sb-escrever-mensagem input::placeholder,
+.sb-escrever-mensagem textarea::placeholder {
+    color: #aebbd0 !important;
+    opacity: 1 !important;
+}
+
+.sb-escrever-mensagem button,
+.sb-escrever-mensagem .sb-botao-audio {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 46px !important;
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+    border: 1px solid #c5a45e !important;
+    border-radius: 10px !important;
+    background: #c5a45e !important;
+    color: #111827 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    box-sizing: border-box !important;
+}
+
+.sb-escrever-mensagem button svg {
+    color: #111827 !important;
+    fill: currentColor;
+}
+
+.sb-audio-preparado {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: wrap !important;
+}
+
+@media (max-width: 700px) {
+    .sb-escrever-mensagem {
+        gap: 6px !important;
+        padding: 8px !important;
+    }
+
+    .sb-escrever-mensagem input,
+    .sb-escrever-mensagem textarea {
+        min-width: 0 !important;
+        font-size: 14px !important;
+    }
+
+    .sb-escrever-mensagem button {
+        min-width: 40px !important;
+        padding: 8px !important;
+        font-size: 12px !important;
+    }
+}
+/* =====================================================
+   SMART BOOK - LAYOUT AMPLO DA CONVERSA DOS GRUPOS
+   ===================================================== */
+
+/* Área principal: conversa larga + membros estreitos */
+.sb-grupo-corpo {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 220px !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Conversa ocupa todo o espaço restante */
+.sb-conversa {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Painel lateral de membros */
+.sb-membros-painel {
+    width: 220px !important;
+    min-width: 0 !important;
+    max-width: 220px !important;
+    flex: none !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Mensagens aproveitam a largura disponível */
+.sb-mensagens {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 18px 22px !important;
+    box-sizing: border-box !important;
+}
+
+.sb-mensagem {
+    max-width: 85% !important;
+    min-width: 0 !important;
+}
+
+/* Campo de escrita largo */
+.sb-escrever-mensagem {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+}
+
+.sb-escrever-mensagem input,
+.sb-escrever-mensagem textarea {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 48px !important;
+    font-size: 15px !important;
+    color: #ffffff !important;
+    background: #0b1220 !important;
+    border: 1px solid #65738b !important;
+    border-radius: 12px !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+}
+
+.sb-escrever-mensagem button {
+    flex: 0 0 auto !important;
+    min-width: 46px !important;
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+    color: #111827 !important;
+    background: #d6b56d !important;
+    font-weight: 800 !important;
+    font-size: 14px !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Ecrãs médios */
+@media (max-width: 950px) {
+    .sb-grupo-corpo {
+        grid-template-columns: minmax(0, 1fr) 180px !important;
+        gap: 10px !important;
+    }
+
+    .sb-membros-painel {
+        width: 180px !important;
+        max-width: 180px !important;
+    }
+}
+
+/* Telemóveis: membros abaixo da conversa */
+@media (max-width: 650px) {
+    .sb-grupo-corpo {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .sb-membros-painel {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .sb-mensagens {
+        padding: 10px !important;
+    }
+
+    .sb-escrever-mensagem {
+        padding: 8px !important;
+        gap: 6px !important;
+    }
+}
+/* SMART BOOK - MAIS LARGURA PARA A CONVERSA */
+@media (min-width: 951px) {
+    .sb-grupo-corpo {
+        grid-template-columns: minmax(0, 1fr) 170px !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .sb-conversa {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .sb-membros-painel {
+        width: 170px !important;
+        min-width: 170px !important;
+        max-width: 170px !important;
+    }
+
+    .sb-mensagens {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+}
+/* =========================================================
+   SMART BOOK - CORRECAO DEFINITIVA DO LAYOUT DOS GRUPOS
+   ========================================================= */
+
+/* Conversa mais larga e painel lateral mais estreito */
+@media (min-width: 951px) {
+    .sb-grupo-corpo {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 145px !important;
+        gap: 12px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .sb-conversa {
+        grid-column: 1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    .sb-membros-painel {
+        grid-column: 2 !important;
+        width: 145px !important;
+        min-width: 145px !important;
+        max-width: 145px !important;
+    }
+}
+
+/* Formulario de mensagens */
+.sb-escrever-mensagem {
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) 46px 112px !important;
+    align-items: center !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+/* Anexos */
+.sb-escrever-mensagem > .sb-anexos-inline {
+    grid-column: 1 !important;
+    width: 42px !important;
+    min-width: 0 !important;
+    max-width: 42px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Campo de texto */
+.sb-escrever-mensagem > input {
+    grid-column: 2 !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 46px !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+    border-radius: 11px !important;
+    background: #0b1220 !important;
+    color: #ffffff !important;
+    border: 1px solid #65738b !important;
+    font-size: 15px !important;
+}
+
+.sb-escrever-mensagem > input::placeholder {
+    color: #aebbd0 !important;
+    opacity: 1 !important;
+}
+
+/* Botao de audio */
+.sb-escrever-mensagem > button.sb-botao-audio,
+.sb-escrever-mensagem > button.sb-audio-gravando {
+    grid-column: 3 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    border: 1px solid #d6b56d !important;
+    border-radius: 10px !important;
+    background: #d6b56d !important;
+    color: #111827 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    cursor: pointer !important;
+}
+
+/* Botao enviar mensagem */
+.sb-escrever-mensagem > button[type="submit"] {
+    grid-column: 4 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 112px !important;
+    min-width: 112px !important;
+    max-width: 112px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    border: 1px solid #d6b56d !important;
+    border-radius: 10px !important;
+    background: #d6b56d !important;
+    color: #111827 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    cursor: pointer !important;
+}
+
+.sb-escrever-mensagem > button[type="submit"] span {
+    display: inline !important;
+    color: #111827 !important;
+    margin-left: 5px !important;
+}
+
+/* Icone do microfone */
+.sb-escrever-mensagem > button.sb-botao-audio svg {
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+    color: #111827 !important;
+    stroke: #111827 !important;
+}
+
+/* Estado desativado */
+.sb-escrever-mensagem button:disabled {
+    opacity: 0.55 !important;
+    cursor: not-allowed !important;
+}
+
+/* Audio preparado */
+.sb-escrever-mensagem > .sb-audio-preparado {
+    grid-column: 2 / 5 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.sb-escrever-mensagem .sb-audio-preparado audio {
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+.sb-escrever-mensagem .sb-audio-preparado button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 40px !important;
+    padding: 8px 14px !important;
+    color: #111827 !important;
+    background: #d6b56d !important;
+    font-weight: 700 !important;
+    border-radius: 9px !important;
+}
+
+/* Ecras medios */
+@media (max-width: 950px) {
+    .sb-escrever-mensagem {
+        grid-template-columns: 38px minmax(0, 1fr) 44px 100px !important;
+        gap: 7px !important;
+    }
+
+    .sb-escrever-mensagem > button[type="submit"] {
+        width: 100px !important;
+        min-width: 100px !important;
+        max-width: 100px !important;
+    }
+}
+
+/* Telemoveis */
+@media (max-width: 600px) {
+    .sb-escrever-mensagem {
+        grid-template-columns: 36px minmax(0, 1fr) 42px !important;
+        gap: 6px !important;
+        padding: 8px !important;
+    }
+
+    .sb-escrever-mensagem > .sb-anexos-inline {
+        grid-column: 1 !important;
+    }
+
+    .sb-escrever-mensagem > input {
+        grid-column: 2 !important;
+        font-size: 13px !important;
+    }
+
+    .sb-escrever-mensagem > button.sb-botao-audio,
+    .sb-escrever-mensagem > button.sb-audio-gravando {
+        grid-column: 3 !important;
+        width: 42px !important;
+        min-width: 42px !important;
+        max-width: 42px !important;
+    }
+
+    .sb-escrever-mensagem > button[type="submit"] {
+        grid-column: 2 / 4 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+    }
+
+    .sb-escrever-mensagem > .sb-audio-preparado {
+        grid-column: 2 / 4 !important;
+    }
 }

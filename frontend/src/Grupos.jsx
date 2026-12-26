@@ -1,4 +1,25 @@
+
+// SMART BOOK - EVENTOS GLOBAIS DE CHAMADAS
+function solicitarChamadaGlobal(categoria, referenciaId, modalidade) {
+  if (!referenciaId) {
+    console.error("Referência da chamada não encontrada.");
+    return;
+  }
+
+  window.dispatchEvent(
+    new CustomEvent("smartbook:iniciar-chamada", {
+      detail: {
+        categoria,
+        referencia_id: Number(referenciaId),
+        tipo: modalidade
+      }
+    })
+  );
+}
+
 import { useEffect, useRef, useState } from "react";
+import ChamadaLiveKit from "./ChamadaLiveKit";
+import AnexosConversa from "./AnexosConversa";
 import "./Grupos.css";
 
 const SERVIDOR = import.meta.env.VITE_API_URL || (
@@ -110,11 +131,123 @@ function dataMensagem(data) {
     });
 }
 
+
+// SB_GROUP_ATTACHMENTS_V2
+function AnexoGrupoMensagem({ anexo }) {
+    const [url, setUrl] = useState("");
+    const [erro, setErro] = useState("");
+
+    useEffect(() => {
+        let ativo = true;
+        let objectUrl = "";
+
+        async function carregar() {
+            try {
+                const token = (sessionStorage.getItem("smartbook-token") || localStorage.getItem("smartbook-token") || "");
+
+                const response = await fetch(
+                    `${SERVIDOR}/api/grupos-avancados/ficheiro/${anexo.anexo_id}`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load attachment");
+                }
+
+                const blob = await response.blob();
+                objectUrl = URL.createObjectURL(blob);
+
+                if (ativo) {
+                    setUrl(objectUrl);
+                }
+            } catch (error) {
+                if (ativo) setErro(error.message);
+            }
+        }
+
+        carregar();
+
+        return () => {
+            ativo = false;
+            if (objectUrl) URL.revokeObjectURL(objectUrl);
+        };
+    }, [anexo.anexo_id]);
+
+    const mime = String(anexo.tipo_mime || "").toLowerCase();
+    const name = anexo.nome || "Attachment";
+
+    if (erro) {
+        return <div className="sb-file-error">{erro}</div>;
+    }
+
+    if (!url) {
+        return (
+            <div className="sb-file-loading">
+                <span className="sb-file-loading-dot"></span>
+                Loading attachment...
+            </div>
+        );
+    }
+
+    if (mime.startsWith("image/")) {
+        return (
+            <div className="sb-file-image-card">
+                <a href={url} target="_blank" rel="noreferrer">
+                    <img src={url} alt={name} />
+                </a>
+                <span>{name}</span>
+            </div>
+        );
+    }
+
+    if (mime.startsWith("audio/")) {
+        return (
+            <div className="sb-file-audio-card">
+                <div className="sb-file-heading">
+                    <span className="sb-file-icon">AUDIO</span>
+                    <strong>{name}</strong>
+                </div>
+                <audio controls preload="metadata" src={url} />
+            </div>
+        );
+    }
+
+    if (mime.startsWith("video/")) {
+        return (
+            <div className="sb-file-video-card">
+                <video controls preload="metadata" src={url} />
+                <span>{name}</span>
+            </div>
+        );
+    }
+
+    return (
+        <a
+            className="sb-file-document-card"
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+        >
+            <span className="sb-file-document-icon">FILE</span>
+            <span className="sb-file-document-info">
+                <strong>{name}</strong>
+                <small>Open document</small>
+            </span>
+            <span className="sb-file-open">OPEN</span>
+        </a>
+    );
+}
+
 export default function Grupos() {
     const [grupos, setGrupos] = useState([]);
     const [utilizadores, setUtilizadores] = useState([]);
     const [grupoAtual, setGrupoAtual] = useState(null);
     const [mensagens, setMensagens] = useState([]);
+    const [anexosGrupo, setAnexosGrupo] = useState([]);
     const [participantesGrupo, setParticipantesGrupo] = useState([]);
 
     const [nome, setNome] = useState("");
@@ -133,6 +266,25 @@ export default function Grupos() {
 
     const [carregando, setCarregando] = useState(false);
     const [enviandoImagem, setEnviandoImagem] = useState(false);
+
+    const [gravandoAudio, setGravandoAudio] = useState(false);
+    const [audioPronto, setAudioPronto] = useState(null);
+    const [enviandoAudio, setEnviandoAudio] = useState(false);
+
+    // ========================================================
+    // CHAMADAS REAIS LIVEKIT
+    // ========================================================
+
+    const [chamadaGrupoAtiva, setChamadaGrupoAtiva] = useState(null);
+    const [processandoChamadaGrupo, setProcessandoChamadaGrupo] = useState(false);
+
+    const [conviteGrupoRecebido, setConviteGrupoRecebido] = useState(null);
+    const [processandoConviteGrupo, setProcessandoConviteGrupo] = useState(false);
+
+
+    const gravadorAudio = useRef(null);
+    const streamAudio = useRef(null);
+    const partesAudio = useRef([]);
 
     const fotoInput = useRef(null);
     const capaInput = useRef(null);
@@ -207,7 +359,7 @@ export default function Grupos() {
     }
 
     // ========================================================
-    // INICIALIZAÇÃO
+    // INICIALIZA?fO
     // ========================================================
 
     useEffect(() => {
@@ -245,7 +397,7 @@ export default function Grupos() {
     }, []);
 
     // ========================================================
-    // ATUALIZAÇÃO DAS MENSAGENS E DOS MEMBROS
+    // ATUALIZA?fO DAS MENSAGENS E DOS MEMBROS
     // ========================================================
 
     useEffect(() => {
@@ -293,6 +445,55 @@ export default function Grupos() {
             clearInterval(intervalo);
         };
     }, [grupoAtual?.id]);
+    // SB_GROUP_ATTACHMENTS_V2
+    useEffect(() => {
+        if (!grupoAtual?.id) {
+            setAnexosGrupo([]);
+            return;
+        }
+
+        let ativo = true;
+        const groupId = grupoAtual.id;
+
+        async function carregarAnexos() {
+            try {
+                const token = (sessionStorage.getItem("smartbook-token") || localStorage.getItem("smartbook-token") || "");
+
+                const response = await fetch(
+                    `${SERVIDOR}/api/grupos-avancados/${groupId}/ficheiros`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                if (!response.ok) return;
+
+                const data = await response.json();
+
+                const lista = Array.isArray(data)
+                    ? data
+                    : data.ficheiros || data.anexos || [];
+
+                if (ativo) {
+                    setAnexosGrupo(lista);
+                }
+            } catch (error) {
+                console.error("Group attachment error:", error);
+            }
+        }
+
+        carregarAnexos();
+
+        const timer = setInterval(carregarAnexos, 5000);
+
+        return () => {
+            ativo = false;
+            clearInterval(timer);
+        };
+    }, [grupoAtual?.id]);
+
 
     useEffect(() => {
         mensagensFim.current?.scrollIntoView({
@@ -300,6 +501,58 @@ export default function Grupos() {
             block: "end",
         });
     }, [mensagens]);
+
+    // ========================================================
+    // VERIFICAR CONVITES DE CHAMADAS DE GRUPO
+    // ========================================================
+
+    useEffect(() => {
+        let ativo = true;
+        let aConsultar = false;
+
+        async function verificarConvites() {
+            if (aConsultar || chamadaGrupoAtiva || conviteGrupoRecebido) {
+                return;
+            }
+
+            aConsultar = true;
+
+            try {
+                const lista = await pedido(
+                    `${SERVIDOR}/api/livekit/pendentes`
+                );
+
+                if (!ativo || !Array.isArray(lista)) return;
+
+                const convite = lista.find(item =>
+                    item.categoria === "grupo" &&
+                    Number(item.referencia_id) === Number(grupoAtual?.id)
+                );
+
+                if (convite) {
+                    setConviteGrupoRecebido(convite);
+                }
+
+            } catch (e) {
+                console.error("Erro ao verificar convites:", e);
+            } finally {
+                aConsultar = false;
+            }
+        }
+
+        verificarConvites();
+
+        const intervalo = setInterval(verificarConvites, 3000);
+
+        return () => {
+            ativo = false;
+            clearInterval(intervalo);
+        };
+    }, [
+        grupoAtual?.id,
+        chamadaGrupoAtiva,
+        conviteGrupoRecebido
+    ]);
 
     // ========================================================
     // SELECIONAR GRUPO
@@ -357,7 +610,7 @@ export default function Grupos() {
     }
 
     // ========================================================
-    // SELECIONAR MEMBROS NA CRIAÇÃO
+    // SELECIONAR MEMBROS NA CRIA?fO
     // ========================================================
 
     function alternarSelecionado(id) {
@@ -395,6 +648,185 @@ export default function Grupos() {
         } catch (e) {
             setTexto(conteudo);
             avisarErro(e.message);
+        }
+    }
+
+    // ========================================================
+    // MENSAGENS DE AUDIO
+    // ========================================================
+
+    async function iniciarGravacaoAudio() {
+        try {
+            if (!navigator.mediaDevices?.getUserMedia) {
+                throw new Error(
+                    "A gravacao exige HTTPS ou localhost."
+                );
+            }
+
+            if (!window.MediaRecorder) {
+                throw new Error(
+                    "Este navegador nao suporta gravacao de audio."
+                );
+            }
+
+            const stream = await navigator.mediaDevices.getUserMedia({
+                audio: true,
+            });
+
+            streamAudio.current = stream;
+
+            const formatos = [
+                "audio/webm;codecs=opus",
+                "audio/webm",
+                "audio/mp4",
+                "audio/ogg;codecs=opus",
+            ];
+
+            const formato = formatos.find((tipo) =>
+                MediaRecorder.isTypeSupported(tipo)
+            );
+
+            const gravador = new MediaRecorder(
+                stream,
+                formato ? { mimeType: formato } : undefined
+            );
+
+            partesAudio.current = [];
+
+            gravador.ondataavailable = (evento) => {
+                if (evento.data && evento.data.size > 0) {
+                    partesAudio.current.push(evento.data);
+                }
+            };
+
+            gravador.onerror = () => {
+                avisarErro("Erro durante a gravacao.");
+
+                setGravandoAudio(false);
+
+                stream.getTracks().forEach((track) => track.stop());
+                streamAudio.current = null;
+            };
+
+            gravador.onstop = () => {
+                const blob = new Blob(partesAudio.current, {
+                    type: gravador.mimeType || "audio/webm",
+                });
+
+                if (blob.size > 0) {
+                    setAudioPronto(blob);
+                }
+
+                stream.getTracks().forEach((track) => track.stop());
+                streamAudio.current = null;
+            };
+
+            gravadorAudio.current = gravador;
+
+            gravador.start();
+
+            setAudioPronto(null);
+            setGravandoAudio(true);
+            setErro("");
+            setSucesso("");
+
+        } catch (e) {
+            avisarErro(
+                e.name === "NotAllowedError"
+                    ? "Permite o acesso ao microfone."
+                    : e.message || "Nao foi possivel iniciar a gravacao."
+            );
+        }
+    }
+
+    function pararGravacaoAudio() {
+        const gravador = gravadorAudio.current;
+
+        if (gravador && gravador.state !== "inactive") {
+            gravador.stop();
+        }
+
+        setGravandoAudio(false);
+    }
+
+    function cancelarGravacaoAudio() {
+        const gravador = gravadorAudio.current;
+
+        if (gravador && gravador.state !== "inactive") {
+            gravador.onstop = () => {
+                streamAudio.current?.getTracks().forEach(
+                    (track) => track.stop()
+                );
+
+                streamAudio.current = null;
+            };
+
+            gravador.stop();
+        } else {
+            streamAudio.current?.getTracks().forEach(
+                (track) => track.stop()
+            );
+
+            streamAudio.current = null;
+        }
+
+        setGravandoAudio(false);
+        setAudioPronto(null);
+        partesAudio.current = [];
+    }
+
+    async function enviarAudioGrupo() {
+        if (!audioPronto || !grupoAtual?.id) {
+            return;
+        }
+
+        if (audioPronto.size > 10 * 1024 * 1024) {
+            avisarErro("O audio ultrapassa o limite de 10 MB.");
+            return;
+        }
+
+        const extensao = audioPronto.type.includes("mp4")
+            ? "m4a"
+            : audioPronto.type.includes("ogg")
+                ? "ogg"
+                : audioPronto.type.includes("mpeg")
+                    ? "mp3"
+                    : "webm";
+
+        const formulario = new FormData();
+
+        formulario.append(
+            "ficheiro_audio",
+            audioPronto,
+            `mensagem.${extensao}`
+        );
+
+        setEnviandoAudio(true);
+        setErro("");
+        setSucesso("");
+
+        try {
+            const resultado = await pedido(
+                `${API}/${grupoAtual.id}/mensagens/audio`,
+                {
+                    method: "POST",
+                    body: formulario,
+                }
+            );
+
+            setAudioPronto(null);
+            partesAudio.current = [];
+
+            await carregarMensagens(grupoAtual.id);
+
+            avisarSucesso(
+                resultado.mensagem || "Audio enviado com sucesso."
+            );
+
+        } catch (e) {
+            avisarErro(e.message);
+        } finally {
+            setEnviandoAudio(false);
         }
     }
 
@@ -635,6 +1067,137 @@ export default function Grupos() {
     // INTERFACE
     // ========================================================
 
+
+    // ========================================================
+    // INICIAR CHAMADA REAL DE ÁUDIO OU VÍDEO
+    // ========================================================
+
+    async function iniciarChamadaGrupo(modalidade) {
+        if (!grupoAtual?.id || processandoChamadaGrupo) return;
+
+        if (!["audio", "video"].includes(modalidade)) {
+            avisarErro("Modalidade de chamada inválida.");
+            return;
+        }
+
+        setProcessandoChamadaGrupo(true);
+        setErro("");
+        setSucesso("");
+
+        try {
+            const resposta = await pedido(
+                `${SERVIDOR}/api/livekit/grupos/${grupoAtual.id}?tipo=${modalidade}`,
+                {
+                    method: "POST",
+                }
+            );
+
+            if (!resposta?.token || !resposta?.livekit_url) {
+                throw new Error(
+                    "O servidor não devolveu os dados necessários para iniciar a chamada."
+                );
+            }
+
+            setChamadaGrupoAtiva({
+                ...resposta,
+                tipo: modalidade,
+                categoria: "grupo",
+                referencia_id: grupoAtual.id,
+            });
+
+            avisarSucesso(
+                modalidade === "audio"
+                    ? "Chamada de áudio iniciada."
+                    : "Chamada de vídeo iniciada."
+            );
+
+        } catch (e) {
+            avisarErro(
+                e.message || "Não foi possível iniciar a chamada."
+            );
+        } finally {
+            setProcessandoChamadaGrupo(false);
+        }
+    }
+
+    // ========================================================
+    // FECHAR INTERFACE DA CHAMADA
+    // ========================================================
+
+    function fecharChamadaGrupo() {
+        setChamadaGrupoAtiva(null);
+    }
+
+
+    // ========================================================
+    // ACEITAR CONVITE DE CHAMADA DE GRUPO
+    // ========================================================
+
+    async function aceitarConviteGrupo() {
+        if (!conviteGrupoRecebido || processandoConviteGrupo) return;
+
+        setProcessandoConviteGrupo(true);
+
+        try {
+            const resposta = await pedido(
+                `${SERVIDOR}/api/livekit/entrar`,
+                {
+                    method: "POST",
+                    body: JSON.stringify({
+                        chamada_id: conviteGrupoRecebido.id
+                    })
+                }
+            );
+
+            if (!resposta.token || !resposta.livekit_url) {
+                throw new Error("O servidor não devolveu os dados da chamada.");
+            }
+
+            setChamadaGrupoAtiva({
+                ...resposta,
+                tipo: resposta.tipo || conviteGrupoRecebido.tipo || "video",
+                categoria: "grupo",
+                referencia_id: conviteGrupoRecebido.referencia_id
+            });
+
+            setConviteGrupoRecebido(null);
+            avisarSucesso("Entraste na chamada do grupo.");
+
+        } catch (e) {
+            avisarErro(e.message || "Não foi possível entrar na chamada.");
+        } finally {
+            setProcessandoConviteGrupo(false);
+        }
+    }
+
+    // ========================================================
+    // RECUSAR CONVITE DE CHAMADA DE GRUPO
+    // ========================================================
+
+    async function recusarConviteGrupo() {
+        if (!conviteGrupoRecebido || processandoConviteGrupo) return;
+
+        setProcessandoConviteGrupo(true);
+
+        try {
+            await pedido(
+                `${SERVIDOR}/api/livekit/${conviteGrupoRecebido.id}/recusar`,
+                {
+                    method: "POST"
+                }
+            );
+
+            setConviteGrupoRecebido(null);
+            avisarSucesso("Convite recusado.");
+
+        } catch (e) {
+            avisarErro(e.message || "Não foi possível recusar o convite.");
+        } finally {
+            setProcessandoConviteGrupo(false);
+        }
+    }
+
+
     return (
         <div className="sb-grupos">
 
@@ -673,7 +1236,7 @@ export default function Grupos() {
                 </div>
 
                 <div className="sb-grupos-pesquisa">
-                    <span>⌕</span>
+                    <span>O.</span>
 
                     <input
                         type="search"
@@ -747,7 +1310,7 @@ export default function Grupos() {
                         setSucesso("");
                     }}
                 >
-                    <span>＋</span>
+                    <span>‹</span>
                     Criar novo grupo
                 </button>
 
@@ -780,7 +1343,7 @@ export default function Grupos() {
                             }}
                             aria-label="Fechar mensagem"
                         >
-                            ×
+                            -
                         </button>
                     </div>
                 )}
@@ -904,7 +1467,7 @@ export default function Grupos() {
                             >
                                 {carregando
                                     ? "A criar..."
-                                    : "＋ Criar grupo"}
+                                    : "< Criar grupo"}
                             </button>
 
                         </form>
@@ -921,7 +1484,7 @@ export default function Grupos() {
                             <div className="sb-orbita sb-orbita-2" />
 
                             <div className="sb-boas-vindas-icone">
-                                <span>✦</span>
+                                <span>o</span>
                             </div>
                         </div>
 
@@ -941,7 +1504,7 @@ export default function Grupos() {
                             className="sb-botao-principal"
                             onClick={() => setMostrarCriacao(true)}
                         >
-                            ＋ Criar o meu grupo
+                            + Criar o meu grupo
                         </button>
 
                     </section>
@@ -972,7 +1535,7 @@ export default function Grupos() {
                                         onClick={() => selecionarImagem("capa")}
                                         disabled={enviandoImagem}
                                     >
-                                        🖼️ Alterar capa
+                                        ▧ Alterar capa
                                     </button>
                                 )}
                             </div>
@@ -1017,7 +1580,7 @@ export default function Grupos() {
 
                                     <div className="sb-grupo-meta">
                                         <span>
-                                            ◉ {participantesGrupo.length} membros
+                                            👥 {participantesGrupo.length} membros
                                         </span>
 
                                         <span>
@@ -1028,6 +1591,33 @@ export default function Grupos() {
 
                                 <div className="sb-grupo-acoes">
 
+                                    <button
+                                        type="button"
+                                        className="sb-botao-chamada-audio"
+                                        onClick={() => solicitarChamadaGlobal("grupo", grupoAtual?.id, "audio")}
+                                        disabled={
+                                            processandoChamadaGrupo ||
+                                            Boolean(chamadaGrupoAtiva)
+                                        }
+                                        title="Iniciar chamada de áudio"
+                                    >
+                                        ☎ Áudio
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="sb-botao-chamada-video"
+                                        onClick={() => solicitarChamadaGlobal("grupo", grupoAtual?.id, "video")}
+                                        disabled={
+                                            processandoChamadaGrupo ||
+                                            Boolean(chamadaGrupoAtiva)
+                                        }
+                                        title="Iniciar chamada de vídeo"
+                                    >
+                                        ▣ Vídeo
+                                    </button>
+
+
                                     {souCriador && (
                                         <button
                                             type="button"
@@ -1036,7 +1626,7 @@ export default function Grupos() {
                                             disabled={carregando}
                                             title="Eliminar este grupo"
                                         >
-                                            🗑️ Eliminar grupo
+                                            ✕ Eliminar grupo
                                         </button>
                                     )}
 
@@ -1047,7 +1637,7 @@ export default function Grupos() {
                                             setMostrarMembros(!mostrarMembros)
                                         }
                                     >
-                                        👥 {mostrarMembros
+                                        ♙ {mostrarMembros
                                             ? "Ocultar membros"
                                             : "Ver membros"}
                                     </button>
@@ -1107,7 +1697,7 @@ export default function Grupos() {
 
                                 <div className="sb-mensagens">
 
-                                    {mensagens.length === 0 && (
+                                    {mensagens.length === 0 && anexosGrupo.length === 0 && (
                                         <div className="sb-mensagens-vazio">
                                             <div>✉</div>
                                             <h3>A conversa começa aqui</h3>
@@ -1117,7 +1707,22 @@ export default function Grupos() {
                                         </div>
                                     )}
 
-                                    {mensagens.map((mensagem) => {
+                                    {[
+                                        ...mensagens,
+                                        ...anexosGrupo.map((item) => ({
+                                            id: `attachment-${item.id}`,
+                                            anexo_id: item.id,
+                                            tipo_mensagem: "anexo",
+                                            nome: item.nome || item.nome_original || "Ficheiro",
+                                            tipo_mime: item.tipo_mime || item.tipo || "",
+                                            remetente_id: item.remetente_id,
+                                            data_criacao: item.data_criacao,
+                                            minha: false
+                                        }))
+                                    ].sort((a, b) =>
+                                        new Date(a.data_criacao || 0) -
+                                        new Date(b.data_criacao || 0)
+                                    ).map((mensagem) => {
                                         const nomeRemetente =
                                             mensagem.remetente
                                                 ?.nome_completo ||
@@ -1149,10 +1754,30 @@ export default function Grupos() {
                                                     )}
 
                                                     <div className="sb-balao">
-                                                        {mensagem.conteudo}
-                                                    </div>
+    {mensagem.tipo_mensagem === "anexo" ? (
+        <AnexoGrupoMensagem anexo={mensagem} />
+    ) : (
+        <>
+            {mensagem.conteudo &&
+                mensagem.conteudo !== "Mensagem de áudio" &&
+                mensagem.conteudo !== "áudio"
+                ? mensagem.conteudo
+                : null}
 
-                                                    <span className="sb-mensagem-data">
+            {mensagem.audio_url && (
+                <audio
+                    className="sb-audio-mensagem"
+                    controls
+                    preload="metadata"
+                    src={urlImagem(mensagem.audio_url)}
+                >
+                    O teu navegador não suporta áudio.
+                </audio>
+            )}
+        </>
+    )}
+</div>
+<span className="sb-mensagem-data">
                                                         {dataMensagem(
                                                             mensagem.data_criacao
                                                         )}
@@ -1165,26 +1790,84 @@ export default function Grupos() {
                                     <div ref={mensagensFim} />
 
                                 </div>
-
                                 <form
-                                    className="sb-escrever-mensagem"
-                                    onSubmit={enviarMensagem}
-                                >
-                                    <input
-                                        value={texto}
-                                        onChange={(e) => setTexto(e.target.value)}
-                                        placeholder={`Escreve uma mensagem para ${grupoAtual.nome}...`}
-                                        aria-label="Escrever mensagem"
-                                    />
-
-                                    <button
-                                        type="submit"
-                                        disabled={!texto.trim()}
-                                        title="Enviar mensagem"
+                                        className="sb-escrever-mensagem"
+                                        onSubmit={enviarMensagem}
                                     >
-                                        Enviar <span>➤</span>
-                                    </button>
-                                </form>
+                                        <AnexosConversa tipo="grupo" referenciaId={grupoAtual.id} />
+                                        <input
+                                            value={texto}
+                                            onChange={(e) => setTexto(e.target.value)}
+                                            placeholder={`Escreve uma mensagem para ${grupoAtual.nome}...`}
+                                            aria-label="Escrever mensagem"
+                                            disabled={gravandoAudio || Boolean(audioPronto)}
+                                        />
+
+                                        {!gravandoAudio && !audioPronto && (
+                                            <button
+                                                type="button"
+                                                className="sb-botao-audio"
+                                                onClick={iniciarGravacaoAudio}
+                                                title="Gravar mensagem de áudio"
+                                                aria-label="Gravar áudio"
+                                            >
+                                                <svg viewBox="0 0 24 24" width="22" height="22"
+                                                    fill="none" stroke="currentColor"
+                                                    strokeWidth="2" strokeLinecap="round"
+                                                    strokeLinejoin="round">
+                                                    <rect x="9" y="2" width="6" height="12" rx="3"/>
+                                                    <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>
+                                                </svg>
+                                            </button>
+                                        )}
+
+                                        {gravandoAudio && (
+                                            <button
+                                                type="button"
+                                                className="sb-botao-audio sb-audio-gravando"
+                                                onClick={pararGravacaoAudio}
+                                            >
+                                                Parar gravação
+                                            </button>
+                                        )}
+
+                                        {audioPronto && (
+                                            <div className="sb-audio-preparado">
+                                                <audio
+                                                    controls
+                                                    src={URL.createObjectURL(audioPronto)}
+                                                />
+
+                                                <button
+                                                    type="button"
+                                                    onClick={cancelarGravacaoAudio}
+                                                    disabled={enviandoAudio}
+                                                >
+                                                    Cancelar
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    onClick={enviarAudioGrupo}
+                                                    disabled={enviandoAudio}
+                                                >
+                                                    {enviandoAudio
+                                                        ? "A enviar..."
+                                                        : "Enviar áudio"}
+                                                </button>
+                                            </div>
+                                        )}
+
+                                        {!audioPronto && (
+                                            <button
+                                                type="submit"
+                                                disabled={!texto.trim() || gravandoAudio}
+                                                title="Enviar mensagem"
+                                            >
+                                                Enviar <span>➤</span>
+                                            </button>
+                                        )}
+                                    </form>
 
                             </section>
 
@@ -1247,7 +1930,7 @@ export default function Grupos() {
                                                     !novoParticipante
                                                 }
                                             >
-                                                ＋ Adicionar membro
+                                                + Adicionar membro
                                             </button>
                                         </form>
                                     )}
@@ -1305,7 +1988,7 @@ export default function Grupos() {
                                                                 removerParticipante(pessoa)
                                                             }
                                                         >
-                                                            ×
+                                                            -
                                                         </button>
                                                     )}
                                                 </div>
@@ -1328,7 +2011,66 @@ export default function Grupos() {
                     </section>
                 )}
 
-            </main>
+            
+                {conviteGrupoRecebido && !chamadaGrupoAtiva && (
+                    <div className="sb-convite-chamada-overlay">
+                        <div className="sb-convite-chamada-cartao">
+
+                            <span className="sb-convite-chamada-icone">
+                                {conviteGrupoRecebido.tipo === "audio" ? "☎" : "▣"}
+                            </span>
+
+                            <span className="sb-convite-chamada-etiqueta">
+                                SMART BOOK · CHAMADA DE GRUPO
+                            </span>
+
+                            <h2>Chamada recebida</h2>
+
+                            <p>
+                                O grupo está a iniciar uma chamada de{" "}
+                                {conviteGrupoRecebido.tipo === "audio"
+                                    ? "áudio"
+                                    : "vídeo"}.
+                            </p>
+
+                            <div className="sb-convite-chamada-acoes">
+
+                                <button
+                                    type="button"
+                                    className="sb-convite-aceitar"
+                                    onClick={aceitarConviteGrupo}
+                                    disabled={processandoConviteGrupo}
+                                >
+                                    {processandoConviteGrupo
+                                        ? "A processar..."
+                                        : "Aceitar"}
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="sb-convite-recusar"
+                                    onClick={recusarConviteGrupo}
+                                    disabled={processandoConviteGrupo}
+                                >
+                                    Recusar
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {chamadaGrupoAtiva && (
+                    <div className="sb-livekit-grupo-container">
+                        <ChamadaLiveKit
+                            chamada={chamadaGrupoAtiva}
+                            token={chamadaGrupoAtiva.token}
+                            onFechar={fecharChamadaGrupo}
+                        />
+                    </div>
+                )}
+
+</main>
         </div>
     );
 }

@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-
 const SERVIDOR = (
     import.meta.env.VITE_API_URL ||
     (import.meta.env.DEV
@@ -8,11 +7,9 @@ const SERVIDOR = (
         : window.location.origin)
 ).replace(/\/+$/, "");
 
-
 const API_URL = `${SERVIDOR}/api/adm`;
 
-
-export default function AdminLogin({ onLogin, onVoltar }) {
+export default function AdminLogin({ onLogin }) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [mostrarPassword, setMostrarPassword] = useState(false);
@@ -26,31 +23,24 @@ export default function AdminLogin({ onLogin, onVoltar }) {
         setCarregando(true);
 
         try {
-            console.log("[ADM] URL:", `${API_URL}/login`);
-console.log("[ADM] E-mail enviado:", email.trim().toLowerCase());
-console.log("[ADM] Palavra-passe preenchida:", password.length > 0);
-console.log("[ADM] Comprimento da palavra-passe:", password.length);
             const resposta = await fetch(`${API_URL}/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-               body: JSON.stringify({
-    email: email.trim().toLowerCase(),
-    password,
-}),
+                body: JSON.stringify({
+                    email: email.trim().toLowerCase(),
+                    password,
+                }),
             });
 
             const texto = await resposta.text();
-
             let dados = {};
 
             try {
                 dados = texto ? JSON.parse(texto) : {};
             } catch {
-                throw new Error(
-                    "O servidor devolveu uma resposta inválida."
-                );
+                throw new Error("O servidor devolveu uma resposta inválida.");
             }
 
             if (!resposta.ok) {
@@ -73,8 +63,7 @@ console.log("[ADM] Comprimento da palavra-passe:", password.length);
             onLogin();
         } catch (e) {
             setErro(
-                e.message ||
-                "Não foi possível contactar o servidor."
+                e.message || "Não foi possível contactar o servidor."
             );
         } finally {
             setCarregando(false);
@@ -97,22 +86,11 @@ console.log("[ADM] Comprimento da palavra-passe:", password.length);
                         marginBottom: "28px",
                     }}
                 >
-                    <div
-                        style={{
-                            fontSize: "42px",
-                            marginBottom: "12px",
-                        }}
-                    >
+                    <div style={{ fontSize: "42px", marginBottom: "12px" }}>
                         ◆
                     </div>
 
-                    <p
-                        style={{
-                            letterSpacing: "3px",
-                            fontSize: "12px",
-                            opacity: 0.7,
-                        }}
-                    >
+                    <p style={{ letterSpacing: "3px", fontSize: "12px", opacity: 0.7 }}>
                         SMART BOOK
                     </p>
 
@@ -141,13 +119,7 @@ console.log("[ADM] Comprimento da palavra-passe:", password.length);
                 )}
 
                 <form onSubmit={entrar}>
-                    <label
-                        htmlFor="adm-email"
-                        style={{
-                            display: "block",
-                            marginBottom: "8px",
-                        }}
-                    >
+                    <label htmlFor="adm-email" style={{ display: "block", marginBottom: "8px" }}>
                         E-mail administrativo
                     </label>
 
@@ -167,13 +139,7 @@ console.log("[ADM] Comprimento da palavra-passe:", password.length);
                         }}
                     />
 
-                    <label
-                        htmlFor="adm-password"
-                        style={{
-                            display: "block",
-                            marginBottom: "8px",
-                        }}
-                    >
+                    <label htmlFor="adm-password" style={{ display: "block", marginBottom: "8px" }}>
                         Palavra-passe
                     </label>
 
@@ -205,11 +171,8 @@ console.log("[ADM] Comprimento da palavra-passe:", password.length);
                         <input
                             type="checkbox"
                             checked={mostrarPassword}
-                            onChange={(e) =>
-                                setMostrarPassword(e.target.checked)
-                            }
+                            onChange={(e) => setMostrarPassword(e.target.checked)}
                         />
-
                         Mostrar palavra-passe
                     </label>
 
@@ -221,24 +184,9 @@ console.log("[ADM] Comprimento da palavra-passe:", password.length);
                             padding: "13px",
                         }}
                     >
-                        {carregando
-                            ? "A verificar credenciais..."
-                            : "Entrar no ADM"}
+                        {carregando ? "A verificar credenciais..." : "Entrar no ADM"}
                     </button>
                 </form>
-
-                <button
-                    type="button"
-                    className="sb-secondary"
-                    onClick={onVoltar}
-                    disabled={carregando}
-                    style={{
-                        width: "100%",
-                        marginTop: "12px",
-                    }}
-                >
-                    Voltar
-                </button>
 
                 <p
                     style={{
