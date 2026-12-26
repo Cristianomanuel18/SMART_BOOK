@@ -8,3 +8,5 @@ pwdlib[argon2]
 PyJWT
 email-validator
 python-multipart
+
+livekit-api
