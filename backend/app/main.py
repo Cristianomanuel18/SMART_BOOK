@@ -56,6 +56,8 @@ app.add_middleware(CarenMonitorizacaoMiddleware)
 
 @app.on_event("startup")
 def iniciar_monitorizacao_caren():
+    from app.database.init_db import criar_tabelas
+    criar_tabelas()
     from app.models.pagina import criar_tabelas_paginas
     criar_tabelas_paginas()
     from app.security.caren_monitorizacao import (
