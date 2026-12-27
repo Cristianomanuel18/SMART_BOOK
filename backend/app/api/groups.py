@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, s
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from app import storage
 
 router = APIRouter(
     prefix="/api/grupos",
@@ -43,11 +44,7 @@ def obter_utilizador_atual(
 # ARMAZENAMENTO DE IMAGENS DOS GRUPOS
 # ============================================================
 
-PASTA_IMAGENS_GRUPOS = (
-    Path(__file__).resolve().parents[3]
-    / "media"
-    / "grupos"
-)
+PASTA_IMAGENS_GRUPOS = storage.PASTA_IMAGENS_GRUPOS
 
 PASTA_IMAGENS_GRUPOS.mkdir(
     parents=True,
@@ -68,7 +65,7 @@ TAMANHO_MAXIMO_IMAGEM = 5 * 1024 * 1024
 # ARMAZENAMENTO DE AUDIO DAS MENSAGENS DE GRUPO
 # ============================================================
 
-PASTA_AUDIO_GRUPOS = PASTA_IMAGENS_GRUPOS / "audio"
+PASTA_AUDIO_GRUPOS = storage.PASTA_AUDIO_GRUPOS
 
 PASTA_AUDIO_GRUPOS.mkdir(
     parents=True,

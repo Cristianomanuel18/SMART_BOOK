@@ -1,3 +1,4 @@
+from app import storage
 
 from app.api.mensagens_avancadas import router as mensagens_avancadas_router
 from app.security.caren_security_engine import criar_tabela_security_engine
@@ -108,14 +109,14 @@ def terminar_monitorizacao_caren():
 
 RAIZ_PROJETO = Path(__file__).resolve().parents[2]
 
-PASTA_MEDIA = Path(os.getenv("SMARTBOOK_MEDIA_DIR", str(RAIZ_PROJETO / "media")))
-PASTA_MERCADO = PASTA_MEDIA / "mercado"
+PASTA_MEDIA = storage.PASTA_MEDIA
+PASTA_MERCADO = storage.PASTA_MERCADO
 PASTA_MERCADO.mkdir(parents=True, exist_ok=True)
-PASTA_IMAGENS_PERFIS = PASTA_MEDIA / "perfis"
-PASTA_IMAGENS_GRUPOS = PASTA_MEDIA / "grupos"
-PASTA_VIDEOS = PASTA_MEDIA / "videos"
-PASTA_STORIES = PASTA_MEDIA / "stories"
-PASTA_POSTS = PASTA_MEDIA / "posts"
+PASTA_IMAGENS_PERFIS = storage.PASTA_IMAGENS_PERFIS
+PASTA_IMAGENS_GRUPOS = storage.PASTA_IMAGENS_GRUPOS
+PASTA_VIDEOS = storage.PASTA_VIDEOS
+PASTA_STORIES = storage.PASTA_STORIES
+PASTA_POSTS = storage.PASTA_POSTS
 
 PASTA_STORIES.mkdir(
     parents=True,
@@ -143,6 +144,14 @@ for pasta in (
 # ============================================================
 # SERVIR FOTOGRAFIAS E VÃƒÆ’Ã†â€™Ãƒâ€šÃ‚ÂDEOS
 # ============================================================
+
+storage.garantir_pastas_media()
+
+app.mount(
+    "/media/mercado",
+    StaticFiles(directory=str(PASTA_MERCADO)),
+    name="media_mercado",
+)
 
 app.mount(
     "/media/perfis",

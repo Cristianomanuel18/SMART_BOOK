@@ -18,6 +18,7 @@ from app.models.pagina import (
 )
 from app.security.auth import obter_token, validar_token_acesso
 from app.services.paginas_caren import (analisar_comprovativo_pagina, notificar_administradores)
+from app import storage
 
 router = APIRouter(
     prefix="/api/paginas/pagamentos",
@@ -25,7 +26,7 @@ router = APIRouter(
 )
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-PASTA_COMPROVATIVOS = BASE_DIR / "media" / "paginas" / "comprovativos"
+PASTA_COMPROVATIVOS = storage.PASTA_COMPROVATIVOS_PAGINAS
 
 TAMANHO_MAXIMO = 8 * 1024 * 1024
 

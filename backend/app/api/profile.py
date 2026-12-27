@@ -21,6 +21,7 @@ from fastapi import (
     status,
 )
 from sqlalchemy.orm import Session
+from app import storage
 
 router = APIRouter(
     prefix="/api/profile",
@@ -34,9 +35,7 @@ router = APIRouter(
 
 RAIZ_PROJETO = Path(__file__).resolve().parents[3]
 
-PASTA_IMAGENS_PERFIS = (
-    RAIZ_PROJETO / "media" / "perfis"
-)
+PASTA_IMAGENS_PERFIS = storage.PASTA_IMAGENS_PERFIS
 
 PASTA_IMAGENS_PERFIS.mkdir(
     parents=True,

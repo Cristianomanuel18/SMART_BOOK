@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 import uuid
@@ -21,6 +21,7 @@ from sqlalchemy.orm import Session
 
 from app.database.connection import obter_sessao
 from app.api.groups import obter_utilizador_atual
+from app import storage
 
 
 router = APIRouter(
@@ -28,12 +29,7 @@ router = APIRouter(
     tags=["Grupos - Ficheiros e Chamadas"],
 )
 
-PASTA_FICHEIROS = (
-    Path(__file__).resolve().parents[3]
-    / "media"
-    / "grupos"
-    / "ficheiros"
-)
+PASTA_FICHEIROS = storage.PASTA_FICHEIROS_GRUPOS
 
 TAMANHO_MAXIMO = 50 * 1024 * 1024
 

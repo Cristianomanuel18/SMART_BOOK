@@ -154,12 +154,7 @@ def apagar_publicacao(
 # COMENTÃRIOS DE PUBLICAÃ‡Ã•ES COM ÃUDIO
 # ============================================================
 
-PASTA_AUDIO_PUBLICACOES = (
-    Path(__file__).resolve().parents[3]
-    / "media"
-    / "posts"
-    / "comentarios_audio"
-)
+PASTA_AUDIO_PUBLICACOES = storage.PASTA_AUDIO_PUBLICACOES
 
 PASTA_AUDIO_PUBLICACOES.mkdir(parents=True, exist_ok=True)
 
@@ -388,13 +383,9 @@ async def criar_comentario_publicacao(
 # ============================================================
 
 from fastapi.responses import JSONResponse
+from app import storage
 
-PASTA_IMAGENS_PUBLICACOES = (
-    Path(__file__).resolve().parents[3]
-    / "media"
-    / "posts"
-    / "imagens"
-)
+PASTA_IMAGENS_PUBLICACOES = storage.PASTA_IMAGENS_PUBLICACOES
 
 PASTA_IMAGENS_PUBLICACOES.mkdir(parents=True, exist_ok=True)
 

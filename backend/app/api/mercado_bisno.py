@@ -1,4 +1,4 @@
-﻿import os
+import os
 import uuid
 from pathlib import Path
 from datetime import UTC, datetime
@@ -21,12 +21,13 @@ from app.models.produto_mercado import (
 from app.security.auth import obter_token, validar_token_acesso
 from app.models import Mensagem
 from app.services.notifications import notificar_mensagem
+from app import storage
 
 
 router = APIRouter(prefix="/api/mercado", tags=["Mercado do Bisno"])
 
 RAIZ = Path(__file__).resolve().parents[3]
-PASTA_FOTOS = RAIZ / "media" / "mercado"
+PASTA_FOTOS = storage.PASTA_MERCADO
 PASTA_FOTOS.mkdir(parents=True, exist_ok=True)
 
 MAX_FOTO = 8 * 1024 * 1024

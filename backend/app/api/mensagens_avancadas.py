@@ -23,6 +23,7 @@ from sqlalchemy.orm import Session
 
 from app.database.connection import obter_sessao
 from app.api.messages import obter_utilizador_atual, verificar_amizade
+from app import storage
 
 
 router = APIRouter(
@@ -31,7 +32,7 @@ router = APIRouter(
 )
 
 BASE_DIR = Path(__file__).resolve().parents[3]
-PASTA_FICHEIROS = BASE_DIR / "media" / "mensagens_privadas"
+PASTA_FICHEIROS = storage.PASTA_FICHEIROS_MENSAGENS
 
 MAX_FICHEIRO = 50 * 1024 * 1024
 MAX_NOME = 180

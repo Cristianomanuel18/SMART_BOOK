@@ -1,3 +1,4 @@
+from app import storage
 from datetime import datetime, timezone, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -676,10 +677,7 @@ def eliminar_pagina_permanentemente(
     ).all()
 
     # Remover os ficheiros dos comprovativos associados.
-    base_dir = Path(__file__).resolve().parents[2]
-    pasta_comprovativos = (
-        base_dir / "media" / "paginas" / "comprovativos"
-    ).resolve()
+    pasta_comprovativos = storage.PASTA_COMPROVATIVOS_PAGINAS.resolve()
 
     for pagamento in pagamentos:
         caminho = pagamento.comprovativo_url

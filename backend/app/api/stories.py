@@ -21,6 +21,7 @@ from app.security.auth import (
     obter_token,
     validar_token_acesso,
 )
+from app import storage
 
 
 router = APIRouter(
@@ -31,7 +32,7 @@ router = APIRouter(
 
 RAIZ_PROJETO = Path(__file__).resolve().parents[3]
 
-PASTA_STORIES = RAIZ_PROJETO / "media" / "stories"
+PASTA_STORIES = storage.PASTA_STORIES
 
 PASTA_STORIES.mkdir(
     parents=True,
