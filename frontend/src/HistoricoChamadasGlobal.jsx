@@ -21,13 +21,13 @@ export default function HistoricoChamadasGlobal({ token }) {
             });
 
             if (!resposta.ok) {
-                throw new Error(`Erro ao carregar histÃ³rico (${resposta.status})`);
+                throw new Error(`Erro ao carregar histórico (${resposta.status})`);
             }
 
             const dados = await resposta.json();
             setChamadas(Array.isArray(dados) ? dados : (dados.chamadas || []));
         } catch (e) {
-            setErro(e.message || "NÃ£o foi possÃ­vel carregar o histÃ³rico.");
+            setErro(e.message || "Não foi possível carregar o histórico.");
         } finally {
             setCarregando(false);
         }
@@ -38,7 +38,7 @@ export default function HistoricoChamadasGlobal({ token }) {
     }, [aberto]);
 
     function dataFormatada(valor) {
-        if (!valor) return "Data nÃ£o disponÃ­vel";
+        if (!valor) return "Data não disponível";
 
         const data = new Date(valor);
         return Number.isNaN(data.getTime())
@@ -60,10 +60,10 @@ export default function HistoricoChamadasGlobal({ token }) {
                 type="button"
                 className="sb-historico-global-botao"
                 onClick={() => setAberto(true)}
-                title="HistÃ³rico de chamadas"
+                title="Histórico de chamadas"
             >
-                â—·
-                <span>HistÃ³rico de chamadas</span>
+                ◷
+                <span>Histórico de chamadas</span>
             </button>
 
             {aberto && (
@@ -75,15 +75,15 @@ export default function HistoricoChamadasGlobal({ token }) {
                     >
                         <header>
                             <div>
-                                <h2>HistÃ³rico de chamadas</h2>
-                                <p>As tuas chamadas de Ã¡udio e vÃ­deo</p>
+                                <h2>Histórico de chamadas</h2>
+                                <p>As tuas chamadas de áudio e vídeo</p>
                             </div>
 
                             <button
                                 type="button"
                                 onClick={() => setAberto(false)}
                             >
-                                âœ•
+                                ✕
                             </button>
                         </header>
 
@@ -100,7 +100,7 @@ export default function HistoricoChamadasGlobal({ token }) {
 
                         {!carregando && !erro && chamadas.length === 0 && (
                             <p className="sb-historico-global-vazio">
-                                Ainda nÃ£o existem chamadas no histÃ³rico.
+                                Ainda não existem chamadas no histórico.
                             </p>
                         )}
 
@@ -111,7 +111,7 @@ export default function HistoricoChamadasGlobal({ token }) {
                                     className="sb-historico-global-item"
                                 >
                                     <div className="sb-historico-global-icone">
-                                        {chamada.modalidade === "video" ? "â–£" : "â˜Ž"}
+                                        {chamada.modalidade === "video" ? "▣" : "☎"}
                                     </div>
 
                                     <div className="sb-historico-global-info">
@@ -119,7 +119,7 @@ export default function HistoricoChamadasGlobal({ token }) {
                                         <span>
                                             {chamada.modalidade === "video"
                                                 ? "Videochamada"
-                                                : "Chamada de Ã¡udio"}
+                                                : "Chamada de áudio"}
                                         </span>
                                         <small>
                                             {dataFormatada(
