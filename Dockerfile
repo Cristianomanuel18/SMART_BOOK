@@ -33,6 +33,7 @@ events { worker_connections 1024; }
 http {
     include /etc/nginx/mime.types;
     default_type application/octet-stream;
+    client_max_body_size 120M;
     access_log off;
     client_body_temp_path /tmp/nginx_client;
     proxy_temp_path /tmp/nginx_proxy;
@@ -41,6 +42,9 @@ http {
     scgi_temp_path /tmp/nginx_scgi;
 
     server {
+    proxy_read_timeout 300s;
+    proxy_send_timeout 300s;
+    proxy_connect_timeout 60s;
         listen 8080;
 
         location = /health {
@@ -67,6 +71,11 @@ RUN chmod -R 777 /var/lib/nginx /var/log/nginx 2>/dev/null || true
 
 ENV PORT=8080
 EXPOSE 8080
+
+
+# Armazenamento de fotografias, v?deos, ?udios e anexos
+RUN mkdir -p /media/videos /media/audio /media/grupos /media/perfis /media/stories /media/publicacoes /media/mensagens_privadas \
+    && chown -R 1000:1000 /media
 
 USER 1000:1000
 

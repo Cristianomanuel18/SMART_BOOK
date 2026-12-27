@@ -1,4 +1,4 @@
-
+﻿
 from app.api.mensagens_avancadas import router as mensagens_avancadas_router
 from app.security.caren_security_engine import criar_tabela_security_engine
 from pathlib import Path
@@ -9,6 +9,7 @@ from app.api.paginas_admin import router as paginas_admin_router
 from app.api.auth import router as auth_router
 from app.api.account_settings import router as account_settings_router
 from app.api.caren import router as caren_router
+from app.api.caren_admin import router as caren_admin_router
 from app.api.friendships import router as friendships_router
 from app.api.groups import router as groups_router
 from app.api.grupos_avancados import router as grupos_avancados_router
@@ -40,7 +41,7 @@ from app.models.story import Story, VisualizacaoStory
 from app.models.block import Bloqueio
 
 # ============================================================
-# APLICAÃƒÆ’Ã¢â‚¬Â¡ÃƒÆ’Ã†â€™O
+# APLICAÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢O
 # ============================================================
 
 app = FastAPI(
@@ -56,6 +57,8 @@ app.add_middleware(CarenMonitorizacaoMiddleware)
 
 @app.on_event("startup")
 def iniciar_monitorizacao_caren():
+    from app.api.caren_admin import criar_tabela_acoes_caren
+    criar_tabela_acoes_caren()
     from app.database.init_db import criar_tabelas
     criar_tabelas()
     from app.database.migracao_super_admin import migrar
@@ -135,7 +138,7 @@ for pasta in (
 
 
 # ============================================================
-# SERVIR FOTOGRAFIAS E VÃƒÆ’Ã‚ÂDEOS
+# SERVIR FOTOGRAFIAS E VÃƒÆ’Ã†â€™Ãƒâ€šÃ‚ÂDEOS
 # ============================================================
 
 app.mount(
@@ -172,7 +175,7 @@ app.mount(
 
 
 # ============================================================
-# CORS ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â LIGAÃƒÆ’Ã¢â‚¬Â¡ÃƒÆ’Ã†â€™O AO FRONTEND
+# CORS ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â LIGAÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢O AO FRONTEND
 # ============================================================
 
 app.add_middleware(
@@ -198,7 +201,7 @@ app.add_middleware(
 
 
 # ============================================================
-# MÃƒÆ’Ã¢â‚¬Å“DULOS DA REDE SOCIAL
+# MÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œDULOS DA REDE SOCIAL
 # ============================================================
 
 app.include_router(auth_router)
@@ -212,6 +215,7 @@ app.include_router(notifications_router)
 app.include_router(videos_router)
 app.include_router(profile_router)
 app.include_router(caren_router)
+app.include_router(caren_admin_router)
 app.include_router(home_router)
 app.include_router(admin_router)
 app.include_router(paginas_pagamentos_router)
@@ -223,7 +227,7 @@ app.include_router(followers_router)
 app.include_router(stories_router)
 app.include_router(mercado_bisno_router)
 # ============================================================
-# INFORMAÃƒÆ’Ã¢â‚¬Â¡ÃƒÆ’Ã¢â‚¬Â¢ES DO SISTEMA
+# INFORMAÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ES DO SISTEMA
 # ============================================================
 
 
@@ -236,8 +240,8 @@ def inicio():
         "nome": "SMART BOOK",
         "criador": "Cristiano Manzo",
         "mensagem": (
-            "Frontend nÃƒÆ’Ã‚Â£o encontrado. "
-            "Verifica a compilaÃƒÆ’Ã‚Â§ÃƒÆ’Ã‚Â£o do React."
+            "Frontend nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o encontrado. "
+            "Verifica a compilaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o do React."
         ),
         "estado": "online",
     }
@@ -273,7 +277,7 @@ def informacoes():
     }
 
 # ============================================================
-# FRONTEND REACT ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â SMART BOOK
+# FRONTEND REACT ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â SMART BOOK
 # ============================================================
 
 if PASTA_FRONTEND.is_dir():
@@ -287,7 +291,7 @@ if PASTA_FRONTEND.is_dir():
     )
 
 # ============================================================
-# FRONTEND REACT ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â SMART BOOK
+# FRONTEND REACT ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â SMART BOOK
 # ============================================================
 
 if PASTA_FRONTEND.is_dir():

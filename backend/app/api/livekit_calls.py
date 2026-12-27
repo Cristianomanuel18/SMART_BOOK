@@ -249,6 +249,7 @@ def criar_chamada(db, utilizador, tipo, modalidade, referencia_id, participantes
                 'a_tocar',
                 :data
             )
+            RETURNING id
         """),
         {
             "sala": sala_id,
@@ -260,7 +261,7 @@ def criar_chamada(db, utilizador, tipo, modalidade, referencia_id, participantes
         }
     )
 
-    chamada_id = resultado.lastrowid
+    chamada_id = resultado.scalar_one()
 
     for participante_id in participantes:
         estado = (

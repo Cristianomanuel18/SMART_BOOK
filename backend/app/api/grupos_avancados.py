@@ -305,6 +305,7 @@ async def enviar_ficheiro_grupo(
                     :tamanho,
                     :data
                 )
+                RETURNING id
             """),
             {
                 "grupo": grupo_id,
@@ -317,8 +318,8 @@ async def enviar_ficheiro_grupo(
             },
         )
 
+        anexo_id = resultado.scalar_one()
         db.commit()
-        anexo_id = resultado.lastrowid
 
     except Exception:
         db.rollback()

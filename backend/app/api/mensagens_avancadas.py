@@ -30,7 +30,7 @@ router = APIRouter(
     tags=["Mensagens Avançadas"],
 )
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+BASE_DIR = Path(__file__).resolve().parents[3]
 PASTA_FICHEIROS = BASE_DIR / "media" / "mensagens_privadas"
 
 MAX_FICHEIRO = 50 * 1024 * 1024
@@ -280,6 +280,7 @@ async def enviar_ficheiro(
                     0,
                     :data
                 )
+                RETURNING id
             """),
             {
                 "remetente": atual.id,
@@ -293,8 +294,8 @@ async def enviar_ficheiro(
             },
         )
 
+        anexo_id = resultado.scalar_one()
         db.commit()
-        anexo_id = resultado.lastrowid
 
     except Exception:
         db.rollback()
