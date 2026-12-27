@@ -642,6 +642,7 @@ def eliminar_mensagem(
 # SMART BOOK - ENVIO DE AUDIO NAS MENSAGENS PRIVADAS
 # ============================================================
 
+import os
 from pathlib import Path as AudioPath
 from uuid import uuid4 as audio_uuid4
 
@@ -649,12 +650,13 @@ from fastapi import UploadFile as AudioUploadFile
 from fastapi import File as AudioFile
 from fastapi import HTTPException as AudioHTTPException
 
-PASTA_AUDIO_PRIVADO = (
-    AudioPath(__file__).resolve().parents[3]
-    / "media"
-    / "videos"
-    / "mensagens_audio"
+PASTA_MEDIA_AUDIO = AudioPath(
+    os.getenv(
+        "SMARTBOOK_MEDIA_DIR",
+        str(AudioPath(__file__).resolve().parents[3] / "media"),
+    )
 )
+PASTA_AUDIO_PRIVADO = PASTA_MEDIA_AUDIO / "videos" / "mensagens_audio"
 
 PASTA_AUDIO_PRIVADO.mkdir(parents=True, exist_ok=True)
 

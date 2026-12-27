@@ -1,4 +1,5 @@
-﻿import uuid
+import os
+import uuid
 from pathlib import Path
 
 from fastapi import (
@@ -34,7 +35,7 @@ router = APIRouter(
 
 RAIZ_PROJETO = Path(__file__).resolve().parents[3]
 
-PASTA_VIDEOS = RAIZ_PROJETO / "media" / "videos"
+PASTA_VIDEOS = Path(os.getenv("SMARTBOOK_MEDIA_DIR", str(RAIZ_PROJETO / "media"))) / "videos"
 
 PASTA_VIDEOS.mkdir(
     parents=True,

@@ -1,4 +1,4 @@
-﻿# Written by blitz.cloud for this project. It is yours now: blitz.cloud
+# Written by blitz.cloud for this project. It is yours now: blitz.cloud
 # builds from it as it is, and you can change it like any other file.
 FROM node:22-alpine AS frontend-build
 WORKDIR /app/frontend
@@ -19,11 +19,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends nginx \
 WORKDIR /app
 COPY backend/app ./app
 COPY --from=frontend-build /app/frontend/dist ./frontend_dist
-COPY media /media
+COPY media ./media
 
 RUN mkdir -p /tmp/nginx_client /tmp/nginx_proxy /tmp/nginx_fastcgi /tmp/nginx_uwsgi /tmp/nginx_scgi \
-    /media/videos /media/audio /media/grupos /media/perfis \
-    && chown -R 1000:1000 /app /media /tmp/nginx_client /tmp/nginx_proxy /tmp/nginx_fastcgi /tmp/nginx_uwsgi /tmp/nginx_scgi \
+    /app/media/videos /app/media/audio /app/media/grupos /app/media/perfis \
+    && chown -R 1000:1000 /app /tmp/nginx_client /tmp/nginx_proxy /tmp/nginx_fastcgi /tmp/nginx_uwsgi /tmp/nginx_scgi \
     && chown -R 1000:1000 /var/log/nginx /var/lib/nginx 2>/dev/null || true
 
 RUN cat <<'EOF' > /etc/nginx/nginx.conf
@@ -76,12 +76,13 @@ EOF
 RUN chmod -R 777 /var/lib/nginx /var/log/nginx 2>/dev/null || true
 
 ENV PORT=8080
+ENV SMARTBOOK_MEDIA_DIR=/app/media
 EXPOSE 8080
 
 
 # Armazenamento de fotografias, v?deos, ?udios e anexos
-RUN mkdir -p /media/videos /media/audio /media/grupos /media/perfis /media/stories /media/publicacoes /media/mensagens_privadas \
-    && chown -R 1000:1000 /media
+RUN mkdir -p /app/media/videos /app/media/audio /app/media/grupos /app/media/perfis /app/media/stories /app/media/publicacoes /app/media/mensagens_privadas \
+    && chown -R 1000:1000 /app/media
 
 USER 1000:1000
 

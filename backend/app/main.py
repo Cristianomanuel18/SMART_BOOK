@@ -1,6 +1,7 @@
-﻿
+
 from app.api.mensagens_avancadas import router as mensagens_avancadas_router
 from app.security.caren_security_engine import criar_tabela_security_engine
+import os
 from pathlib import Path
 from fastapi.responses import FileResponse
 
@@ -107,7 +108,7 @@ def terminar_monitorizacao_caren():
 
 RAIZ_PROJETO = Path(__file__).resolve().parents[2]
 
-PASTA_MEDIA = RAIZ_PROJETO / "media"
+PASTA_MEDIA = Path(os.getenv("SMARTBOOK_MEDIA_DIR", str(RAIZ_PROJETO / "media")))
 PASTA_MERCADO = PASTA_MEDIA / "mercado"
 PASTA_MERCADO.mkdir(parents=True, exist_ok=True)
 PASTA_IMAGENS_PERFIS = PASTA_MEDIA / "perfis"
