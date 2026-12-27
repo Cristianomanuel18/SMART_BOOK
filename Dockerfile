@@ -1,4 +1,4 @@
-# Written by blitz.cloud for this project. It is yours now: blitz.cloud
+﻿# Written by blitz.cloud for this project. It is yours now: blitz.cloud
 # builds from it as it is, and you can change it like any other file.
 FROM node:22-alpine AS frontend-build
 WORKDIR /app/frontend
@@ -55,6 +55,12 @@ http {
 
         location /api/ {
             proxy_pass http://127.0.0.1:8000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+
+        location /media/ {
+            proxy_pass http://127.0.0.1:8000/media/;
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
         }

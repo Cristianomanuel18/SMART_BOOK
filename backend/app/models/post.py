@@ -1,9 +1,9 @@
+﻿from datetime import UTC, datetime
 
-from datetime import UTC, datetime
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.connection import Base
-from sqlalchemy import DateTime, ForeignKey, Integer, Text
-from sqlalchemy.orm import Mapped, mapped_column
 
 
 class Post(Base):
@@ -24,6 +24,11 @@ class Post(Base):
     conteudo: Mapped[str] = mapped_column(
         Text,
         nullable=False,
+    )
+
+    imagem_url: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True,
     )
 
     data_criacao: Mapped[datetime] = mapped_column(

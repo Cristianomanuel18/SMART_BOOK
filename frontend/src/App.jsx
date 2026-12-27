@@ -1,4 +1,4 @@
-import GestorChamadas from "./GestorChamadas";
+﻿import GestorChamadas from "./GestorChamadas";
 import React from "react";
 
 import DefinicoesConta from "./DefinicoesConta";
@@ -17,7 +17,7 @@ function GravadorAudioPublicacao({ onEnviar }) {
     async function iniciar() {
         try {
             if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-                throw new Error("O navegador não suporta gravação de áudio.");
+                throw new Error("O navegador nÃ£o suporta gravaÃ§Ã£o de Ã¡udio.");
             }
 
             const stream = await navigator.mediaDevices.getUserMedia({
@@ -53,7 +53,7 @@ function GravadorAudioPublicacao({ onEnviar }) {
                 });
 
                 if (blob.size > 10 * 1024 * 1024) {
-                    alert("O áudio não pode ultrapassar 10 MB.");
+                    alert("O Ã¡udio nÃ£o pode ultrapassar 10 MB.");
                     stream.getTracks().forEach(t => t.stop());
                     setGravando(false);
                     return;
@@ -73,7 +73,7 @@ function GravadorAudioPublicacao({ onEnviar }) {
             setGravando(true);
 
         } catch (erro) {
-            alert(erro.message || "Não foi possível gravar o áudio.");
+            alert(erro.message || "NÃ£o foi possÃ­vel gravar o Ã¡udio.");
         }
     }
 
@@ -128,7 +128,7 @@ function GravadorAudioPublicacao({ onEnviar }) {
                 >
                     <span className="sb-audio-mic-icon">&#127908;</span>
                     <span className="sb-audio-btn-texto">
-                        <strong>Gravar áudio</strong>
+                        <strong>Gravar Ã¡udio</strong>
                         <small>Partilha a tua voz</small>
                     </span>
                     <span className="sb-audio-seta">&#8250;</span>
@@ -139,7 +139,7 @@ function GravadorAudioPublicacao({ onEnviar }) {
                         <span>?</span>
                     </span>
                     <span className="sb-audio-gravacao-texto">
-                        <strong>A gravar áudio...</strong>
+                        <strong>A gravar Ã¡udio...</strong>
                         <small>Quando terminares, carrega em parar.</small>
                     </span>
                     <button
@@ -157,7 +157,7 @@ function GravadorAudioPublicacao({ onEnviar }) {
                     <div className="sb-audio-preview-titulo">
                         <span>&#127911;</span>
                         <div>
-                            <strong>Pré-visualização</strong>
+                            <strong>PrÃ©-visualizaÃ§Ã£o</strong>
                             <small>Ouve antes de publicar</small>
                         </div>
                     </div>
@@ -168,7 +168,7 @@ function GravadorAudioPublicacao({ onEnviar }) {
                             className="sb-audio-publicar-btn"
                             onClick={enviar}
                         >
-                            ? Publicar áudio
+                            ? Publicar Ã¡udio
                         </button>
                         <button
                             type="button"
@@ -210,20 +210,20 @@ const API_URL = (
 ).replace(/\/+$/, "");
 
 const MENU = [
-    { id: "inicio", icon: "⌂", label: "Início" },
-    { id: "perfil", icon: "♙", label: "Meu perfil" },
-    { id: "seguidores", icon: "♡", label: "Seguidores" },
-    { id: "amigos", icon: "♧", label: "Amigos" },
-    { id: "grupos", icon: "♧", label: "Grupos" },
-    { id: "pedidos", icon: "♧", label: "Pedidos de amizade" },
-    { id: "videos", icon: "▷", label: "Vídeos" },
-    { id: "mensagens", icon: "✉", label: "Mensagens" },
-    { id: "notificacoes", icon: "♧", label: "Notificações" },
-    { id: "caren", icon: "✳", label: "Caren IA" },
-    { id: "definicoes", icon: "⚙", label: "Definições" },
-    { id: "negocio", icon: "▤", label: "Negócio com Oportunidade" },
-    { id: "mercado", icon: "🛍", label: "Mercado do Bisno" },
-    { id: "casa", icon: "⌂", label: "Casa inteligente" },
+    { id: "inicio", icon: "âŒ‚", label: "InÃ­cio" },
+    { id: "perfil", icon: "â™™", label: "Meu perfil" },
+    { id: "seguidores", icon: "â™¡", label: "Seguidores" },
+    { id: "amigos", icon: "â™§", label: "Amigos" },
+    { id: "grupos", icon: "â™§", label: "Grupos" },
+    { id: "pedidos", icon: "â™§", label: "Pedidos de amizade" },
+    { id: "videos", icon: "â–·", label: "VÃ­deos" },
+    { id: "mensagens", icon: "âœ‰", label: "Mensagens" },
+    { id: "notificacoes", icon: "â™§", label: "NotificaÃ§Ãµes" },
+    { id: "caren", icon: "âœ³", label: "Caren IA" },
+    { id: "definicoes", icon: "âš™", label: "DefiniÃ§Ãµes" },
+    { id: "negocio", icon: "â–¤", label: "NegÃ³cio com Oportunidade" },
+    { id: "mercado", icon: "ðŸ›", label: "Mercado do Bisno" },
+    { id: "casa", icon: "âŒ‚", label: "Casa inteligente" },
 ];
 
 async function lerResposta(resposta) {
@@ -350,7 +350,7 @@ function CarregarComentariosAudioPublicacao({
                     onCarregar(comentarios);
                 }
             } catch (erro) {
-                console.error("Erro ao carregar comentários de áudio:", erro);
+                console.error("Erro ao carregar comentÃ¡rios de Ã¡udio:", erro);
             }
         }
 
@@ -366,7 +366,7 @@ function CarregarComentariosAudioPublicacao({
 
 export default function App() {
     // =====================================================
-    // CONTADORES GLOBAIS DA NAVEGAÇÃO SMART BOOK
+    // CONTADORES GLOBAIS DA NAVEGAÃ‡ÃƒO SMART BOOK
     // =====================================================
 
     const [sbContadoresGlobais, setSbContadoresGlobais] = useState({
@@ -521,6 +521,7 @@ export default function App() {
         useState(false);
 
     const [novoConteudo, setNovoConteudo] = useState("");
+    const [imagemPublicacao, setImagemPublicacao] = useState(null);
     const [publicando, setPublicando] = useState(false);
 
     const [perfil, setPerfil] = useState(null);
@@ -544,7 +545,7 @@ export default function App() {
         {
             autor: "caren",
             texto:
-                "Olá! Sou a Caren, a assistente de IA do SMART BOOK. " +
+                "OlÃ¡! Sou a Caren, a assistente de IA do SMART BOOK. " +
                 "Podemos conversar sobre ideias, tecnologia e muito mais.",
         },
     ]);
@@ -570,7 +571,7 @@ export default function App() {
     }
     }, []);
 
-    // O backend confirma se esta sessão tem acesso ao ADM.
+    // O backend confirma se esta sessÃ£o tem acesso ao ADM.
     useEffect(() => {
         let ativo = true;
         async function verificarAcessoAdm() {
@@ -646,7 +647,7 @@ export default function App() {
     );
 
     // =====================================================
-    // VALIDAR SESSÃO EXISTENTE
+    // VALIDAR SESSÃƒO EXISTENTE
     // =====================================================
 
     useEffect(() => {
@@ -701,14 +702,14 @@ export default function App() {
                 }
             } catch (erro) {
                 console.error(
-                    "Não foi possível validar a sessão:",
+                    "NÃ£o foi possÃ­vel validar a sessÃ£o:",
                     erro
                 );
 
                 if (ativo) {
                     mostrarMensagem(
-                        "Não foi possível confirmar a sessão. " +
-                        "Verifica a ligação ao servidor.",
+                        "NÃ£o foi possÃ­vel confirmar a sessÃ£o. " +
+                        "Verifica a ligaÃ§Ã£o ao servidor.",
                         "erro"
                     );
                 }
@@ -742,7 +743,7 @@ export default function App() {
         try {
             if (!backendOnline) {
                 throw new Error(
-                    "O servidor não está disponível neste momento."
+                    "O servidor nÃ£o estÃ¡ disponÃ­vel neste momento."
                 );
             }
 
@@ -795,7 +796,7 @@ export default function App() {
 
             if (estaNoRegisto) {
                 mostrarMensagem(
-                    "Conta criada com sucesso. Já podes iniciar sessão.",
+                    "Conta criada com sucesso. JÃ¡ podes iniciar sessÃ£o.",
                     "sucesso"
                 );
 
@@ -807,7 +808,7 @@ export default function App() {
 
             if (!dados.access_token) {
                 throw new Error(
-                    "O servidor não devolveu um token de sessão."
+                    "O servidor nÃ£o devolveu um token de sessÃ£o."
                 );
             }
 
@@ -863,7 +864,7 @@ export default function App() {
         } catch (erro) {
             mostrarMensagem(
                 erro.message ||
-                "Não foi possível concluir a operação.",
+                "NÃ£o foi possÃ­vel concluir a operaÃ§Ã£o.",
                 "erro"
             );
         } finally {
@@ -883,13 +884,13 @@ export default function App() {
         setMenuAberto(false);
 
         mostrarMensagem(
-            "Sessão terminada com sucesso.",
+            "SessÃ£o terminada com sucesso.",
             "sucesso"
         );
     }
 
     // =====================================================
-    // CARREGAR PUBLICAÇÕES
+    // CARREGAR PUBLICAÃ‡Ã•ES
     // =====================================================
 
     const carregarPublicacoes = useCallback(async () => {
@@ -919,7 +920,7 @@ export default function App() {
             );
         } catch (erro) {
             mostrarMensagem(
-                `Não foi possível carregar as publicações: ${erro.message}`,
+                `NÃ£o foi possÃ­vel carregar as publicaÃ§Ãµes: ${erro.message}`,
                 "erro"
             );
         } finally {
@@ -956,7 +957,7 @@ export default function App() {
             });
         } catch (erro) {
             mostrarMensagem(
-                `Não foi possível carregar o perfil: ${erro.message}`,
+                `NÃ£o foi possÃ­vel carregar o perfil: ${erro.message}`,
                 "erro"
             );
         }
@@ -972,7 +973,7 @@ export default function App() {
     }, [utilizador, carregarPublicacoes, carregarPerfil]);
 
     // =====================================================
-    // CRIAR PUBLICAÇÃO
+    // CRIAR PUBLICAÃ‡ÃƒO
     // =====================================================
 
     async function criarPublicacao(evento) {
@@ -980,32 +981,55 @@ export default function App() {
 
         const conteudo = novoConteudo.trim();
 
-        if (!conteudo) {
+        if (!conteudo && !imagemPublicacao) {
             mostrarMensagem(
-                "Escreve alguma coisa antes de publicar.",
+                "Escreve alguma coisa ou escolhe uma fotografia.",
                 "erro"
             );
-
             return;
         }
 
         setPublicando(true);
 
         try {
-            const resposta = await fetch(
-                `${API_URL}/api/posts`,
-                {
-                    method: "POST",
-                    headers: cabecalhosAutenticacao(),
-                    body: JSON.stringify({
-                        conteudo,
-                    }),
-                }
-            );
+            let resposta;
+
+            if (imagemPublicacao) {
+                const formulario = new FormData();
+                formulario.append("conteudo", conteudo);
+                formulario.append("ficheiro", imagemPublicacao);
+
+                const cabecalhos = { ...cabecalhosAutenticacao() };
+
+                delete cabecalhos["Content-Type"];
+                delete cabecalhos["content-type"];
+
+                resposta = await fetch(
+                    `${API_URL}/api/posts/com-imagem`,
+                    {
+                        method: "POST",
+                        headers: cabecalhos,
+                        body: formulario,
+                    }
+                );
+            } else {
+                resposta = await fetch(
+                    `${API_URL}/api/posts`,
+                    {
+                        method: "POST",
+                        headers: cabecalhosAutenticacao(),
+                        body: JSON.stringify({ conteudo }),
+                    }
+                );
+            }
 
             await lerResposta(resposta);
 
             setNovoConteudo("");
+            setImagemPublicacao(null);
+
+            const campoImagem = document.getElementById("imagem-publicacao-upload");
+            if (campoImagem) campoImagem.value = "";
 
             mostrarMensagem(
                 "Publicação criada com sucesso.",
@@ -1013,6 +1037,7 @@ export default function App() {
             );
 
             await carregarPublicacoes();
+
         } catch (erro) {
             mostrarMensagem(
                 `Não foi possível publicar: ${erro.message}`,
@@ -1024,12 +1049,12 @@ export default function App() {
     }
 
     // =====================================================
-    // APAGAR PUBLICAÇÃO
+    // APAGAR PUBLICAÃ‡ÃƒO
     // =====================================================
 
     async function apagarPublicacao(id) {
         const confirmar = window.confirm(
-            "Queres mesmo apagar esta publicação?"
+            "Queres mesmo apagar esta publicaÃ§Ã£o?"
         );
 
         if (!confirmar) {
@@ -1050,12 +1075,12 @@ export default function App() {
             await carregarPublicacoes();
 
             mostrarMensagem(
-                "Publicação removida.",
+                "PublicaÃ§Ã£o removida.",
                 "sucesso"
             );
         } catch (erro) {
             mostrarMensagem(
-                `Não foi possível apagar a publicação: ${erro.message}`,
+                `NÃ£o foi possÃ­vel apagar a publicaÃ§Ã£o: ${erro.message}`,
                 "erro"
             );
         }
@@ -1069,12 +1094,12 @@ export default function App() {
         const ficheiro = evento.target.files?.[0];
         if (!ficheiro) return;
         if (!ficheiro.type.startsWith("image/")) {
-            mostrarMensagem("Escolhe um ficheiro de imagem válido.", "erro");
+            mostrarMensagem("Escolhe um ficheiro de imagem vÃ¡lido.", "erro");
             evento.target.value = "";
             return;
         }
         if (ficheiro.size > 5 * 1024 * 1024) {
-            mostrarMensagem("A imagem não pode ultrapassar 5 MB.", "erro");
+            mostrarMensagem("A imagem nÃ£o pode ultrapassar 5 MB.", "erro");
             evento.target.value = "";
             return;
         }
@@ -1099,7 +1124,7 @@ export default function App() {
             mostrarMensagem(tipo === "capa" ? "Fotografia de capa atualizada." : "Fotografia de perfil atualizada.", "sucesso");
             await carregarPerfil();
         } catch (erro) {
-            mostrarMensagem(`Não foi possível carregar a imagem: ${erro.message}. Confirma se o backend tem o endpoint /api/profile/me/imagem.`, "erro");
+            mostrarMensagem(`NÃ£o foi possÃ­vel carregar a imagem: ${erro.message}. Confirma se o backend tem o endpoint /api/profile/me/imagem.`, "erro");
         } finally {
             setAGuardarPerfil(false);
             evento.target.value = "";
@@ -1155,7 +1180,7 @@ export default function App() {
             );
         } catch (erro) {
             mostrarMensagem(
-                `Não foi possível guardar o perfil: ${erro.message}`,
+                `NÃ£o foi possÃ­vel guardar o perfil: ${erro.message}`,
                 "erro"
             );
         } finally {
@@ -1164,7 +1189,7 @@ export default function App() {
     }
 
     // =====================================================
-    // NAVEGAÇÃO
+    // NAVEGAÃ‡ÃƒO
     // =====================================================
 
     function navegar(id) {
@@ -1216,12 +1241,12 @@ export default function App() {
             if (!resposta.ok) throw new Error(dados.detail || `Erro da Caren (${resposta.status}).`);
             setCarenMensagens((atuais) => [...atuais, {
                 autor: "caren",
-                texto: dados.resposta || "Não recebi uma resposta válida da Caren.",
+                texto: dados.resposta || "NÃ£o recebi uma resposta vÃ¡lida da Caren.",
             }]);
         } catch (erro) {
             setCarenMensagens((atuais) => [...atuais, {
                 autor: "caren",
-                texto: `Não consegui responder: ${erro.message || "verifica a ligação ao backend e a configuração da OpenRouter."}`,
+                texto: `NÃ£o consegui responder: ${erro.message || "verifica a ligaÃ§Ã£o ao backend e a configuraÃ§Ã£o da OpenRouter."}`,
             }]);
         } finally {
             setAEnviarCaren(false);
@@ -1230,7 +1255,7 @@ export default function App() {
 
    
 // =====================================================
-// ÁREA ADMINISTRATIVA INDEPENDENTE
+// ÃREA ADMINISTRATIVA INDEPENDENTE
 // =====================================================
 
 if (
@@ -1255,10 +1280,10 @@ if (
 
 if (aValidarSessao) {
     return (
-        <div className="ecrã-carregamento">
+        <div className="ecrÃ£-carregamento">
             <div className="carregamento-logo">S</div>
             <h1>SMART BOOK</h1>
-            <p>A preparar o teu espaço...</p>
+            <p>A preparar o teu espaÃ§o...</p>
         </div>
     );
 }
@@ -1285,14 +1310,14 @@ if (aValidarSessao) {
 
                             {backendOnline
                                 ? "Servidor online"
-                                : "Servidor indisponível"}
+                                : "Servidor indisponÃ­vel"}
                         </span>
 
                         <BotaoIcone
                             titulo="Alternar tema"
                             onClick={alternarTema}
                         >
-                            {tema === "claro" ? "☾" : "☀"}
+                            {tema === "claro" ? "â˜¾" : "â˜€"}
                         </BotaoIcone>
                     </div>
                 </header>
@@ -1306,7 +1331,7 @@ if (aValidarSessao) {
                         <h1>
                             Pessoas reais.
                             <br />
-                            <span>Conexões verdadeiras.</span>
+                            <span>ConexÃµes verdadeiras.</span>
                         </h1>
 
                         <p>
@@ -1320,14 +1345,14 @@ if (aValidarSessao) {
                                 <span>01</span>
                                 <div>
                                     <strong>Partilha momentos</strong>
-                                    <p>Publicações e vídeos.</p>
+                                    <p>PublicaÃ§Ãµes e vÃ­deos.</p>
                                 </div>
                             </div>
 
                             <div>
                                 <span>02</span>
                                 <div>
-                                    <strong>Cria conexões</strong>
+                                    <strong>Cria conexÃµes</strong>
                                     <p>Amigos e mensagens.</p>
                                 </div>
                             </div>
@@ -1336,7 +1361,7 @@ if (aValidarSessao) {
                                 <span>03</span>
                                 <div>
                                     <strong>Conhece a Caren</strong>
-                                    <p>Inteligência artificial integrada.</p>
+                                    <p>InteligÃªncia artificial integrada.</p>
                                 </div>
                             </div>
                         </div>
@@ -1345,7 +1370,7 @@ if (aValidarSessao) {
                     <section className="auth-cartao">
                         <div className="auth-cartao-topo">
                             <div className="auth-icone">
-                                {pagina === "login" ? "↗" : "+"}
+                                {pagina === "login" ? "â†—" : "+"}
                             </div>
 
                             <h2>
@@ -1356,8 +1381,8 @@ if (aValidarSessao) {
 
                             <p>
                                 {pagina === "login"
-                                    ? "Entra no teu espaço."
-                                    : "Junta-te à comunidade SMART BOOK."}
+                                    ? "Entra no teu espaÃ§o."
+                                    : "Junta-te Ã  comunidade SMART BOOK."}
                             </p>
                         </div>
 
@@ -1374,7 +1399,7 @@ if (aValidarSessao) {
                                     mostrarMensagem("");
                                 }}
                             >
-                                Iniciar sessão
+                                Iniciar sessÃ£o
                             </button>
 
                             <button
@@ -1467,7 +1492,7 @@ if (aValidarSessao) {
                                                 ? "text"
                                                 : "password"
                                         }
-                                        placeholder="Mínimo de 8 caracteres"
+                                        placeholder="MÃ­nimo de 8 caracteres"
                                         minLength={8}
                                         autoComplete={
                                             pagina === "login"
@@ -1495,7 +1520,7 @@ if (aValidarSessao) {
                                     <input type="checkbox" required />
 
                                     <span>
-                                        Aceito os termos e a política
+                                        Aceito os termos e a polÃ­tica
                                         de privacidade.
                                     </span>
                                 </label>
@@ -1518,17 +1543,17 @@ if (aValidarSessao) {
                                 {carregando
                                     ? "A processar..."
                                     : pagina === "login"
-                                        ? "Iniciar sessão"
+                                        ? "Iniciar sessÃ£o"
                                         : "Criar a minha conta"}
 
-                                <span>→</span>
+                                <span>â†’</span>
                             </button>
                         </form>
 
                         <p className="auth-rodape">
                             {pagina === "login"
-                                ? "Ainda não tens uma conta?"
-                                : "Já tens uma conta?"}
+                                ? "Ainda nÃ£o tens uma conta?"
+                                : "JÃ¡ tens uma conta?"}
 
                             <button
                                 type="button"
@@ -1544,7 +1569,7 @@ if (aValidarSessao) {
                             >
                                 {pagina === "login"
                                     ? "Regista-te"
-                                    : "Inicia sessão"}
+                                    : "Inicia sessÃ£o"}
                             </button>
                         </p>
                     </section>
@@ -1552,7 +1577,7 @@ if (aValidarSessao) {
 
                 <footer className="auth-footer">
                     <span>
-                        © {new Date().getFullYear()} SMART BOOK
+                        Â© {new Date().getFullYear()} SMART BOOK
                     </span>
 
                     <span>
@@ -1566,7 +1591,7 @@ if (aValidarSessao) {
     }
 
     // =====================================================
-    // ÁREA AUTENTICADA
+    // ÃREA AUTENTICADA
     // =====================================================
 
     const nomeUtilizador =
@@ -1588,13 +1613,13 @@ if (aValidarSessao) {
         }
 
         if (paginaAtual === "administracao") {
-            return "Administração";
+            return "AdministraÃ§Ã£o";
         }
 
         return "SMART BOOK";
     }
 
-    // Interações provisórias no frontend. A persistência central será ligada ao backend na etapa seguinte.
+    // InteraÃ§Ãµes provisÃ³rias no frontend. A persistÃªncia central serÃ¡ ligada ao backend na etapa seguinte.
     function alternarGosto(publicacaoId) {
         const chave = String(publicacaoId);
         const username = utilizador?.username || "visitante";
@@ -1622,7 +1647,7 @@ if (aValidarSessao) {
     
     async function adicionarComentarioAudio(publicacaoId, audio) {
         if (!audio || !audio.blob) {
-            alert("Não foi possível obter o áudio.");
+            alert("NÃ£o foi possÃ­vel obter o Ã¡udio.");
             return;
         }
 
@@ -1646,7 +1671,7 @@ if (aValidarSessao) {
             if (!resposta.ok) {
                 throw new Error(
                     dados.detail || dados.mensagem ||
-                    "Não foi possível publicar o áudio."
+                    "NÃ£o foi possÃ­vel publicar o Ã¡udio."
                 );
             }
 
@@ -1660,7 +1685,7 @@ if (aValidarSessao) {
             );
 
             if (!carregamento.ok) {
-                throw new Error("Áudio publicado, mas não foi possível atualizar os comentários.");
+                throw new Error("Ãudio publicado, mas nÃ£o foi possÃ­vel atualizar os comentÃ¡rios.");
             }
 
             const resultado = await carregamento.json();
@@ -1693,8 +1718,8 @@ if (aValidarSessao) {
             });
 
         } catch (erro) {
-            console.error("Erro ao enviar comentário de áudio:", erro);
-            alert(erro.message || "Erro ao enviar o áudio.");
+            console.error("Erro ao enviar comentÃ¡rio de Ã¡udio:", erro);
+            alert(erro.message || "Erro ao enviar o Ã¡udio.");
         }
     }
 
@@ -1739,8 +1764,8 @@ if (aValidarSessao) {
                 }}
             />
                 <div className="sb-interacao-acoes">
-                    <button type="button" className={gostou ? "sb-like ativo" : "sb-like"} onClick={() => alternarGosto(publicacao.id)}>♥ {gostou ? "Gostaste" : "Gosto"} · {(dados.gostos || []).length}</button>
-                    <span>💬 {(dados.comentarios || []).length} comentário(s)</span>
+                    <button type="button" className={gostou ? "sb-like ativo" : "sb-like"} onClick={() => alternarGosto(publicacao.id)}>â™¥ {gostou ? "Gostaste" : "Gosto"} Â· {(dados.gostos || []).length}</button>
+                    <span>ðŸ’¬ {(dados.comentarios || []).length} comentÃ¡rio(s)</span>
                 </div>
                 {(dados.comentarios || []).map((comentario, i) => (
                     <div className="sb-comentario" key={`${publicacao.id}-${i}`}>
@@ -1756,7 +1781,7 @@ if (aValidarSessao) {
                     </div>
                 ))}
                 <form className="sb-comentar-form" onSubmit={(e) => adicionarComentario(e, publicacao.id)}>
-                    <input value={rascunhosComentario[publicacao.id] || ""} onChange={(e) => setRascunhosComentario((a) => ({ ...a, [publicacao.id]: e.target.value }))} placeholder="Escreve um comentário..." maxLength={1000} />
+                    <input value={rascunhosComentario[publicacao.id] || ""} onChange={(e) => setRascunhosComentario((a) => ({ ...a, [publicacao.id]: e.target.value }))} placeholder="Escreve um comentÃ¡rio..." maxLength={1000} />
                     <button type="submit" disabled={!(rascunhosComentario[publicacao.id] || "").trim()}>Comentar</button>
                 </form>
                 <GravadorAudioPublicacao
@@ -1791,7 +1816,7 @@ if (aValidarSessao) {
                                 onChange={(evento) =>
                                     setNovoConteudo(evento.target.value)
                                 }
-                                placeholder="Em que estás a pensar?"
+                                placeholder="Em que estÃ¡s a pensar?"
                                 maxLength={2000}
                                 rows={3}
                             />
@@ -1799,33 +1824,81 @@ if (aValidarSessao) {
 
                         <div className="criador-acoes">
                             <div className="criador-tipos">
-                                <button
-                                    type="button"
-                                    onClick={() =>
-                                        mostrarMensagem(
-                                            "O carregamento de fotografias será ligado no módulo de multimédia.",
-                                            "info"
-                                        )
-                                    }
-                                >
-                                    ▧ Fotografia
-                                </button>
+                                <label
+    htmlFor="imagem-publicacao-upload"
+    className="botao-secundario"
+    style={{ cursor: "pointer" }}
+>
+    ▧ Fotografia
+</label>
+
+<input
+    id="imagem-publicacao-upload"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    hidden
+    onChange={(evento) => {
+        const ficheiro = evento.target.files?.[0];
+
+        if (!ficheiro) return;
+
+        const tiposPermitidos = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!tiposPermitidos.includes(ficheiro.type)) {
+            mostrarMensagem(
+                "Escolhe uma imagem JPG, PNG ou WEBP.",
+                "erro"
+            );
+            evento.target.value = "";
+            return;
+        }
+
+        if (ficheiro.size > 10 * 1024 * 1024) {
+            mostrarMensagem(
+                "A imagem não pode ultrapassar 10 MB.",
+                "erro"
+            );
+            evento.target.value = "";
+            return;
+        }
+
+        setImagemPublicacao(ficheiro);
+    }}
+/>
+
+{imagemPublicacao && (
+    <div className="imagem-publicacao-selecionada">
+        <span>{imagemPublicacao.name}</span>
+
+        <button
+            type="button"
+            onClick={() => {
+                setImagemPublicacao(null);
+                const campo = document.getElementById("imagem-publicacao-upload");
+                if (campo) campo.value = "";
+            }}
+        >
+            Remover fotografia
+        </button>
+    </div>
+)}
 
                                 <button
                                     type="button"
                                     onClick={() => navegar("videos")}
                                 >
-                                    ▷ Vídeo
+                                    â–· VÃ­deo
                                 </button>
                             </div>
 
                             <button
                                 className="botao-publicar"
                                 type="submit"
-                                disabled={
-                                    publicando ||
-                                    !novoConteudo.trim()
-                                }
+                                disabled={publicando || (!novoConteudo.trim() && !imagemPublicacao)}
                             >
                                 {publicando
                                     ? "A publicar..."
@@ -1846,7 +1919,7 @@ if (aValidarSessao) {
                     <div className="feed-cabecalho">
                         <div>
                             <h3>O teu feed</h3>
-                            <p>Publicações da comunidade.</p>
+                            <p>PublicaÃ§Ãµes da comunidade.</p>
                         </div>
 
                         <button
@@ -1854,7 +1927,7 @@ if (aValidarSessao) {
                             className="botao-texto"
                             onClick={carregarPublicacoes}
                         >
-                            Atualizar ↻
+                            Atualizar â†»
                         </button>
                     </div>
 
@@ -1864,17 +1937,17 @@ if (aValidarSessao) {
                                 S
                             </div>
 
-                            <p>A carregar publicações...</p>
+                            <p>A carregar publicaÃ§Ãµes...</p>
                         </div>
                     ) : publicacoes.length === 0 ? (
                         <div className="cartao-vazio">
-                            <div className="vazio-icone">◈</div>
+                            <div className="vazio-icone">â—ˆ</div>
 
-                            <h3>O teu feed está vazio</h3>
+                            <h3>O teu feed estÃ¡ vazio</h3>
 
                             <p>
-                                Quando existirem publicações,
-                                aparecerão aqui.
+                                Quando existirem publicaÃ§Ãµes,
+                                aparecerÃ£o aqui.
                             </p>
                         </div>
                     ) : (
@@ -1915,10 +1988,10 @@ if (aValidarSessao) {
                                                  <button
                                                  type="button"
                                                className="botao-apagar-publicacao"
-                                                  title="Apagar publicação"
+                                                  title="Apagar publicaÃ§Ã£o"
                                                  onClick={() => apagarPublicacao(publicacao.id)}
                                                  >
-                                               🗑️ Apagar
+                                               ðŸ—‘ï¸ Apagar
                                                  </button>
                                                 )}
                                        
@@ -1931,10 +2004,10 @@ if (aValidarSessao) {
 
                                     <div className="publicacao-rodape">
                                         <span>
-                                            Publicação SMART BOOK
+                                            PublicaÃ§Ã£o SMART BOOK
                                         </span>
 
-                                        <span>◆</span>
+                                        <span>â—†</span>
                                     </div>
 
                                     {renderizarInteracoes(publicacao)}
@@ -1971,7 +2044,7 @@ if (aValidarSessao) {
                                 : {}
                         }
                     >
-                        <span>O TEU ESPAÇO PESSOAL</span>
+                        <span>O TEU ESPAÃ‡O PESSOAL</span>
                     </div>
 
                     <div className="perfil-identidade">
@@ -1988,7 +2061,7 @@ if (aValidarSessao) {
 
                             <span>
                                 {perfil?.localizacao ||
-                                    "Adiciona a tua localização"}
+                                    "Adiciona a tua localizaÃ§Ã£o"}
                             </span>
                         </div>
 
@@ -1999,6 +2072,48 @@ if (aValidarSessao) {
                         >
                             Editar perfil
                         </button>
+                    </div>
+
+                    <div className="perfil-imagens-acoes">
+                        <label
+                            htmlFor="foto-capa-upload"
+                            className="botao-secundario"
+                        >
+                            Alterar fotografia de capa
+                        </label>
+
+                        <input
+                            id="foto-capa-upload"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                            disabled={aGuardarPerfil}
+                            onChange={(evento) =>
+                                carregarImagemPerfil(evento, "capa")
+                            }
+                        />
+
+                        <label
+                            htmlFor="foto-perfil-upload"
+                            className="botao-secundario"
+                        >
+                            Alterar fotografia de perfil
+                        </label>
+
+                        <input
+                            id="foto-perfil-upload"
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                            disabled={aGuardarPerfil}
+                            onChange={(evento) =>
+                                carregarImagemPerfil(evento, "perfil")
+                            }
+                        />
+
+                        {aGuardarPerfil && (
+                            <span>A carregar imagem...</span>
+                        )}
                     </div>
 
                     <div className="perfil-privatizar">
@@ -2013,17 +2128,17 @@ if (aValidarSessao) {
 
                     <div className="perfil-biografia">
                         {perfil?.biografia ||
-                            "Ainda não adicionaste uma biografia."}
+                            "Ainda nÃ£o adicionaste uma biografia."}
                     </div>
                 </section>
 
                 <div className="cartao-branco perfil-detalhes">
                     <div className="secao-titulo">
                         <div>
-                            <h3>Informações pessoais</h3>
+                            <h3>InformaÃ§Ãµes pessoais</h3>
 
                             <p>
-                                Informações que identificam o teu perfil.
+                                InformaÃ§Ãµes que identificam o teu perfil.
                             </p>
                         </div>
                     </div>
@@ -2040,9 +2155,9 @@ if (aValidarSessao) {
                         </div>
 
                         <div>
-                            <span>Localização</span>
+                            <span>LocalizaÃ§Ã£o</span>
                             <strong>
-                                {perfil?.localizacao || "Não indicada"}
+                                {perfil?.localizacao || "NÃ£o indicada"}
                             </strong>
                         </div>
 
@@ -2061,10 +2176,10 @@ if (aValidarSessao) {
 
                 <div className="secao-titulo perfil-feed-titulo">
                     <div>
-                        <h3>As minhas publicações</h3>
+                        <h3>As minhas publicaÃ§Ãµes</h3>
 
                         <p>
-                            As publicações que criaste na plataforma.
+                            As publicaÃ§Ãµes que criaste na plataforma.
                         </p>
                     </div>
 
@@ -2073,7 +2188,7 @@ if (aValidarSessao) {
                         className="botao-texto"
                         onClick={() => navegar("inicio")}
                     >
-                        Voltar ao feed →
+                        Voltar ao feed â†’
                     </button>
                 </div>
 
@@ -2141,7 +2256,7 @@ if (aValidarSessao) {
                         <h2>Pesquisa</h2>
 
                         <p>
-                            Procura publicações no feed disponível.
+                            Procura publicaÃ§Ãµes no feed disponÃ­vel.
                         </p>
                     </div>
                 </div>
@@ -2155,7 +2270,7 @@ if (aValidarSessao) {
                         onChange={(evento) =>
                             setPesquisa(evento.target.value)
                         }
-                        placeholder="Pesquisar publicações..."
+                        placeholder="Pesquisar publicaÃ§Ãµes..."
                     />
 
                     <button
@@ -2169,7 +2284,7 @@ if (aValidarSessao) {
                 <div className="lista-publicacoes">
                     {termoPesquisa && resultados.length === 0 && (
                         <div className="cartao-vazio">
-                            <h3>Não encontrámos resultados</h3>
+                            <h3>NÃ£o encontrÃ¡mos resultados</h3>
 
                             <p>
                                 Tenta pesquisar com outras palavras.
@@ -2214,13 +2329,13 @@ if (aValidarSessao) {
         return (
             <div className="pagina-conteudo caren-pagina">
                 <div className="caren-cabecalho">
-                    <div className="caren-simbolo grande">✳</div>
+                    <div className="caren-simbolo grande">âœ³</div>
 
                     <span className="subtitulo">
-                        INTELIGÊNCIA ARTIFICIAL
+                        INTELIGÃŠNCIA ARTIFICIAL
                     </span>
 
-                    <h2>Olá, sou a Caren.</h2>
+                    <h2>OlÃ¡, sou a Caren.</h2>
 
                     <p>
                         A tua assistente dentro do SMART BOOK.
@@ -2229,7 +2344,7 @@ if (aValidarSessao) {
 
                 <section className="caren-chat">
                     <div className="caren-chat-cabecalho">
-                        <div className="caren-simbolo">✳</div>
+                        <div className="caren-simbolo">âœ³</div>
 
                         <div>
                             <strong>Caren IA</strong>
@@ -2287,7 +2402,7 @@ if (aValidarSessao) {
                                 !carenPergunta.trim()
                             }
                         >
-                            Enviar →
+                            Enviar â†’
                         </button>
                     </form>
 
@@ -2299,20 +2414,20 @@ if (aValidarSessao) {
     function renderizarModuloPreparado(id) {
         const conteudos = {
             amigos: {
-                icon: "♧",
+                icon: "â™§",
                 titulo: "Os teus amigos",
                 descricao:
-                    "Descobre pessoas e constrói a tua rede de contactos.",
+                    "Descobre pessoas e constrÃ³i a tua rede de contactos.",
                 funcionalidades: [
                     "Lista de amigos",
                     "Pesquisa de utilizadores",
-                    "Perfis públicos",
-                    "Gestão de amizades",
+                    "Perfis pÃºblicos",
+                    "GestÃ£o de amizades",
                 ],
             },
 
             pedidos: {
-                icon: "♧",
+                icon: "â™§",
                 titulo: "Pedidos de amizade",
                 descricao:
                     "Gere os pedidos de amizade enviados e recebidos.",
@@ -2325,40 +2440,40 @@ if (aValidarSessao) {
             },
 
             videos: {
-                icon: "▷",
-                titulo: "Vídeos",
+                icon: "â–·",
+                titulo: "VÃ­deos",
                 descricao:
-                    "Um espaço dedicado a vídeos da comunidade.",
+                    "Um espaÃ§o dedicado a vÃ­deos da comunidade.",
                 funcionalidades: [
-                    "Publicar vídeos",
-                    "Reproduzir vídeos",
-                    "Gostos e comentários",
-                    "Partilhar conteúdos",
+                    "Publicar vÃ­deos",
+                    "Reproduzir vÃ­deos",
+                    "Gostos e comentÃ¡rios",
+                    "Partilhar conteÃºdos",
                 ],
             },
 
             mensagens: {
-                icon: "✉",
+                icon: "âœ‰",
                 titulo: "Mensagens",
                 descricao:
-                    "O teu espaço para conversas privadas.",
+                    "O teu espaÃ§o para conversas privadas.",
                 funcionalidades: [
                     "Conversas privadas",
                     "Lista de contactos",
-                    "Histórico de mensagens",
+                    "HistÃ³rico de mensagens",
                     "Estado de leitura",
                 ],
             },
 
             notificacoes: {
-                icon: "♧",
-                titulo: "Notificações",
+                icon: "â™§",
+                titulo: "NotificaÃ§Ãµes",
                 descricao:
                     "Acompanha as novidades relacionadas com a tua conta.",
                 funcionalidades: [
                     "Pedidos de amizade",
                     "Novas mensagens",
-                    "Interações nas publicações",
+                    "InteraÃ§Ãµes nas publicaÃ§Ãµes",
                     "Alertas da plataforma",
                 ],
             },
@@ -2401,7 +2516,7 @@ if (aValidarSessao) {
                                     <strong>{funcionalidade}</strong>
 
                                     <p>
-                                        Área prevista para o módulo
+                                        Ãrea prevista para o mÃ³dulo
                                         {` ${conteudo.titulo.toLowerCase()}`}.
                                     </p>
                                 </div>
@@ -2411,9 +2526,9 @@ if (aValidarSessao) {
                 </div>
 
                 <div className="alerta info">
-                    Esta área já tem a estrutura visual.
-                    A implementação das operações, dos dados e da
-                    comunicação com o backend será feita no módulo
+                    Esta Ã¡rea jÃ¡ tem a estrutura visual.
+                    A implementaÃ§Ã£o das operaÃ§Ãµes, dos dados e da
+                    comunicaÃ§Ã£o com o backend serÃ¡ feita no mÃ³dulo
                     correspondente.
                 </div>
             </div>
@@ -2425,13 +2540,13 @@ if (aValidarSessao) {
             return (
                 <div className="pagina-conteudo">
                     <div className="cartao-vazio">
-                        <div className="vazio-icone">🔒</div>
+                        <div className="vazio-icone">ðŸ”’</div>
 
                         <h2>Acesso restrito</h2>
 
                         <p>
-                            Esta área está reservada a contas com
-                            permissões de administrador.
+                            Esta Ã¡rea estÃ¡ reservada a contas com
+                            permissÃµes de administrador.
                         </p>
 
                         <button
@@ -2439,7 +2554,7 @@ if (aValidarSessao) {
                             className="botao-secundario"
                             onClick={() => navegar("inicio")}
                         >
-                            Voltar ao início
+                            Voltar ao inÃ­cio
                         </button>
                     </div>
                 </div>
@@ -2450,42 +2565,42 @@ if (aValidarSessao) {
             <div className="pagina-conteudo">
                 <div className="secao-titulo">
                     <div>
-                        <h2>Painel de administração</h2>
+                        <h2>Painel de administraÃ§Ã£o</h2>
 
                         <p>
-                            Gestão da plataforma SMART BOOK.
+                            GestÃ£o da plataforma SMART BOOK.
                         </p>
                     </div>
                 </div>
 
                 <div className="alerta info">
-                    A interface de administração está preparada.
-                    As operações administrativas, as denúncias,
-                    as estatísticas e a gestão de utilizadores serão
+                    A interface de administraÃ§Ã£o estÃ¡ preparada.
+                    As operaÃ§Ãµes administrativas, as denÃºncias,
+                    as estatÃ­sticas e a gestÃ£o de utilizadores serÃ£o
                     ligadas a endpoints protegidos no backend.
                 </div>
 
                 <div className="modulo-funcionalidades">
                     {[
                         "Utilizadores",
-                        "Publicações",
-                        "Denúncias",
-                        "Segurança",
+                        "PublicaÃ§Ãµes",
+                        "DenÃºncias",
+                        "SeguranÃ§a",
                     ].map((item) => (
                         <div
                             className="funcionalidade-cartao"
                             key={item}
                         >
                             <span className="funcionalidade-numero">
-                                ◆
+                                â—†
                             </span>
 
                             <div>
                                 <strong>{item}</strong>
 
                                 <p>
-                                    Área de gestão reservada
-                                    à administração.
+                                    Ãrea de gestÃ£o reservada
+                                    Ã  administraÃ§Ã£o.
                                 </p>
                             </div>
                         </div>
@@ -2581,7 +2696,7 @@ if (aValidarSessao) {
                         className="fechar-menu"
                         onClick={() => setMenuAberto(false)}
                     >
-                        ×
+                        Ã—
                     </button>
                 </div>
 
@@ -2604,7 +2719,7 @@ if (aValidarSessao) {
                         </small>
                     </span>
 
-                    <span className="seta-lateral">→</span>
+                    <span className="seta-lateral">â†’</span>
                 </button>
 
                 <div className="menu-legenda">
@@ -2652,14 +2767,14 @@ if (aValidarSessao) {
                             navegar("administracao")
                         }
                     >
-                        <span className="menu-icone">◆</span>
-                        Administração
+                        <span className="menu-icone">â—†</span>
+                        AdministraÃ§Ã£o
                     </button>
                 )}
 
                 <div className="barra-lateral-rodape">
                     <div className="caren-mini">
-                        <div className="caren-simbolo">✳</div>
+                        <div className="caren-simbolo">âœ³</div>
 
                         <div>
                             <strong>Caren IA</strong>
@@ -2673,7 +2788,7 @@ if (aValidarSessao) {
                         onClick={alternarTema}
                     >
                         <span className="menu-icone">
-                            {tema === "claro" ? "☾" : "☀"}
+                            {tema === "claro" ? "â˜¾" : "â˜€"}
                         </span>
 
                         <span>
@@ -2688,12 +2803,12 @@ if (aValidarSessao) {
                         className="item-menu item-sair"
                         onClick={terminarSessao}
                     >
-                        <span className="menu-icone">↪</span>
-                        Terminar sessão
+                        <span className="menu-icone">â†ª</span>
+                        Terminar sessÃ£o
                     </button>
 
                     <div className="rodape-marca">
-                        SMART BOOK © {new Date().getFullYear()}
+                        SMART BOOK Â© {new Date().getFullYear()}
                     </div>
                 </div>
             </aside>
@@ -2715,7 +2830,7 @@ if (aValidarSessao) {
                             className="botao-menu-mobile"
                             onClick={() => setMenuAberto(true)}
                         >
-                            ☰
+                            â˜°
                         </button>
 
                         <div>
@@ -2731,7 +2846,7 @@ if (aValidarSessao) {
                         className="pesquisa-cabecalho"
                         onSubmit={iniciarPesquisa}
                     >
-                        <span>⌕</span>
+                        <span>âŒ•</span>
 
                         <input
                             type="search"
@@ -2746,30 +2861,30 @@ if (aValidarSessao) {
                             type="submit"
                             aria-label="Pesquisar"
                         >
-                            ↵
+                            â†µ
                         </button>
                     </form>
 
                     <div className="cabecalho-acoes">
                         <BotaoIcone
-                            titulo="Notificações"
+                            titulo="NotificaÃ§Ãµes"
                             onClick={() => navegar("notificacoes")}
                         >
-                            ♧
+                            â™§
                         </BotaoIcone>
 
                         <BotaoIcone
                             titulo="Mensagens"
                             onClick={() => navegar("mensagens")}
                         >
-                            ✉
+                            âœ‰
                         </BotaoIcone>
 
                         <BotaoIcone
-                            titulo="Definições"
+                            titulo="DefiniÃ§Ãµes"
                             onClick={() => navegar("definicoes")}
                         >
-                            ⚙
+                            âš™
                         </BotaoIcone>
 
                         <button
@@ -2789,9 +2904,9 @@ if (aValidarSessao) {
                 <section className="conteudo-principal">
                     {!backendOnline && (
                         <div className="alerta erro alerta-servidor">
-                            Não foi possível estabelecer ligação
-                            ao servidor. Algumas operações podem
-                            estar indisponíveis.
+                            NÃ£o foi possÃ­vel estabelecer ligaÃ§Ã£o
+                            ao servidor. Algumas operaÃ§Ãµes podem
+                            estar indisponÃ­veis.
                         </div>
                     )}
 
@@ -2801,7 +2916,7 @@ if (aValidarSessao) {
                 {paginaAtual !== "inicio" && (
                 <footer className="rodape-principal">
                     <span>
-                        © {new Date().getFullYear()} SMART BOOK
+                        Â© {new Date().getFullYear()} SMART BOOK
                     </span>
 
                     <span>
@@ -2819,7 +2934,7 @@ if (aValidarSessao) {
 
                         {backendOnline
                             ? "Ligado ao servidor"
-                            : "Servidor indisponível"}
+                            : "Servidor indisponÃ­vel"}
                     </span>
                 </footer>
                 )}
@@ -2827,16 +2942,16 @@ if (aValidarSessao) {
 
             <nav
                 className="sb-bottom-nav"
-                aria-label="Navegação principal"
+                aria-label="NavegaÃ§Ã£o principal"
             >
                 {[
-                    { id: "inicio", icon: "⌂", label: "Início" },
-                    { id: "mensagens", icon: "✉", label: "Mensagens" },
-                    { id: "amigos", icon: "♧", label: "Amigos" },
-                    { id: "notificacoes", icon: "♧", label: "Notificações" },
-                    { id: "seguidores", icon: "♡", label: "Seguidores" },
-                    { id: "grupos", icon: "♧", label: "Grupos" },
-                    { id: "videos", icon: "▷", label: "Vídeos" },
+                    { id: "inicio", icon: "âŒ‚", label: "InÃ­cio" },
+                    { id: "mensagens", icon: "âœ‰", label: "Mensagens" },
+                    { id: "amigos", icon: "â™§", label: "Amigos" },
+                    { id: "notificacoes", icon: "â™§", label: "NotificaÃ§Ãµes" },
+                    { id: "seguidores", icon: "â™¡", label: "Seguidores" },
+                    { id: "grupos", icon: "â™§", label: "Grupos" },
+                    { id: "videos", icon: "â–·", label: "VÃ­deos" },
                 ].map((item) => (
                     <button
                         type="button"
@@ -2866,5 +2981,6 @@ if (aValidarSessao) {
         </div>
     );
 }
+
 
 

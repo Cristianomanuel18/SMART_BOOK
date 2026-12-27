@@ -1,4 +1,4 @@
-
+﻿
 
 from datetime import UTC, datetime
 from pathlib import Path
@@ -20,7 +20,7 @@ from sqlalchemy.orm import Session
 
 router = APIRouter(
     prefix="/api/posts",
-    tags=["Publicações"],
+    tags=["PublicaÃ§Ãµes"],
 )
 
 
@@ -38,7 +38,7 @@ def utilizador_da_sessao(token: str, db: Session) -> User:
     if not utilizador or not utilizador.ativo:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="A conta não existe ou está desativada.",
+            detail="A conta nÃ£o existe ou estÃ¡ desativada.",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
@@ -133,7 +133,7 @@ def apagar_publicacao(
     if not publicacao:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Publicação não encontrada.",
+            detail="PublicaÃ§Ã£o nÃ£o encontrada.",
         )
 
     if (
@@ -142,7 +142,7 @@ def apagar_publicacao(
     ):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Só podes apagar as tuas próprias publicações.",
+            detail="SÃ³ podes apagar as tuas prÃ³prias publicaÃ§Ãµes.",
         )
 
     db.delete(publicacao)
@@ -151,7 +151,7 @@ def apagar_publicacao(
 
 
 # ============================================================
-# COMENTÁRIOS DE PUBLICAÇÕES COM ÁUDIO
+# COMENTÃRIOS DE PUBLICAÃ‡Ã•ES COM ÃUDIO
 # ============================================================
 
 PASTA_AUDIO_PUBLICACOES = (
@@ -252,7 +252,7 @@ def listar_comentarios_publicacao(
     if not publicacao:
         raise HTTPException(
             status_code=404,
-            detail="Publicação não encontrada.",
+            detail="PublicaÃ§Ã£o nÃ£o encontrada.",
         )
 
     resultados = (
@@ -293,7 +293,7 @@ async def criar_comentario_publicacao(
     if not publicacao:
         raise HTTPException(
             status_code=404,
-            detail="Publicação não encontrada.",
+            detail="PublicaÃ§Ã£o nÃ£o encontrada.",
         )
 
     texto = texto.strip()
@@ -301,7 +301,7 @@ async def criar_comentario_publicacao(
     if not texto and not ficheiro_audio:
         raise HTTPException(
             status_code=422,
-            detail="Escreve um comentário ou grava um áudio.",
+            detail="Escreve um comentÃ¡rio ou grava um Ã¡udio.",
         )
 
     audio_url = None
@@ -313,7 +313,7 @@ async def criar_comentario_publicacao(
         if tipo not in TIPOS_AUDIO_PUBLICACAO:
             raise HTTPException(
                 status_code=415,
-                detail="Formato de áudio não permitido.",
+                detail="Formato de Ã¡udio nÃ£o permitido.",
             )
 
         conteudo = await ficheiro_audio.read(
@@ -323,13 +323,13 @@ async def criar_comentario_publicacao(
         if not conteudo:
             raise HTTPException(
                 status_code=400,
-                detail="O ficheiro de áudio está vazio.",
+                detail="O ficheiro de Ã¡udio estÃ¡ vazio.",
             )
 
         if len(conteudo) > LIMITE_AUDIO_PUBLICACAO:
             raise HTTPException(
                 status_code=413,
-                detail="O áudio não pode ultrapassar 10 MB.",
+                detail="O Ã¡udio nÃ£o pode ultrapassar 10 MB.",
             )
 
         extensoes = {
@@ -364,7 +364,7 @@ async def criar_comentario_publicacao(
         db.refresh(comentario)
 
         return {
-            "mensagem": "Comentário publicado com sucesso.",
+            "mensagem": "ComentÃ¡rio publicado com sucesso.",
             "comentario": representar_comentario_audio(
                 comentario,
                 autor,
@@ -379,5 +379,125 @@ async def criar_comentario_publicacao(
 
         raise HTTPException(
             status_code=500,
-            detail="Não foi possível guardar o comentário.",
+            detail="NÃ£o foi possÃ­vel guardar o comentÃ¡rio.",
+        )
+
+
+# ============================================================
+# PUBLICACOES COM FOTOGRAFIA
+# ============================================================
+
+from sqlalchemy import inspect
+from fastapi.responses import JSONResponse
+
+PASTA_IMAGENS_PUBLICACOES = (
+    Path(__file__).resolve().parents[3]
+    / "media"
+    / "posts"
+    / "imagens"
+)
+
+PASTA_IMAGENS_PUBLICACOES.mkdir(parents=True, exist_ok=True)
+
+LIMITE_IMAGEM_PUBLICACAO = 10 * 1024 * 1024
+
+TIPOS_IMAGEM_PUBLICACAO = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/webp": ".webp",
+}
+
+
+def garantir_coluna_imagem_post(db):
+    inspector = inspect(db.get_bind())
+
+    if not inspector.has_table("posts"):
+        return
+
+    colunas = {
+        coluna["name"]
+        for coluna in inspector.get_columns("posts")
+    }
+
+    if "imagem_url" not in colunas:
+        db.execute(
+            text("ALTER TABLE posts ADD COLUMN imagem_url VARCHAR(500)")
+        )
+        db.commit()
+
+
+def representar_publicacao_com_imagem(publicacao, autor):
+    return {
+        **representar_publicacao(publicacao, autor),
+        "imagem_url": getattr(publicacao, "imagem_url", None),
+    }
+
+
+@router.post("/com-imagem", status_code=status.HTTP_201_CREATED)
+async def criar_publicacao_com_imagem(
+    conteudo: str = Form(default="", max_length=2000),
+    ficheiro: UploadFile = File(...),
+    token: str = Depends(obter_token),
+    db: Session = Depends(obter_sessao),
+):
+    autor = utilizador_da_sessao(token, db)
+
+    garantir_coluna_imagem_post(db)
+
+    conteudo = conteudo.strip()
+
+    tipo = (ficheiro.content_type or "").split(";")[0].lower()
+
+    if tipo not in TIPOS_IMAGEM_PUBLICACAO:
+        raise HTTPException(
+            status_code=415,
+            detail="Formato não permitido. Utiliza JPG, PNG ou WEBP.",
+        )
+
+    dados_imagem = await ficheiro.read(
+        LIMITE_IMAGEM_PUBLICACAO + 1
+    )
+
+    if not dados_imagem:
+        raise HTTPException(
+            status_code=400,
+            detail="A imagem está vazia.",
+        )
+
+    if len(dados_imagem) > LIMITE_IMAGEM_PUBLICACAO:
+        raise HTTPException(
+            status_code=413,
+            detail="A imagem não pode ultrapassar 10 MB.",
+        )
+
+    nome = f"{uuid4().hex}{TIPOS_IMAGEM_PUBLICACAO[tipo]}"
+    caminho = PASTA_IMAGENS_PUBLICACOES / nome
+
+    caminho.write_bytes(dados_imagem)
+
+    publicacao = Post(
+        autor_id=autor.id,
+        conteudo=conteudo or " ",
+        imagem_url=f"/media/posts/imagens/{nome}",
+    )
+
+    try:
+        db.add(publicacao)
+        db.commit()
+        db.refresh(publicacao)
+
+        return representar_publicacao_com_imagem(
+            publicacao,
+            autor,
+        )
+
+    except Exception:
+        db.rollback()
+
+        if caminho.exists():
+            caminho.unlink()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Não foi possível guardar a publicação.",
         )
