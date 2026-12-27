@@ -17,17 +17,24 @@ router = APIRouter(
 
 @router.on_event("startup")
 def migrar_coluna_reply_mensagens():
-    """Adiciona a refer?ncia de resposta sem apagar mensagens antigas."""
+    from sqlalchemy import inspect, text
+
     with engine.begin() as conn:
-        colunas = conn.execute(
-            text("PRAGMA table_info(mensagens)")
-        ).fetchall()
+        inspector = inspect(conn)
+        tabelas = inspector.get_table_names()
 
-        nomes = {linha[1] for linha in colunas}
+        if "mensagens" not in tabelas:
+            return
 
-        if "reply_to_id" not in nomes:
+        colunas = {
+            coluna["name"]
+            for coluna in inspector.get_columns("mensagens")
+        }
+
+        if "reply_to_id" not in colunas:
             conn.execute(text(
-                "ALTER TABLE mensagens ADD COLUMN reply_to_id INTEGER "
+                "ALTER TABLE mensagens "
+                "ADD COLUMN IF NOT EXISTS reply_to_id INTEGER "
                 "REFERENCES mensagens(id) ON DELETE SET NULL"
             ))
 
@@ -35,11 +42,6 @@ def migrar_coluna_reply_mensagens():
             "CREATE INDEX IF NOT EXISTS ix_mensagens_reply_to_id "
             "ON mensagens(reply_to_id)"
         ))
-
-
-# ============================================================
-# AUTENTICAÇÃO
-# ============================================================
 
 def obter_utilizador_atual(
     token: str = Depends(obter_token),

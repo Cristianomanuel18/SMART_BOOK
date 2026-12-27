@@ -58,6 +58,10 @@ app.add_middleware(CarenMonitorizacaoMiddleware)
 def iniciar_monitorizacao_caren():
     from app.database.init_db import criar_tabelas
     criar_tabelas()
+    from app.database.migracao_super_admin import migrar
+    migrar()
+    from app.database.bootstrap_super_admin import criar_primeiro_super_admin
+    criar_primeiro_super_admin()
     from app.models.pagina import criar_tabelas_paginas
     criar_tabelas_paginas()
     from app.security.caren_monitorizacao import (

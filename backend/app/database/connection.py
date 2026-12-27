@@ -2,76 +2,40 @@
 from pathlib import Path
 
 from dotenv import load_dotenv
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-
-# ============================================================
-# CONFIGURAÇÃO PRINCIPAL
-# ============================================================
-
 ROOT_DIR = Path(__file__).resolve().parents[3]
+load_dotenv(ROOT_DIR / ".env", override=False)
 
-load_dotenv(ROOT_DIR / ".env")
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 
-# ============================================================
-# BASE DE DADOS SQLITE
-# ============================================================
+if not DATABASE_URL:
+    raise RuntimeError(
+        "DATABASE_URL nao encontrada. Configure o PostgreSQL no ficheiro .env."
+    )
 
-DATA_DIR = ROOT_DIR / "backend" / "data"
-DATA_DIR.mkdir(parents=True, exist_ok=True)
-
-DB_PATH = DATA_DIR / "smart_book.db"
-
-# Permite definir outra localização através do ambiente.
-SQLITE_DATABASE_URL = os.getenv("SMART_BOOK_DATABASE_URL")
-
-if SQLITE_DATABASE_URL:
-    DATABASE_URL = make_url(SQLITE_DATABASE_URL)
-
-    if DATABASE_URL.get_backend_name() != "sqlite":
-        raise RuntimeError(
-            "SMART_BOOK_DATABASE_URL deve utilizar SQLite."
-        )
-else:
-    DATABASE_URL = f"sqlite:///{DB_PATH.as_posix()}"
-
-
-# ============================================================
-# MOTOR DE LIGAÇÃO
-# ============================================================
-
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={
-        "check_same_thread": False,
-        "timeout": 30,
-    },
-    pool_pre_ping=True,
+DATABASE_URL = DATABASE_URL.replace(
+    "postgres://", "postgresql+psycopg://", 1
+).replace(
+    "postgresql://", "postgresql+psycopg://", 1
 )
 
+url = make_url(DATABASE_URL)
 
-# ============================================================
-# CONFIGURAÇÕES SQLITE EM CADA LIGAÇÃO
-# ============================================================
+if url.get_backend_name() != "postgresql":
+    raise RuntimeError(
+        "A base de dados configurada nao e PostgreSQL. "
+        "O SMART BOOK foi configurado para utilizar PostgreSQL."
+    )
 
-@event.listens_for(engine, "connect")
-def configurar_sqlite(dbapi_connection, connection_record):
-
-    cursor = dbapi_connection.cursor()
-
-    cursor.execute("PRAGMA foreign_keys = ON")
-    cursor.execute("PRAGMA busy_timeout = 30000")
-    cursor.execute("PRAGMA synchronous = NORMAL")
-    cursor.execute("PRAGMA journal_mode = WAL")
-
-    cursor.close()
-
-
-# ============================================================
-# SESSÕES SQLALCHEMY
-# ============================================================
+engine = create_engine(
+    url,
+    pool_pre_ping=True,
+    pool_recycle=1800,
+    connect_args={"connect_timeout": 10},
+)
 
 SessionLocal = sessionmaker(
     bind=engine,
@@ -80,33 +44,17 @@ SessionLocal = sessionmaker(
     expire_on_commit=False,
 )
 
-
-# ============================================================
-# CLASSE BASE DOS MODELOS
-# ============================================================
-
 class Base(DeclarativeBase):
     pass
 
-
-# ============================================================
-# DEPENDÊNCIA PARA AS ROTAS FASTAPI
-# ============================================================
-
 def obter_sessao():
-
     sessao = SessionLocal()
-
     try:
         yield sessao
-
     except Exception:
         sessao.rollback()
         raise
-
     finally:
         sessao.close()
 
-
-# Compatibilidade com módulos antigos.
 get_db = obter_sessao
