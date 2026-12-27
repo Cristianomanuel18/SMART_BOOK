@@ -244,6 +244,11 @@ def inicio():
 
 
 
+@app.get("/health")
+def verificar_estado_publico():
+    return {"estado": "online"}
+
+
 @app.get("/api/health")
 def verificar_estado():
     return {
