@@ -8,6 +8,7 @@ from fastapi import File, Form, UploadFile
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, inspect, text
 from sqlalchemy.orm import Mapped, mapped_column
 
+from app import storage
 from app.database.connection import Base
 
 from app.database.connection import obter_sessao
@@ -383,7 +384,6 @@ async def criar_comentario_publicacao(
 # ============================================================
 
 from fastapi.responses import JSONResponse
-from app import storage
 
 PASTA_IMAGENS_PUBLICACOES = storage.PASTA_IMAGENS_PUBLICACOES
 
