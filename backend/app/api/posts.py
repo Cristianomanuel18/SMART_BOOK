@@ -1,11 +1,11 @@
-﻿
+
 
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
 from fastapi import File, Form, UploadFile
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, inspect, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.connection import Base
@@ -387,7 +387,6 @@ async def criar_comentario_publicacao(
 # PUBLICACOES COM FOTOGRAFIA
 # ============================================================
 
-from sqlalchemy import inspect
 from fastapi.responses import JSONResponse
 
 PASTA_IMAGENS_PUBLICACOES = (

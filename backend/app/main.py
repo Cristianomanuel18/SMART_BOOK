@@ -61,6 +61,8 @@ def iniciar_monitorizacao_caren():
     criar_tabela_acoes_caren()
     from app.database.init_db import criar_tabelas
     criar_tabelas()
+    from app.database.migracao_imagem_posts import migrar_imagem_posts
+    migrar_imagem_posts()
     from app.database.migracao_super_admin import migrar
     migrar()
     from app.database.bootstrap_super_admin import criar_primeiro_super_admin
