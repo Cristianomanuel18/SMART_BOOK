@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from sqlalchemy import text
+from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 from livekit import api
@@ -68,11 +68,11 @@ def preparar_tabelas(db: Session):
         )
     """))
 
-    colunas = db.execute(
-        text("PRAGMA table_info(chamadas_livekit)")
-    ).mappings().all()
-
-    nomes_colunas = {c["name"] for c in colunas}
+    inspector = inspect(db.connection())
+    nomes_colunas = {
+        coluna["name"]
+        for coluna in inspector.get_columns("chamadas_livekit")
+    }
 
     if "modalidade" not in nomes_colunas:
         db.execute(
@@ -737,21 +737,18 @@ def chamadas_pendentes_detalhadas(
         "utilizador": utilizador_id
     }).mappings().all()
 
+    inspector = inspect(db.connection())
+
     def colunas_tabela(nome):
         try:
-            resultado = db.execute(
-                text(f'PRAGMA table_info("{nome}")')
-            ).mappings().all()
-            return {linha["name"] for linha in resultado}
+            return {
+                coluna["name"]
+                for coluna in inspector.get_columns(nome)
+            }
         except Exception:
             return set()
 
-    tabelas = {
-        linha["name"]
-        for linha in db.execute(
-            text("SELECT name FROM sqlite_master WHERE type='table'")
-        ).mappings().all()
-    }
+    tabelas = set(inspector.get_table_names())
 
     tabela_users = next(
         (t for t in ("users", "utilizadores", "usuarios") if t in tabelas),
