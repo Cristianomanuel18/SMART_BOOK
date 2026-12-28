@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./painel-paginas.css";
 
 const API = "";
@@ -102,6 +102,16 @@ export default function PainelPaginas({ onVoltar }) {
         setEnviando(true);
 
         try {
+            const solicitacaoResposta = await fetch(
+                `${API}/api/paginas/solicitar`,
+                {
+                    method: "POST",
+                    headers: cabecalhos,
+                }
+            );
+
+            await respostaJSON(solicitacaoResposta);
+
             const formulario = new FormData();
             formulario.append("plano", plano);
             formulario.append("ficheiro", ficheiro);

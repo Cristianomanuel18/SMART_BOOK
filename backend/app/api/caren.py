@@ -18,6 +18,8 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.connection import Base, engine, SessionLocal
+
+from app.models.user import User as CarenUser
 from app.security.auth import obter_token, validar_token_acesso
 
 

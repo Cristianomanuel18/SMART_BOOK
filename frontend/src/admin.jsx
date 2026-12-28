@@ -33,6 +33,19 @@ export default function Admin({ onSair }) {
   const [paginasCarregando, setPaginasCarregando] = useState(false);
   const [paginasErro, setPaginasErro] = useState("");
   const [paginaSelecionada, setPaginaSelecionada] = useState(null);
+
+  const [configPaginas, setConfigPaginas] = useState({
+    preco_semanal: 5000,
+    preco_mensal: 15000,
+    banco: "",
+    titular: "",
+    iban: "",
+    instrucoes_pagamento: "",
+    moeda: "Kz",
+  });
+
+  const [configPaginasCarregando, setConfigPaginasCarregando] = useState(false);
+  const [configPaginasGuardando, setConfigPaginasGuardando] = useState(false);
   const superAdmin = Boolean(adminInfo?.super_administrador);
 
   const token = sessionStorage.getItem("smartbook-admin-token");
@@ -193,6 +206,74 @@ export default function Admin({ onSair }) {
       setPaginasCarregando(false);
     }
   }, [pedido]);
+
+  const carregarConfiguracaoPaginas = useCallback(async () => {
+    setConfigPaginasCarregando(true);
+
+    try {
+      const resultado = await pedido("/paginas/configuracao");
+
+      setConfigPaginas({
+        preco_semanal: resultado.preco_semanal ?? 5000,
+        preco_mensal: resultado.preco_mensal ?? 15000,
+        banco: resultado.banco || "",
+        titular: resultado.titular || "",
+        iban: resultado.iban || "",
+        instrucoes_pagamento: resultado.instrucoes_pagamento || "",
+        moeda: resultado.moeda || "Kz",
+      });
+    } catch (e) {
+      setPaginasErro(e.message);
+    } finally {
+      setConfigPaginasCarregando(false);
+    }
+  }, [pedido]);
+
+  async function guardarConfiguracaoPaginas(e) {
+    e.preventDefault();
+
+    setPaginasErro("");
+    setSucesso("");
+
+    const semanal = Number(configPaginas.preco_semanal);
+    const mensal = Number(configPaginas.preco_mensal);
+
+    if (!Number.isFinite(semanal) || semanal <= 0 ||
+        !Number.isFinite(mensal) || mensal <= 0) {
+      setPaginasErro("Os preços devem ser valores superiores a zero.");
+      return;
+    }
+
+    setConfigPaginasGuardando(true);
+
+    try {
+      const resultado = await pedido("/paginas/configuracao", {
+        method: "PUT",
+        body: JSON.stringify({
+          preco_semanal: semanal,
+          preco_mensal: mensal,
+          banco: configPaginas.banco.trim(),
+          titular: configPaginas.titular.trim(),
+          iban: configPaginas.iban.trim(),
+          instrucoes_pagamento: configPaginas.instrucoes_pagamento.trim(),
+        }),
+      });
+
+      setSucesso(resultado.mensagem || "Configuração das Páginas Públicas guardada com sucesso.");
+
+      await carregarConfiguracaoPaginas();
+    } catch (e) {
+      setPaginasErro(e.message);
+    } finally {
+      setConfigPaginasGuardando(false);
+    }
+  }
+
+  useEffect(() => {
+    if (aba === "paginas") {
+      carregarConfiguracaoPaginas();
+    }
+  }, [aba, carregarConfiguracaoPaginas]);
 
   async function executarAcaoPagina(rota, metodo = "POST", corpo = null) {
     setPaginasErro("");
@@ -578,6 +659,137 @@ export default function Admin({ onSair }) {
           )}
 
           {aba === "paginas" && (
+            <>
+            <div className="adm-card" style={{ marginBottom: "24px" }}>
+              <div className="adm-card-header">
+                <div>
+                  <h2>Configuração das Páginas Públicas</h2>
+                  <p>Define os preços das assinaturas e os dados para transferência bancária.</p>
+                </div>
+                <span className="adm-contador">Moeda: Kz</span>
+              </div>
+
+              {configPaginasCarregando ? (
+                <p className="adm-vazio">A carregar configuração...</p>
+              ) : (
+                <form onSubmit={guardarConfiguracaoPaginas}>
+                  <h3 style={{ marginBottom: "16px" }}>Preços das assinaturas</h3>
+
+                  <div style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                    gap: "16px",
+                    marginBottom: "24px"
+                  }}>
+                    <label style={{ display: "grid", gap: "8px" }}>
+                      <strong>Plano semanal (Kz)</strong>
+                      <input
+                        type="number"
+                        min="1"
+                        step="1"
+                        required
+                        value={configPaginas.preco_semanal}
+                        onChange={(e) => setConfigPaginas(prev => ({
+                          ...prev,
+                          preco_semanal: e.target.value
+                        }))}
+                        placeholder="Ex.: 5000"
+                      />
+                      <small>Validade atual: 7 dias.</small>
+                    </label>
+
+                    <label style={{ display: "grid", gap: "8px" }}>
+                      <strong>Plano mensal (Kz)</strong>
+                      <input
+                        type="number"
+                        min="1"
+                        step="1"
+                        required
+                        value={configPaginas.preco_mensal}
+                        onChange={(e) => setConfigPaginas(prev => ({
+                          ...prev,
+                          preco_mensal: e.target.value
+                        }))}
+                        placeholder="Ex.: 15000"
+                      />
+                      <small>Validade atual: 30 dias.</small>
+                    </label>
+                  </div>
+
+                  <h3 style={{ marginBottom: "16px" }}>Dados bancários</h3>
+
+                  <div style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                    gap: "16px",
+                    marginBottom: "16px"
+                  }}>
+                    <label style={{ display: "grid", gap: "8px" }}>
+                      <strong>Banco</strong>
+                      <input
+                        type="text"
+                        value={configPaginas.banco}
+                        onChange={(e) => setConfigPaginas(prev => ({
+                          ...prev,
+                          banco: e.target.value
+                        }))}
+                        placeholder="Nome do banco"
+                      />
+                    </label>
+
+                    <label style={{ display: "grid", gap: "8px" }}>
+                      <strong>Titular da conta</strong>
+                      <input
+                        type="text"
+                        value={configPaginas.titular}
+                        onChange={(e) => setConfigPaginas(prev => ({
+                          ...prev,
+                          titular: e.target.value
+                        }))}
+                        placeholder="Nome do titular"
+                      />
+                    </label>
+                  </div>
+
+                  <label style={{ display: "grid", gap: "8px", marginBottom: "16px" }}>
+                    <strong>IBAN</strong>
+                    <input
+                      type="text"
+                      value={configPaginas.iban}
+                      onChange={(e) => setConfigPaginas(prev => ({
+                        ...prev,
+                        iban: e.target.value
+                      }))}
+                      placeholder="AO06..."
+                    />
+                  </label>
+
+                  <label style={{ display: "grid", gap: "8px", marginBottom: "20px" }}>
+                    <strong>Instruções de pagamento</strong>
+                    <textarea
+                      rows="4"
+                      value={configPaginas.instrucoes_pagamento}
+                      onChange={(e) => setConfigPaginas(prev => ({
+                        ...prev,
+                        instrucoes_pagamento: e.target.value
+                      }))}
+                      placeholder="Escreve aqui as instruções que os utilizadores devem seguir para efetuar o pagamento..."
+                    />
+                  </label>
+
+                  <button
+                    type="submit"
+                    className="adm-botao-principal"
+                    disabled={configPaginasGuardando}
+                  >
+                    {configPaginasGuardando
+                      ? "A guardar configuração..."
+                      : "Guardar configuração das Páginas Públicas"}
+                  </button>
+                </form>
+              )}
+            </div>
+
             <div className="adm-card adm-paginas">
               <div className="adm-card-header">
                 <div>
@@ -789,6 +1001,7 @@ export default function Admin({ onSair }) {
                 </div>
               )}
             </div>
+            </>
           )}
           {aba === "relatorios" && (
             <div className="adm-card">
