@@ -1,4 +1,4 @@
-﻿from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 import jwt
 from app.database.connection import obter_sessao
@@ -18,11 +18,7 @@ router = APIRouter(prefix="/api/adm", tags=["ADM"])
 
 
 def obter_db():
-    db = next(obter_sessao())
-    try:
-        yield db
-    finally:
-        db.close()
+    yield from obter_sessao()
 
 
 class LoginADM(BaseModel):

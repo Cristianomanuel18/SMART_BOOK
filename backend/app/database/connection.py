@@ -33,7 +33,10 @@ if url.get_backend_name() != "postgresql":
 engine = create_engine(
     url,
     pool_pre_ping=True,
-    pool_recycle=1800,
+    pool_recycle=900,
+    pool_size=3,
+    max_overflow=2,
+    pool_timeout=20,
     connect_args={"connect_timeout": 10},
 )
 

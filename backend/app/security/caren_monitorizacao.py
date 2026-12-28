@@ -39,6 +39,12 @@ CAREN_DURACAO_BLOQUEIO = 900
 _caren_worker_thread = None
 _caren_worker_stop = threading.Event()
 
+# Cache curta para reduzir consultas repetidas ao PostgreSQL.
+_caren_bloqueios_cache = {}
+_caren_bloqueios_cache_lock = threading.Lock()
+CAREN_CACHE_BLOQUEIOS_SEGUNDOS = 5
+
+
 
 # ============================================================
 # INCIDENTES
@@ -278,6 +284,16 @@ def registar_incidente(
 # ============================================================
 
 def caren_origem_bloqueada(origem_hash: str) -> bool:
+    agora_monotonic = time.monotonic()
+
+    with _caren_bloqueios_cache_lock:
+        entrada = _caren_bloqueios_cache.get(origem_hash)
+
+        if entrada is not None:
+            expira_cache, bloqueada = entrada
+            if agora_monotonic < expira_cache:
+                return bloqueada
+
     agora = datetime.utcnow()
 
     try:
@@ -289,16 +305,31 @@ def caren_origem_bloqueada(origem_hash: str) -> bool:
                     CarenBloqueioAutomatico.expira_em > agora,
                 )
             )
+            resultado = bloqueio is not None
 
-            return bloqueio is not None
+        with _caren_bloqueios_cache_lock:
+            if len(_caren_bloqueios_cache) >= 5000:
+                expiradas = [
+                    chave
+                    for chave, valor in _caren_bloqueios_cache.items()
+                    if valor[0] <= time.monotonic()
+                ]
+                for chave in expiradas:
+                    _caren_bloqueios_cache.pop(chave, None)
+
+                if len(_caren_bloqueios_cache) >= 5000:
+                    _caren_bloqueios_cache.clear()
+
+            _caren_bloqueios_cache[origem_hash] = (
+                time.monotonic() + CAREN_CACHE_BLOQUEIOS_SEGUNDOS,
+                resultado,
+            )
+
+        return resultado
 
     except Exception:
-        logger.exception(
-            "Erro ao consultar bloqueios CAREN."
-        )
+        logger.exception("Erro ao consultar bloqueios CAREN.")
         return False
-
-
 # ============================================================
 # ANALISE AUTOMATICA E DECISAO DE BLOQUEIO
 # ============================================================
