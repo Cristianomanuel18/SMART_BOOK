@@ -8,6 +8,7 @@ from fastapi.responses import FileResponse
 
 from app.api.admin import router as admin_router
 from app.api.paginas_admin import router as paginas_admin_router
+from app.api.paginas import router as paginas_router
 from app.api.auth import router as auth_router
 from app.api.account_settings import router as account_settings_router
 from app.api.caren import router as caren_router
@@ -230,6 +231,7 @@ app.include_router(caren_router)
 app.include_router(caren_admin_router)
 app.include_router(home_router)
 app.include_router(admin_router)
+app.include_router(paginas_router)
 app.include_router(paginas_pagamentos_router)
 app.include_router(paginas_admin_router)
 app.include_router(oportunidades_router)

@@ -1,4 +1,4 @@
-
+﻿
 // SMART BOOK - EVENTOS GLOBAIS DE CHAMADAS
 function solicitarChamadaGlobal(categoria, referenciaId, modalidade) {
   if (!referenciaId) {
@@ -289,6 +289,7 @@ export default function Grupos() {
     const fotoInput = useRef(null);
     const capaInput = useRef(null);
     const mensagensFim = useRef(null);
+    const pertoDoFim = useRef(true);
 
     const souCriador = Boolean(grupoAtual?.sou_criador);
 
@@ -496,9 +497,19 @@ export default function Grupos() {
 
 
     useEffect(() => {
-        mensagensFim.current?.scrollIntoView({
-            behavior: "smooth",
-            block: "end",
+        pertoDoFim.current = true;
+    }, [grupoAtual?.id]);
+
+    useEffect(() => {
+        const area = mensagensFim.current?.parentElement;
+
+        if (!area || !pertoDoFim.current) {
+            return;
+        }
+
+        area.scrollTo({
+            top: area.scrollHeight,
+            behavior: "smooth"
         });
     }, [mensagens]);
 
@@ -1695,7 +1706,18 @@ export default function Grupos() {
                                     </span>
                                 </div>
 
-                                <div className="sb-mensagens">
+                                <div
+                                    className="sb-mensagens"
+                                    onScroll={(e) => {
+                                        const area = e.currentTarget;
+                                        const distancia =
+                                            area.scrollHeight -
+                                            area.scrollTop -
+                                            area.clientHeight;
+
+                                        pertoDoFim.current = distancia <= 110;
+                                    }}
+                                >
 
                                     {mensagens.length === 0 && anexosGrupo.length === 0 && (
                                         <div className="sb-mensagens-vazio">
@@ -2074,3 +2096,4 @@ export default function Grupos() {
         </div>
     );
 }
+

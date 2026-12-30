@@ -2000,6 +2000,16 @@ if (aValidarSessao) {
 
                                     <div className="publicacao-conteudo">
                                         {publicacao.conteudo}
+                                    {publicacao.imagem_url && (
+                                        <div className="publicacao-imagem">
+                                            <img
+                                                src={resolverImagem(publicacao.imagem_url)}
+                                                alt="Fotografia da publicação"
+                                                loading="lazy"
+                                                onError={(evento) => evento.currentTarget.style.display = "none"}
+                                            />
+                                        </div>
+                                    )}
                                     </div>
 
                                     <div className="publicacao-rodape">
@@ -2217,6 +2227,16 @@ if (aValidarSessao) {
 
                                 <div className="publicacao-conteudo">
                                     {post.conteudo}
+                                {post.imagem_url && (
+                                    <div className="publicacao-imagem">
+                                        <img
+                                            src={resolverImagem(post.imagem_url)}
+                                            alt="Fotografia da publicação"
+                                            loading="lazy"
+                                            onError={(evento) => evento.currentTarget.style.display = "none"}
+                                        />
+                                    </div>
+                                )}
                                 </div>
                                 {renderizarInteracoes(post)}
                             </article>
@@ -2312,6 +2332,16 @@ if (aValidarSessao) {
 
                             <div className="publicacao-conteudo">
                                 {post.conteudo}
+                                {post.imagem_url && (
+                                    <div className="publicacao-imagem">
+                                        <img
+                                            src={resolverImagem(post.imagem_url)}
+                                            alt="Fotografia da publicação"
+                                            loading="lazy"
+                                            onError={(evento) => evento.currentTarget.style.display = "none"}
+                                        />
+                                    </div>
+                                )}
                             </div>
                             {renderizarInteracoes(post)}
                         </article>

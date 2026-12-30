@@ -2525,3 +2525,139 @@
     from { opacity: .25; }
     to { opacity: 1; }
 }
+
+/* ============================================================
+   SMART BOOK - LAYOUT ESTAVEL DOS GRUPOS
+   ============================================================ */
+
+.sb-grupo-conteudo {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 600px !important;
+    height: 100% !important;
+    overflow: hidden !important;
+}
+
+.sb-grupo-cabecalho {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+}
+
+.sb-grupo-corpo {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 280px !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.sb-grupo-corpo.sb-grupo-sem-membros {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.sb-conversa {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.sb-conversa-topo {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+}
+
+.sb-mensagens {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+}
+
+.sb-mensagem,
+.sb-mensagem-conteudo,
+.sb-balao {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+}
+
+.sb-escrever-mensagem {
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+}
+
+.sb-escrever-mensagem input {
+    flex: 1 1 auto !important;
+    width: 0 !important;
+    min-width: 0 !important;
+}
+
+.sb-escrever-mensagem > button[type="submit"] {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+}
+
+.sb-membros-painel {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+}
+
+@media (max-width: 760px) {
+    .sb-grupo-conteudo {
+        height: auto !important;
+        min-height: 680px !important;
+        overflow: visible !important;
+    }
+
+    .sb-grupo-corpo,
+    .sb-grupo-corpo.sb-grupo-sem-membros {
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 560px !important;
+        overflow: visible !important;
+    }
+
+    .sb-conversa {
+        min-height: 520px !important;
+    }
+
+    .sb-mensagens {
+        min-height: 300px !important;
+        max-height: 55vh !important;
+    }
+
+    .sb-membros-painel {
+        width: 100% !important;
+        max-height: 380px !important;
+    }
+
+    .sb-escrever-mensagem {
+        gap: 5px !important;
+        padding: 8px 5px !important;
+    }
+
+    .sb-escrever-mensagem input {
+        font-size: 14px !important;
+    }
+
+    .sb-escrever-mensagem .sb-botao-audio {
+        flex: 0 0 38px !important;
+    }
+}

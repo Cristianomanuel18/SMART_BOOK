@@ -56,7 +56,8 @@ def representar_publicacao(
         "autor_nome": autor.nome_completo,
         "autor_username": autor.username,
         "conteudo": publicacao.conteudo,
-        "data_criacao": publicacao.data_criacao,
+        "imagem_url": getattr(publicacao, "imagem_url", None),
+    "data_criacao": publicacao.data_criacao,
     }
 
 
